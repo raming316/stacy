@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="카르멘 아카데미: 2027년 부산, 헌터 사관 후보생들의 이야기.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="카르멘 아카데미">
+<meta property="og:description" content="카르멘 아카데미: 2027년 부산, 헌터 사관 후보생들의 이야기.">
+<meta property="og:url" content="https://raming316.github.io/stacy/carmen/">
+<title>카르멘 아카데미</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root {
+  --bg: #f6f1e7; --surface: #fffdf8; --ink: #1f1a14; --muted: #6b6052; --line: #e0d6c4;
+  --gold: #8f6410; --gold-fill: #ffc857; --gold-ink: #16110a; --mint: #1c7f72; --hot: #c5411f; --tint: #efe6d2;
+  --stage: #12100d; --stage-2: #1b1713; --stage-ink: #efe6d6; --stage-muted: #a39883; --stage-line: #2e2820;
+  --num: 'Chakra Petch', ui-monospace, Menlo, Consolas, monospace;
+  --body: 'IBM Plex Sans KR', -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --cut: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  --cut-s: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12100d; --surface: #1b1713; --ink: #efe6d6; --muted: #a39883; --line: #2e2820;
+    --gold: #ffc857; --gold-fill: #ffc857; --gold-ink: #16110a; --mint: #5fd4c4; --hot: #ff6a45; --tint: #231e18;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12100d; --surface: #1b1713; --ink: #efe6d6; --muted: #a39883; --line: #2e2820;
+  --gold: #ffc857; --gold-fill: #ffc857; --gold-ink: #16110a; --mint: #5fd4c4; --hot: #ff6a45; --tint: #231e18;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.7 var(--body); }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.3; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.kicker { font: 700 12px/1.2 var(--num); letter-spacing: 2px; color: var(--gold); text-transform: uppercase; }
+.muted { color: var(--muted); }
+.num { font-family: var(--num); font-variant-numeric: tabular-nums; }
+
+/* 첫 화면: 전투 화면과 같은 어두운 무대 */
+.hero { position: relative; background: var(--stage); color: var(--stage-ink); overflow: hidden; }
+.lanes { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); max-width: 520px; margin-left: auto; opacity: .5; pointer-events: none; }
+.lanes span { position: relative; border-left: 1px solid var(--stage-line); }
+.lanes span:last-child { border-right: 1px solid var(--stage-line); }
+.lanes i { position: absolute; left: 8%; right: 8%; top: -12px; height: 9px; background: #ffc857; animation: fall 3.2s linear infinite; }
+.lanes span:nth-child(1) i, .lanes span:nth-child(4) i { background: #efe6d6; }
+.lanes span:nth-child(1) i { animation-delay: -.4s; } .lanes span:nth-child(2) i { animation-delay: -1.9s; }
+.lanes span:nth-child(3) i { animation-delay: -1.1s; } .lanes span:nth-child(4) i { animation-delay: -2.6s; }
+.lanes i + i { animation-duration: 3.2s; margin-top: 0; animation-delay: -3s !important; background: #ff6a45 !important; }
+@keyframes fall { to { transform: translateY(640px); } }
+@media (prefers-reduced-motion: reduce) { .lanes i { animation: none; top: 40%; } }
+.hero .wrap { position: relative; padding-block: 72px 64px; }
+.hero h1 { font-size: clamp(34px, 7vw, 60px); font-weight: 700; letter-spacing: -1px; margin: 14px 0 16px; }
+.hero h1 em { font-style: normal; color: #ffc857; }
+.hero p.lead { max-width: 34em; font-size: 17px; color: #c9bda8; }
+.hero .kicker { color: #ffc857; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.chip { padding: 6px 12px; background: var(--stage-2); clip-path: var(--cut-s); font-size: 13px; font-weight: 500; color: var(--stage-ink); }
+.chip b { font-family: var(--num); color: #ffc857; margin-right: 6px; }
+nav.toc { background: var(--stage-2); border-top: 1px solid var(--stage-line); }
+nav.toc .wrap { display: flex; gap: 4px; overflow-x: auto; padding-block: 6px; }
+nav.toc a { flex: none; padding: 8px 12px; font-size: 13px; font-weight: 500; color: var(--stage-muted); text-decoration: none; }
+nav.toc a:hover { color: #ffc857; }
+
+section { padding-block: 64px 8px; }
+.head { margin-bottom: 26px; }
+.head h2 { font-size: clamp(24px, 4.4vw, 34px); font-weight: 700; margin: 8px 0 10px; }
+.head p { max-width: 42em; color: var(--muted); }
+.grid { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.g4 { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.card { min-width: 0; background: var(--surface); border: 1px solid var(--line); padding: 18px 18px 20px; }
+.card h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+.card p, .card li { font-size: 14.5px; color: var(--muted); }
+.card ul { margin: 6px 0 0; padding-left: 18px; }
+.card .tag { display: inline-block; margin-bottom: 10px; padding: 2px 8px; font: 700 11px/1.5 var(--num); letter-spacing: 1px; background: var(--gold-fill); color: var(--gold-ink); }
+.card .tag.mint { background: var(--mint); color: var(--surface); }
+.card .tag.hot { background: var(--hot); color: var(--surface); }
+.sub { font-size: 19px; font-weight: 700; margin: 34px 0 12px; }
+.note { margin-top: 14px; padding: 12px 14px; border-left: 3px solid var(--gold-fill); background: var(--tint); font-size: 14px; color: var(--ink); }
+
+/* 영상 */
+.play { background: var(--stage); color: var(--stage-ink); margin-top: 64px; }
+.play .wrap { padding-block: 56px; display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); align-items: center; }
+@media (min-width: 820px) { .play .wrap { grid-template-columns: minmax(0, 440px) minmax(0, 1fr); } }
+.play video { display: block; width: 100%; max-width: 440px; aspect-ratio: 1; background: #0c0a09; clip-path: var(--cut); margin: 0 auto; }
+.play h2 { font-size: clamp(22px, 4vw, 30px); margin: 8px 0 12px; }
+.play p { color: #c9bda8; font-size: 15px; }
+.play .kicker { color: #ffc857; }
+.cond { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.cond span { padding: 5px 11px; background: var(--stage-2); font: 700 12px/1.5 var(--num); letter-spacing: 1px; color: #ffc857; }
+
+/* 전투 장면 사진 */
+.shots { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.shot { margin: 0; min-width: 0; background: var(--stage); clip-path: var(--cut); }
+.shot img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.shot figcaption { padding: 10px 14px 14px; font-size: 13.5px; color: #c9bda8; }
+.shot figcaption b { display: block; font: 700 12px/1.6 var(--num); letter-spacing: 1.4px; color: #ffc857; }
+
+.scroll { overflow-x: auto; border: 1px solid var(--line); background: var(--surface); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; background: var(--tint); }
+td.n, th.n { font-family: var(--num); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td b { font-weight: 700; }
+.rk { display: inline-block; min-width: 30px; padding: 1px 6px; text-align: center; font: 700 12px/1.6 var(--num); background: var(--gold-fill); color: var(--gold-ink); clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px); }
+
+/* 폰 앱 */
+.apps { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.app { min-width: 0; display: flex; gap: 12px; background: var(--surface); border: 1px solid var(--line); padding: 14px; }
+.app .ic { flex: none; width: 44px; height: 44px; display: grid; place-items: center; background: var(--stage); color: #ffc857; clip-path: var(--cut-s); font: 700 12px/1 var(--num); letter-spacing: .5px; }
+.app h3 { font-size: 15.5px; } .app p { font-size: 13.5px; color: var(--muted); }
+.screens { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); }
+.scr { margin: 0; min-width: 0; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); }
+.scr .ph { background: #14110c; padding: 12px 12px 8px; }
+.scr img { display: block; width: 100%; max-width: 260px; margin: 0 auto; aspect-ratio: 376 / 695; object-fit: contain; }
+.scr figcaption { padding: 12px 14px 14px; font-size: 13.5px; color: var(--muted); }
+.scr figcaption b { display: block; font: 700 12px/1.6 var(--num); letter-spacing: 1.4px; color: var(--gold); }
+.scr figcaption strong { display: block; font-size: 15.5px; color: var(--ink); margin-bottom: 2px; }
+.sub-h { margin: 26px 0 12px; font-size: 17px; }
+
+/* 호감도 단계 */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; border: 1px solid var(--line); background: var(--surface); }
+.steps div { padding: 14px; border-left: 1px solid var(--line); min-width: 0; }
+.steps div:first-child { border-left: 0; }
+.steps b { display: block; font: 700 13px/1.4 var(--num); color: var(--gold); }
+.steps strong { display: block; font-size: 16px; margin: 2px 0 4px; }
+.steps span { font-size: 13.5px; color: var(--muted); }
+
+/* 인물 */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.tabs button { font: 500 14px/1 var(--body); color: var(--muted); background: var(--surface); border: 1px solid var(--line); padding: 10px 14px; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--stage); color: #ffc857; border-color: var(--stage); font-weight: 700; }
+.cast { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.person { min-width: 0; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; }
+.photo { position: relative; aspect-ratio: 1 / 1; background: #fff; display: grid; place-items: center; overflow: hidden; }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
+.photo .ph { font: 700 44px/1 var(--num); color: #2e2820; letter-spacing: 2px; }
+.photo small { position: absolute; left: 10px; bottom: 8px; font-size: 11px; color: #6b5a3a; }
+.person .in { padding: 14px 16px 16px; }
+.person h3 { font-size: 18px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.person h3 span.age { font: 500 13px/1 var(--num); color: var(--muted); }
+.person .role { font-size: 13px; font-weight: 700; color: var(--gold); margin: 4px 0 8px; }
+.person p { font-size: 14px; color: var(--muted); }
+.person .look { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 13px; }
+.person .ab { margin-top: 8px; font-size: 13px; color: var(--ink); }
+.person .ab b { color: var(--mint); }
+
+.cal { display: grid; gap: 0; border: 1px solid var(--line); background: var(--surface); }
+.cal div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding: 11px 14px; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+.cal div:last-child { border-bottom: 0; }
+.cal b { font: 700 13px/1.9 var(--num); color: var(--gold); }
+.cal span small { display: block; color: var(--muted); font-size: 13.5px; }
+
+/* 패치노트 */
+.patch { list-style: none; margin: 0; padding: 0; display: grid; max-width: 46em; }
+.patch li { display: grid; gap: 6px 24px; grid-template-columns: 9.5em minmax(0, 1fr); padding: 18px 0; border-top: 1px solid var(--line); }
+.patch li:last-child { border-bottom: 1px solid var(--line); }
+.patch time { font: 700 13px/1.9 var(--num); color: var(--gold); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.patch h3 { font-size: 16px; font-weight: 700; margin: 0 0 4px; }
+.patch p { font-size: 14.5px; color: var(--muted); }
+.patch p + p { margin-top: 4px; }
+@media (max-width: 560px) { .patch li { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
+footer { margin-top: 72px; background: var(--stage); color: var(--stage-muted); }
+footer .wrap { padding-block: 40px 48px; }
+footer h2 { font-size: 20px; color: var(--stage-ink); margin-bottom: 8px; }
+footer p { font-size: 14px; max-width: 40em; }
+footer p a { color: var(--stage-ink); font-weight: 700; text-underline-offset: 3px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 11px 20px; background: #ffc857; color: #16110a; font-weight: 700; font-size: 14.5px; text-decoration: none; clip-path: var(--cut-s); }
+</style>
+
+<header class="hero">
+  <div class="lanes" aria-hidden="true"><span><i></i></span><span><i></i><i></i></span><span><i></i></span><span><i></i></span></div>
+  <div class="wrap">
+    <div class="kicker">2027 · BUSAN · CARMEN ACADEMY</div>
+    <h1>박자로 싸우는<br><em>헌터 아카데미</em></h1>
+    <p class="lead">부산 하늘에 떠 있는 섬, 카르멘 아카데미. 당신은 꼴찌 F랭크로 입교한 1년 차 생도예요. 모든 전투는 리듬게임으로 직접 쳐서 이기고, 이긴 만큼만 랭크가 올라요.</p>
+    <div class="chips">
+      <span class="chip"><b>19+</b>성인 전용 · 인물 모두 20세 이상</span>
+      <span class="chip"><b>F→SSS</b>아홉 단계 랭크</span>
+      <span class="chip"><b>25</b>명의 인물</span>
+      <span class="chip"><b>1</b>년의 학사 일정</span>
+    </div>
+    <a class="btn" style="margin-top:22px" href="https://lunatalk.chat/character/detail/75270" target="_blank" rel="noopener noreferrer">루나톡에서 플레이하기 ↗</a>
+  </div>
+  <nav class="toc" aria-label="목차"><div class="wrap">
+    <a href="#world">세계관</a><a href="#video">플레이 영상</a><a href="#start">시작하기</a><a href="#battle">전투</a><a href="#phone">폰 HUD</a><a href="#bond">호감도·동료</a><a href="#year">1년 일정</a><a href="#cast">등장인물</a><a href="#map">부산 지도</a><a href="#patch">패치노트</a>
+  </div></nav>
+</header>
+
+<section id="world"><div class="wrap">
+  <div class="head">
+    <div class="kicker">World</div>
+    <h2>게이트가 열리는 도시, 그 위에 뜬 섬</h2>
+    <p>다른 작품을 몰라도 돼요. 이 이야기에 필요한 것은 여기에 다 있어요.</p>
+  </div>
+  <div class="grid g3">
+    <div class="card"><span class="tag">1990</span><h3>별이 떨어진 뒤</h3><p>서울 한강에 거대마석이 떨어졌어요. 그 마력의 잔향이 전국으로 퍼져, 고인 자리마다 <b>게이트</b>가 열리기 시작했어요. 게이트 근처에서 살던 사람들은 <b>헌터</b>로 각성했어요.</p></div>
+    <div class="card"><span class="tag">GATE</span><h3>방치하면 범람해요</h3><p>게이트 안에는 잔향이 짐승 모양으로 굳은 <b>마수</b>가 있어요. 내버려 두면 마수가 밖으로 쏟아져요. 부산에서 토벌은 구경거리가 아니라 생업이에요.</p></div>
+    <div class="card"><span class="tag">CARMEN</span><h3>부산 상공 800m의 섬</h3><p>2006년 영도의 첫 게이트에서 얻은 거대 마석 「심장석」으로 떠 있는 섬이에요. 전국에 하나뿐인 국립 헌터 양성 기관이고, <b>만 20세 이상만</b> 입교해요.</p></div>
+    <div class="card"><span class="tag">RANK</span><h3>F부터 SSS까지</h3><p>헌터의 힘은 랭크로 재요. F &lt; E &lt; D &lt; C &lt; B &lt; A &lt; S &lt; SS &lt; SSS. 당신은 측정치가 가장 낮아 <b>무조건 F에서 시작</b>해요.</p></div>
+    <div class="card"><span class="tag">YOU</span><h3>꼴찌 생도의 1년</h3><p>수업을 듣고, 게이트를 토벌하고, 금요일마다 석차전에서 겨뤄요. 직접 깬 가장 높은 난이도가 곧 당신의 랭크예요.</p></div>
+    <div class="card"><span class="tag">LOVE</span><h3>하렘이 허용되는 세계</h3><p>여러 사람과 가까워져도 누군가를 밀어내지 않아요. 질투는 가벼운 투정 정도예요. 친해진 생도는 동료가 되어 함께 싸워요.</p></div>
+  </div>
+</div></section>
+
+<div class="play" id="video"><div class="wrap">
+  <video src="play.mp4" poster="shot-defense.jpg" controls muted loop playsinline preload="metadata"></video>
+  <div>
+    <div class="kicker">Play</div>
+    <h2>실제 플레이 장면</h2>
+    <div class="cond"><span>SSS 랭크</span><span>대인전</span><span>PC 모드 · 하드</span><span>동료 없음</span></div>
+    <p>가장 높은 난이도인 SSS 대인전을 동료의 도움 없이 PC 모드로 친 영상이에요. 난이도 선택부터 방어, 피버 공격, 결과 화면까지를 짧게 잘라 담았어요.</p>
+    <p style="margin-top:10px">영상은 가장 어려운 조합이에요. 처음 시작하면 훨씬 느린 F랭크(90 BPM)부터 치고, 권장하는 폰 모드는 컴퓨터에서도 키보드로 할 수 있으며 판정이 훨씬 넉넉해요.</p>
+  </div>
+</div></div>
+
+<section id="start"><div class="wrap">
+  <div class="head">
+    <div class="kicker">Start</div>
+    <h2>첫 화면에서 네 가지를 정해요</h2>
+    <p>방의 첫 화면에 붙은 폰에 시작 설정 카드가 떠요. 한 번 정하면 그 방에서는 바꿀 수 없어요.</p>
+  </div>
+  <div class="grid g4">
+    <div class="card"><span class="tag">01</span><h3>입교 또는 편입</h3><p>입교는 2027년 3월 2일 입교식부터 시작해요. 편입은 원하는 날짜(2027-03-03 ~ 2028-02-24)를 적어 그날 아침부터 시작해요.</p></div>
+    <div class="card"><span class="tag">02</span><h3>검의 길 · 마법의 길</h3><p>수업과 전투 장면이 검술 또는 마법으로 그려져요. 두 길의 기본 실력은 똑같고, 받을 수 있는 고유 스킬 목록만 달라요.</p></div>
+    <div class="card"><span class="tag">03</span><h3>주사위로 받는 고유 스킬</h3><p>「이 설정으로 시작」을 누르는 순간 6면 주사위가 굴러 그 길의 스킬 6개 중 하나를 받아요. 다시 굴릴 수 없어요.</p></div>
+    <div class="card"><span class="tag">04</span><h3>소꿉친구 한 명</h3><p>인물 25명 중 누구든 고를 수 있어요(없음도 가능). 고른 사람만 호감도 70에서 시작하고, 어릴 적부터 알던 사이가 돼요.</p></div>
+  </div>
+  <div class="note">페르소나에는 이름, 성별, 겉모습 정도만 적으면 돼요. 랭크는 고를 수 없고 항상 F에서 시작해요. 편입생은 동기들과도 처음 보는 사이라 동기 호감도가 0에서 시작해요.</div>
+
+  <h3 class="sub">고유 스킬 12개</h3>
+  <p class="muted" style="margin-bottom:12px">스킬은 실전(게이트·대인전)에서만 적용돼요. 레벨은 랭크와 상관없이 <b>수업을 들은 횟수</b>로만 올라요(10회 Lv2, 30회 Lv3, 60회 Lv4).</p>
+  <div class="scroll"><table>
+    <thead><tr><th>길</th><th>주사위</th><th>스킬</th><th>효과 (Lv1 → Lv4)</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="6"><b>검의 길</b><br><span class="muted">공격과 근성</span></td><td class="n">1</td><td><b>발도</b></td><td>피버 첫 4타 공격력 ×1.3 → ×1.8</td></tr>
+      <tr><td class="n">2</td><td><b>받아치기</b></td><td>방어 중 PERFECT 10회마다 적 HP -0.4% → -0.9%</td></tr>
+      <tr><td class="n">3</td><td><b>연격</b></td><td>콤보 30마다 적 HP -0.8% → -2%</td></tr>
+      <tr><td class="n">4</td><td><b>정밀 베기</b></td><td>피버 중 GOOD 피해가 PERFECT의 75% → 100%</td></tr>
+      <tr><td class="n">5</td><td><b>질풍</b></td><td>시작할 때 피버 게이지 10% → 40% 채움</td></tr>
+      <tr><td class="n">6</td><td><b>불굴</b></td><td>HP가 0이 되는 순간 1회 HP 10 → 40으로 버팀</td></tr>
+      <tr><td rowspan="6"><b>마법의 길</b><br><span class="muted">보호와 조작</span></td><td class="n">1</td><td><b>화염구</b></td><td>피버에 들어갈 때마다 적 HP -1.5% → -3.5%</td></tr>
+      <tr><td class="n">2</td><td><b>마력 방벽</b></td><td>MISS 피해 1회 → 4회 흡수</td></tr>
+      <tr><td class="n">3</td><td><b>재생</b></td><td>16박마다 HP +2 → +6</td></tr>
+      <tr><td class="n">4</td><td><b>시간 감속</b></td><td>피버 지속 +2박 → +6박</td></tr>
+      <tr><td class="n">5</td><td><b>마력 순환</b></td><td>방어 중 MISS여도 게이지가 줄지 않음 1회 → 2회</td></tr>
+      <tr><td class="n">6</td><td><b>정신 집중</b></td><td>대인전에서 적 HP -4% → -10%로 시작</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="battle"><div class="wrap">
+  <div class="head">
+    <div class="kicker">Battle</div>
+    <h2>버티다가, 피버에 몰아쳐요</h2>
+    <p>이야기에서 전투가 벌어지면 답변 아래에 전투 화면이 붙어요. 승패는 AI가 정하지 않고, 당신이 직접 친 결과로만 정해져요.</p>
+  </div>
+  <div class="shots">
+    <figure class="shot"><img src="shot-menu.jpg" alt="난이도 선택 화면" loading="lazy"><figcaption><b>01 · SELECT</b>모드(권장은 폰 모드)와 배속, 랭크를 고르고 「입장」을 눌러요.</figcaption></figure>
+    <figure class="shot"><img src="shot-defense.jpg" alt="방어 구간 화면" loading="lazy"><figcaption><b>02 · DEFENSE</b>내려오는 노트를 박자에 맞춰 쳐서 콤보를 쌓아요. 놓치면 내 HP가 깎여요.</figcaption></figure>
+    <figure class="shot"><img src="shot-fever.jpg" alt="피버 공격 화면" loading="lazy"><figcaption><b>03 · FEVER ATTACK</b>콤보가 차면 화면이 붉게 바뀌어요. 이때 친 노트만 적 HP를 깎아요.</figcaption></figure>
+    <figure class="shot"><img src="shot-result.jpg" alt="결과 화면" loading="lazy"><figcaption><b>04 · RESULT</b>적 HP를 0으로 만들면 CLEAR. 「결과 보고」를 누르면 이야기가 이어져요.</figcaption></figure>
+  </div>
+
+  <h3 class="sub">규칙</h3>
+  <div class="grid g3">
+    <div class="card"><span class="tag mint">DEFENSE</span><h3>방어</h3><p>노트를 맞히면 콤보가 쌓이고 피버 게이지가 차요. MISS가 나면 내 HP가 깎이고 게이지가 절반으로 줄어요. F랭크는 노트의 30%, SSS는 10%를 놓치면 쓰러져요.</p></div>
+    <div class="card"><span class="tag hot">FEVER</span><h3>피버 공격</h3><p>게이지가 다 차면 16박 동안 공격 차례예요. PERFECT는 1.5, GOOD은 1의 피해를 줘요. 피버 중에 놓치면 공격이 끊겨요.</p></div>
+    <div class="card"><span class="tag">RESULT</span><h3>승패</h3><p>시간 안에 적 HP를 0으로 만들면 승리예요. 내 HP가 0이 되거나 시간이 끝나면(TIME OVER) 패배예요.</p></div>
+    <div class="card"><h3>게이트 · 약 30초</h3><p>마수 토벌이에요. 짧고 적 체력이 적어요. 이기면 토벌 보수가 나와요.</p></div>
+    <div class="card"><h3>대인전 · 약 60초</h3><p>생도·헌터와의 결투예요. 길고 적 체력이 많아 피버를 여러 번 열어야 해요. 금요일 석차전과 헌터넷 의뢰에서는 상금이 나와요.</p></div>
+    <div class="card"><h3>내 랭크 = 깬 최고 난이도</h3><p>게이트든 대인전이든, 폰이든 PC든 이긴 가장 높은 난이도가 내 랭크가 돼요. S랭크 생도를 결투로 이기면 바로 S예요.</p></div>
+  </div>
+
+  <h3 class="sub">폰 모드(권장)와 PC 모드(하드)</h3>
+  <div class="grid g2" style="margin-bottom:14px">
+    <div class="card"><span class="tag mint">권장</span><h3>폰 모드 · 기본 난이도</h3><p>이름은 폰 모드지만 <b>컴퓨터에서도 할 수 있어요.</b> 키보드 D · F · J · K로 쳐도 되고 마우스로 눌러도 돼요. 판정이 넉넉하고 채보가 쉬워서, 처음이라면 폰이든 컴퓨터든 이 모드로 시작하세요. 이야기를 즐기는 데는 이 모드로 충분해요.</p></div>
+    <div class="card"><span class="tag hot">HARD</span><h3>PC 모드 · 하드 모드</h3><p>리듬게임에 익숙한 사람을 위한 도전 모드예요. 키보드만 받고, 판정 범위가 폰 모드의 절반 수준으로 좁아요. 노트가 더 빠르고 촘촘하게 쏟아지며 A랭크부터는 16분음표가 섞여요. 대신 이기면 보수와 상금이 20% 더 나와요.</p></div>
+  </div>
+  <div class="note">전투 화면은 폰이든 컴퓨터든 폰 모드로 먼저 열려요. 하드 모드에 도전하려면 입장하기 전에 위쪽의 「PC · 하드」를 누르세요. 모드는 전투마다 고를 수 있고, 어느 모드로 이기든 랭크는 똑같이 올라요.</div>
+  <div class="scroll" style="margin-top:14px"><table>
+    <thead><tr><th></th><th>폰 모드 (권장)</th><th>PC 모드 (하드)</th></tr></thead>
+    <tbody>
+      <tr><td><b>치는 법</b></td><td>폰: 화면 아래 네 칸을 터치<br>컴퓨터: 키보드 D · F · J · K 또는 마우스</td><td>키보드 D · F · J · K만 (터치와 마우스는 받지 않아요)</td></tr>
+      <tr><td><b>판정 범위</b></td><td class="n">PERFECT ±60ms · GOOD ±130ms</td><td class="n">PERFECT ±33ms · GOOD ±80ms</td></tr>
+      <tr><td><b>빠르기</b></td><td>F 90 BPM ~ SSS 158 BPM</td><td>F 90 BPM ~ SSS 200 BPM</td></tr>
+      <tr><td><b>채보</b></td><td>16분음표 없음. 동시치기는 왼쪽 두 칸과 오른쪽 두 칸에서 하나씩만</td><td>밀도가 높고 A랭크부터 16분음표가 나와요</td></tr>
+      <tr><td><b>보상</b></td><td>기본</td><td>이기면 토벌 보수·상금 <b>+20%</b></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="sub">랭크별 빠르기 (BPM)</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>모드</th><th class="n">F</th><th class="n">E</th><th class="n">D</th><th class="n">C</th><th class="n">B</th><th class="n">A</th><th class="n">S</th><th class="n">SS</th><th class="n">SSS</th></tr></thead>
+    <tbody>
+      <tr><td><b>폰</b></td><td class="n">90</td><td class="n">96</td><td class="n">104</td><td class="n">112</td><td class="n">120</td><td class="n">128</td><td class="n">138</td><td class="n">148</td><td class="n">158</td></tr>
+      <tr><td><b>PC</b></td><td class="n">90</td><td class="n">100</td><td class="n">112</td><td class="n">124</td><td class="n">136</td><td class="n">150</td><td class="n">165</td><td class="n">182</td><td class="n">200</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>배속</h3><p>노트가 내려오는 속도를 x1.0~x3.0(0.25 단위)에서 골라요. 박자와 난이도는 그대로이고 보이는 간격만 바뀌어요. 폰과 PC를 따로 기억해요.</p></div>
+    <div class="card"><h3>수업 = 싱크 보정</h3><p>월·화·목 수업에서 일정한 박자의 노트 32개를 치면, 내 손이 빠른지 늦은지를 재서 판정 위치를 맞춰 줘요. 판정 범위의 넓이는 그대로라 난이도는 바뀌지 않아요. 훈련장에서도 언제든 다시 잴 수 있어요.</p></div>
+    <div class="card"><h3>공정 규칙</h3><ul><li>실전은 입장하는 순간 기록돼요. <b>재도전이 없어요.</b></li><li>도중에 나가면 패배(도중 이탈)로 남아요.</li><li>같은 모드·종류·랭크는 항상 같은 채보가 나와요.</li><li>연습 모드는 기록이 남지 않고 동료·스킬도 적용되지 않아요.</li></ul></div>
+    <div class="card"><h3>동료가 있으면</h3><p>출전 동료 수만큼 판정 범위가 넓어져요(1명 +10%, 2명 +18%, 3명 +24%. SSS에서는 절반). 호감도 60 이상인 동료는 고유 능력도 보태 줘요.</p></div>
+  </div>
+</div></section>
+
+<section id="phone"><div class="wrap">
+  <div class="head">
+    <div class="kicker">Phone HUD</div>
+    <h2>답변마다 붙는 폰, 앱 여덟 개</h2>
+    <p>매 답변 끝에 생도 폰이 붙어요. 홈에는 시간·날짜·지금 위치·내 랭크·잔액·출전 동료가 보이고, 오늘 일정 카드가 떠요. 글로 직접 써도 되고 폰 버튼을 눌러도 돼요. 아래는 실제 폰 화면이에요(예시 데이터).</p>
+  </div>
+  <div class="screens">
+    <figure class="scr"><div class="ph"><img src="hud-setup.jpg" alt="시작 설정 화면" loading="lazy"></div><figcaption><b>00 · START</b><strong>시작 설정</strong>첫 답변의 폰에 한 번만 떠요. 입교(3월 2일)나 편입 날짜, 검·마법의 길, 소꿉친구를 고르고 「이 설정으로 시작」을 누르면 돼요. 한 번 정하면 그 방에서는 바꿀 수 없어요.</figcaption></figure>
+    <figure class="scr"><div class="ph"><img src="hud-home.jpg" alt="홈 화면" loading="lazy"></div><figcaption><b>01 · HOME</b><strong>홈</strong>지금 시간·날짜·위치, 내 랭크와 잔액, 오늘 일정, 내 스킬과 출전 동료가 한눈에 보여요. 앱 아이콘의 숫자는 새로 온 소식이에요.</figcaption></figure>
+    <figure class="scr"><div class="ph"><img src="hud-talk.jpg" alt="톡 화면" loading="lazy"></div><figcaption><b>02 · TALK</b><strong>톡</strong>인물이 보낸 메시지가 얼굴 사진과 함께 사람별로 쌓여요. 호감도 20 이상이거나 소꿉친구·동료인 인물이 목록에 떠요.</figcaption></figure>
+    <figure class="scr"><div class="ph"><img src="hud-chat.jpg" alt="톡 대화 화면" loading="lazy"></div><figcaption><b>03 · TALK</b><strong>톡 대화</strong>이름을 누르면 대화가 열려요. 아래 칸에 적고 「전송」을 누르면 내가 먼저 연락할 수 있어요(한 턴을 써요).</figcaption></figure>
+    <figure class="scr"><div class="ph"><img src="hud-sns.jpg" alt="SNS 화면" loading="lazy"></div><figcaption><b>04 · FEED</b><strong>SNS</strong>인물들의 글에 좋아요와 댓글을 달고 내 글도 올려요. 좋아요는 턴을 쓰지 않아요. 결투가 화제가 되면 보도부가 기사를 써요.</figcaption></figure>
+    <figure class="scr"><div class="ph"><img src="hud-board.jpg" alt="커뮤니티 화면" loading="lazy"></div><figcaption><b>05 · BOARD</b><strong>커뮤니티</strong>생도와 헌터들의 익명 게시판이에요. 글을 누르면 반응을 볼 수 있고, 내가 글을 쓸 수도 있어요.</figcaption></figure>
+    <figure class="scr"><div class="ph"><img src="hud-bond.jpg" alt="인연 화면" loading="lazy"></div><figcaption><b>06 · BOND</b><strong>인연</strong>만난 인물의 호감도와 단계가 높은 순으로 보여요. 위쪽 카드에서 동아리를 정하고, 출전 편성 칩을 눌러 함께 싸울 동료 3명을 골라요(둘 다 턴을 쓰지 않아요).</figcaption></figure>
+    <figure class="scr"><div class="ph"><img src="hud-person.jpg" alt="인물 상세 화면" loading="lazy"></div><figcaption><b>07 · BOND</b><strong>인물 상세</strong>인물을 누르면 랭크·호감도·고유 능력이 나와요. 조건이 되면 「동료 제안」이, 동료가 되면 「대기로 돌리기」「동료 해제」가 보여요.</figcaption></figure>
+    <figure class="scr"><div class="ph"><img src="hud-net.jpg" alt="헌터넷 화면" loading="lazy"></div><figcaption><b>08 · NET</b><strong>헌터넷</strong>게이트 토벌과 대인전 의뢰가 올라와요. 「수주하고 입장」을 누르면 그 의뢰의 전투로 이어져요. 지역마다 나오는 랭크가 달라요.</figcaption></figure>
+    <figure class="scr"><div class="ph"><img src="hud-map.jpg" alt="지도 · 카르멘 섬 화면" loading="lazy"></div><figcaption><b>09 · MAP</b><strong>지도 · 카르멘 섬</strong>시설을 누르면 열리는 시간과 주로 있는 사람이 나오고, 「이동」을 누르면 그곳으로 가요. 「내 방」「본토로(승강장)」 바로가기가 있어요.</figcaption></figure>
+    <figure class="scr"><div class="ph"><img src="hud-busan.jpg" alt="지도 · 부산 화면" loading="lazy"></div><figcaption><b>10 · MAP</b><strong>지도 · 부산</strong>부산 16개 구·군이에요. 구를 누르면 게이트 랭크 범위와 정보가 나와요. 지도 위 글자 배지는 지금 떠 있는 의뢰예요.</figcaption></figure>
+    <figure class="scr"><div class="ph"><img src="hud-cal.jpg" alt="캘린더 화면" loading="lazy"></div><figcaption><b>11 · CALENDAR</b><strong>캘린더</strong>학사 일정과 행사에 점이 찍혀요. 날짜를 고르고 내 일정을 3개까지 적어 두면 그날 그 약속이 실제로 일어나요.</figcaption></figure>
+    <figure class="scr"><div class="ph"><img src="hud-license.jpg" alt="확인증 화면" loading="lazy"></div><figcaption><b>12 · LICENSE</b><strong>확인증</strong>내 랭크와 전적, 걷는 길과 고유 스킬, 판정(싱크) 보정값, 난이도별 최고 정확도 표가 적혀 있어요.</figcaption></figure>
+  </div>
+  <div class="note">버튼 가운데 메시지를 보내는 것(이동, 동료 제안, SNS 댓글, 수업 듣기 등)은 확인창이 뜨고 한 턴을 써요. 좋아요, 출전 편성, 동아리 선택, 일정 쓰기는 턴을 쓰지 않아요.</div>
+</div></section>
+
+<section id="bond"><div class="wrap">
+  <div class="head">
+    <div class="kicker">Bond</div>
+    <h2>가까워지면 함께 싸워요</h2>
+    <p>호감도는 0에서 100까지예요. 같은 자리에 있거나 톡·댓글을 주고받은 인물만 오르고, 한 턴에 조금씩만 올라요(59까지는 +2, 60부터는 +1).</p>
+  </div>
+  <div class="steps">
+    <div><b>0–19</b><strong>낯섦</strong><span>이름과 얼굴만 아는 사이</span></div>
+    <div><b>20–39</b><strong>아는 사이</strong><span>먼저 톡 보내기, SNS 맞팔로우</span></div>
+    <div><b>40–59</b><strong>친구</strong><span>동료 영입(랭크 조건이 맞으면)</span></div>
+    <div><b>60–79</b><strong>신뢰</strong><span>고유 능력이 전투에 적용</span></div>
+    <div><b>80–100</b><strong>특별</strong><span>고백 이벤트, 개인 루트</span></div>
+  </div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><h3>동료는 생도 15명</h3><p>1년 차 10명과 선배 5명이 동료가 돼요. 교직원과 외부 인물은 동료가 되지 않지만, 이야기에 따라 게스트로 한 명이 함께 싸울 수 있어요.</p></div>
+    <div class="card"><h3>랭크가 높을수록 어려워요</h3><p>나보다 한 단계 위까지는 호감도 40이면 돼요. 그보다 높으면 단계마다 10씩 더 필요해요. F일 때 S랭크 송유하는 90이 필요하지만, 내 랭크가 오르면 기준이 바로 내려가요.</p></div>
+    <div class="card"><h3>출전은 3명까지</h3><p>영입은 몇 명이든 되지만 전투에는 3명만 나가요. 상대에 맞춰 누구를 데려갈지 인연 앱에서 골라요. 호감도가 40 아래로 떨어진 채 오래 안 만나면 떠나요.</p></div>
+  </div>
+
+  <h3 class="sub">동료의 고유 능력 15개</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>역할</th><th>동료</th><th>랭크</th><th>능력</th><th>효과</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="4"><b>버티기</b></td><td>나윤슬</td><td><span class="rk">F</span></td><td><b>느긋한 박자</b></td><td>처음 MISS 3회를 GOOD으로 처리</td></tr>
+      <tr><td>박준호</td><td><span class="rk">E</span></td><td><b>사전 조사</b></td><td>시작 후 8박 동안 받는 피해 없음</td></tr>
+      <tr><td>고은채</td><td><span class="rk">E</span></td><td><b>물량 공세</b></td><td>게이트 승리 시 토벌 보수 +15%</td></tr>
+      <tr><td>임가온</td><td><span class="rk">D</span></td><td><b>치유</b></td><td>MISS 피해 -25%</td></tr>
+      <tr><td rowspan="4"><b>흐름 잡기</b></td><td>연보미</td><td><span class="rk">C</span></td><td><b>정비</b></td><td>GOOD 피해 없음</td></tr>
+      <tr><td>구현우</td><td><span class="rk">C</span></td><td><b>오기</b></td><td>방어 중 MISS가 나도 피버 게이지가 4분의 1만 줄어요</td></tr>
+      <tr><td>조하율</td><td><span class="rk">C</span></td><td><b>일섬</b></td><td>피버 공격력 +15%</td></tr>
+      <tr><td>우솔비</td><td><span class="rk">C</span></td><td><b>맞불</b></td><td>대인전에서만 피버 공격력 +25%</td></tr>
+      <tr><td rowspan="4"><b>몰아치기</b></td><td>최은비</td><td><span class="rk">B</span></td><td><b>응원 방송</b></td><td>피버에 필요한 콤보 -15%</td></tr>
+      <tr><td>방소담</td><td><span class="rk">B</span></td><td><b>초점</b></td><td>PERFECT 판정 범위 +15%</td></tr>
+      <tr><td>허다온</td><td><span class="rk">A</span></td><td><b>빙결</b></td><td>적 HP -12%로 시작</td></tr>
+      <tr><td>주시온</td><td><span class="rk">A</span></td><td><b>장난</b></td><td>적 HP가 절반이 되는 순간 피버 1회 즉시 발동</td></tr>
+      <tr><td rowspan="3"><b>결정타</b></td><td>송유하</td><td><span class="rk">S</span></td><td><b>곁에 서다</b></td><td>피버마다 MISS 1회까지 피버가 끊기지 않음</td></tr>
+      <tr><td>황보연</td><td><span class="rk">SS</span></td><td><b>질서</b></td><td>피버 지속 시간 +25% (16박 → 20박)</td></tr>
+      <tr><td>원겸</td><td><span class="rk">SS</span></td><td><b>완벽주의</b></td><td>PERFECT 10연속마다 HP +5</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="year"><div class="wrap">
+  <div class="head">
+    <div class="kicker">Calendar</div>
+    <h2>2027년 3월부터, 아카데미의 1년</h2>
+    <p>날짜와 요일은 폰이 계산해요. 그날 일정이 있으면 이야기가 그 시간에 맞춰 흘러가요.</p>
+  </div>
+  <div class="grid g4" style="margin-bottom:14px">
+    <div class="card"><span class="tag">월·화·목</span><h3>수업</h3><p>10:00~13:00. 들으면 싱크 보정과 스킬 경험치 +1. 건너뛰면 자유 시간이에요.</p></div>
+    <div class="card"><span class="tag">격주 수</span><h3>게이트 실습</h3><p>천세람 교관이 랭크를 정해 주는 과제 게이트예요. 3월 10일부터 2주마다.</p></div>
+    <div class="card"><span class="tag">매주 금</span><h3>공식 석차전</h3><p>결투장의 공개 대련일. 이기면 상금이 나오고 석차가 바뀌어요.</p></div>
+    <div class="card"><span class="tag">격주 수 밤</span><h3>동아리 활동</h3><p>실습이 없는 주 수요일 20:00~22:00. 전투 효과는 없지만, 부원들과 꾸준히 만나 가까워질 수 있어요.</p></div>
+    <div class="card"><span class="tag">그 밖에</span><h3>자유 시간</h3><p>게이트 토벌, 데이트, 부산 나들이. 무엇을 할지는 자유예요.</p></div>
+  </div>
+  <div class="cal">
+    <div><b>03.02</b><span>입교식<small>본관 대강당. 학장의 환영사와 수석의 선서, 기숙사 배정</small></span></div>
+    <div><b>03.08–12</b><span>동아리 모집 주간<small>중앙 광장에 부스가 서요. 보도부, 대련 연구회, 장비 공방회, 게이트 연구회, 온기 봉사단 중 한 곳에 들거나 무소속으로 남아요. 이날부터 폰 인연 앱에서 정할 수 있어요</small></span></div>
+    <div><b>03.16</b><span>마석추락기념일<small>1990년 한강에 거대마석이 떨어진 날. 수업 대신 기념식을 하고, 이날 하루만 심장석을 볼 수 있어요</small></span></div>
+    <div><b>03.24–25</b><span>신입 생도 합숙<small>기장 해안 수련원 1박 2일. 낮에는 현장 실습, 밤에는 모닥불</small></span></div>
+    <div><b>04.26–30</b><span>길드 체험 주간<small>부산 길드들이 쓸 만한 생도를 스카우트하러 와요</small></span></div>
+    <div><b>05.12–14</b><span>카르멘 축제<small>노점과 무대, 축제 한정 이벤트 결투, 마지막 밤 불꽃놀이</small></span></div>
+    <div><b>07.19–08.27</b><span>여름방학<small>7월 말 해운대 해안 합숙 훈련과 영도 원정</small></span></div>
+    <div><b>09.14–16</b><span>추석 연휴<small>고향과 가족, 소꿉친구와의 추억</small></span></div>
+    <div><b>10.04–08</b><span>아카데미 대항전<small>다른 도시와의 교류전. 석차전 상위자가 학교 대표</small></span></div>
+    <div><b>12.24</b><span>크리스마스 무도회<small>파트너를 정해 가는 무도회</small></span></div>
+    <div><b>2028.02.25</b><span>졸업식<small>3년 차 황보연, 방소담, 원겸이 졸업해요</small></span></div>
+  </div>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <div class="head">
+    <div class="kicker">Cast</div>
+    <h2>등장인물 25명</h2>
+    <p>모두 20세 이상 성인이에요. 누구든 소꿉친구로 고를 수 있어요.</p>
+  </div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="cast" id="castGrid"></div>
+</div></section>
+
+<section id="map"><div class="wrap">
+  <div class="head">
+    <div class="kicker">Busan</div>
+    <h2>어디로 가느냐에 따라 게이트가 달라요</h2>
+    <p>섬과 본토는 부산역 옆 아카데미 승강장으로 오가요. 구마다 열리는 게이트의 랭크 범위가 달라요. SSS 게이트는 지도에 없고, 이야기 속 특별한 사건으로만 열려요.</p>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>게이트 랭크</th><th>지역</th><th>이런 곳</th></tr></thead>
+    <tbody>
+      <tr><td class="n">F ~ D</td><td>중구 · 동구</td><td>남포동과 자갈치시장, 부산역과 아카데미 승강장</td></tr>
+      <tr><td class="n">F ~ C</td><td>부산진구</td><td>서면 번화가. 예소요의 단골 방송 장소</td></tr>
+      <tr><td class="n">E ~ C</td><td>연제구 · 남구 · 북구</td><td>헌터협회 부산지부, 이기대 해안, 낙동강변</td></tr>
+      <tr><td class="n">D ~ B</td><td>동래구 · 사상구 · 서구 · 금정구</td><td>온천과 옛 성터, 공업지대, 송도, 금정산</td></tr>
+      <tr><td class="n">C ~ A</td><td>수영구 · 기장군 · 강서구 · 사하구</td><td>광안리, 동쪽 해안, 낙동강 하구, 다대포</td></tr>
+      <tr><td class="n">B ~ S</td><td>해운대구</td><td>해운대 길드 본부가 있는 곳</td></tr>
+      <tr><td class="n">B ~ SS</td><td>영도구</td><td>태종대 절벽. 부산에서 가장 위험한 게이트</td></tr>
+    </tbody>
+  </table></div>
+  <h3 class="sub">카르멘 섬의 시설</h3>
+  <div class="grid g4">
+    <div class="card"><h3>본관 · 강의동</h3><p>학장실과 대강당, 검술반·마법반 강의실, 싱크 보정 수업을 하는 계측실</p></div>
+    <div class="card"><h3>결투장 · 훈련장</h3><p>금요일 석차전이 열리는 원형 경기장, 기록 없이 연습하는 훈련장</p></div>
+    <div class="card"><h3>기숙사 · 생활동</h3><p>1인 1실 별빛관과 해오름관(통금 없음), 식당, 매점, 의무실</p></div>
+    <div class="card"><h3>도서관 · 공방 · 하늘 정원</h3><p>조용한 만남의 도서관, 밤샘 잦은 장비 공방, 섬 가장자리의 고백 명소</p></div>
+  </div>
+</div></section>
+
+<section id="patch"><div class="wrap">
+  <div class="head">
+    <div class="kicker">Patch Notes</div>
+    <h2>지금까지 바뀐 것들</h2>
+  </div>
+  <ol class="patch" reversed>
+    <li>
+      <time datetime="2026-11-26T14:51">2026.11.26 14:51</time>
+      <div>
+        <h3>답변 머리줄 추가 (날짜 · 때 · 날씨 · 장소)</h3>
+        <p>모든 답변 첫 줄에 [2027년 3월 2일 (화), 오후, 맑음, 카르멘 아카데미 강의동 4층]처럼 지금 날짜와 때, 날씨, 장소가 표시돼요. 날짜와 장소는 폰 상태창과 같은 값이고, 날씨는 계절에 맞게 정해지며 바뀔 일이 없으면 그대로 이어져요.</p>
+        <p>대화가 길어져도 이야기 속 날짜가 흔들리지 않도록 돕는 장치예요.</p>
+      </div>
+    </li>
+    <li>
+      <time datetime="2026-11-24">2026.11.24</time>
+      <div>
+        <h3>카르멘 아카데미 공개</h3>
+        <p>루나톡에서 플레이할 수 있게 됐어요.</p>
+      </div>
+    </li>
+  </ol>
+</div></section>
+
+<footer><div class="wrap">
+  <h2>같은 세계의 다른 이야기</h2>
+  <p>카르멘 아카데미는 「스테이시」 세계관의 한 편이에요. 이 작품만 해도 이야기는 온전히 완결돼요. 세계 전체가 궁금하다면 아래에서 볼 수 있어요.</p>
+  <a class="btn" href="https://lunatalk.chat/character/detail/75270" target="_blank" rel="noopener noreferrer">루나톡에서 플레이하기 ↗</a>
+  <a class="btn" style="margin-left:8px" href="../">세계관 전체 알아보기</a>
+  <p style="margin-top:18px">같은 세계의 다른 이야기: <a href="../onair/">스테이시 온에어! ↗</a> · <a href="../deadline/">데드라인 ↗</a></p>
+</div></footer>
+
+<script>
+// 사진을 올린 인물은 PHOTO 에 '인물코드': '파일 경로'를 적으면 그 자리에 사진이 들어가요. 예: yuha: 'img/yuha.webp'
+var PHOTO = {};
+['yuha','daon','eunbi','hayul','solbi','gaon','eunchae','yunseul','hyunwoo','junho','boyeon','gyeom','sodam','sion','bomi',
+ 'sehwa','gunwoo','seram','eungyeol','soyeon','yeoreum','byeol','gaeul','soyo','taeha'].forEach(function (c) { PHOTO[c] = 'img/' + c + '.webp'; });
+var CAST = [
+  { g: '1년 차', list: [
+    ['yuha', '송유하', 21, 'S', '1년 차 수석', '차분하고 다정해요. 누구에게나 친절하지만 결투에서는 봐주지 않아요.', '낮게 묶은 밤색 포니테일, 호박색 눈, 리본 머리끈 · 장검', '곁에 서다'],
+    ['daon', '허다온', 21, 'A', '수석 자리를 노리는 라이벌', '냉정하고 자존심이 세요. 인정한 상대에게만 말이 많아져요.', '긴 흑발에 흰 브릿지 한 줄, 얼음빛 푸른 눈 · 지팡이', '빙결'],
+    ['eunbi', '최은비', 20, 'B', '반의 분위기 메이커', '밝고 오지랖이 넓어요. SNS를 손에서 놓지 못해요.', '산호색 웨이브 단발, 갈색 눈, 헤어밴드 · 완드', '응원 방송'],
+    ['hayul', '조하율', 20, 'C', '말수 적은 검사', '무뚝뚝하지만 의리가 있어요. 단 것을 몰래 좋아해요.', '애쉬 블론드 한 갈래 땋은 머리, 청회색 눈 · 카타나', '일섬'],
+    ['solbi', '우솔비', 20, 'C', '결투광 격투가', '쾌활하고 단순해요. 지면 바로 재대결을 신청해요.', '짙은 갈색 양쪽 올림머리, 금색 눈, 뺨의 반창고 · 건틀릿', '맞불'],
+    ['gaon', '임가온', 20, 'D', '소심한 치유사', '겁이 많고 사과를 입에 달고 살아요. 남을 돕는 데는 망설임이 없어요.', '연보라색 긴 반묶음 머리, 회색 눈, 처진 눈매 · 지팡이', '치유'],
+    ['eunchae', '고은채', 21, 'E', '재벌가 아가씨', '츤데레예요. 돈으로 해결하려다 혼나요.', '백금발 드릴 트윈테일, 보라색 눈 · 쌍권총', '물량 공세'],
+    ['yunseul', '나윤슬', 20, 'F', '같은 꼴찌 동기', '느긋한 잠꾸러기예요. 의외로 눈치가 빨라요.', '크림색 사이드 포니테일, 하늘색 눈, 늘 졸린 눈 · 마도서', '느긋한 박자'],
+    ['hyunwoo', '구현우', 21, 'C', '시비 거는 라이벌 (남)', '결투를 좋아하고 지는 걸 못 참아요. 사실 정이 많아요.', '애쉬 브라운 투블럭, 은회색 눈, 한쪽 귀걸이 · 대검', '오기'],
+    ['junho', '박준호', 20, 'E', '절친 (남)', '정보통에 수다쟁이예요. 연애 상담을 해 줘요.', '부스스한 짧은 연갈색 머리, 동그란 갈색 눈 · 단검', '사전 조사']
+  ]},
+  { g: '선배', list: [
+    ['boyeon', '황보연', 23, 'SS', '3년 차 · 생도회장', '우아하고 엄격해요. 규칙을 어긴 생도에게는 직접 결투를 신청해요.', '끝으로 갈수록 청록으로 물드는 긴 흑발, 짙은 청록 눈 · 창', '질서'],
+    ['gyeom', '원겸', 24, 'SS', '3년 차 · 생도회 부회장 (남)', '예의 바른 완벽주의자예요. 황보연의 오른팔이에요.', '길게 길러 묶은 짙은 금발, 보라색 눈 · 레이피어', '완벽주의'],
+    ['sodam', '방소담', 23, 'B', '3년 차 · 보도부장', '특종 사냥꾼이에요. 급성장하는 당신을 취재 대상으로 찍었어요.', '회청색 숏컷, 갈색 눈, 목에 건 카메라 · 활', '초점'],
+    ['sion', '주시온', 22, 'A', '2년 차 · 장난꾸러기 선배', '놀리기를 좋아하고 속을 보여 주지 않아요.', '구릿빛 긴 웨이브 머리, 초록 눈, 주근깨 · 카드', '장난'],
+    ['bomi', '연보미', 22, 'C', '2년 차 · 장비 공방 운영', '기계와 무기 이야기만 나오면 말이 빨라져요.', '초콜릿색 단발에 반다나, 노란 눈, 공방 앞치마 · 워해머', '정비']
+  ]},
+  { g: '교직원', list: [
+    ['sehwa', '함세화', 45, 'SSS', '학장 (은퇴 헌터)', '2006년 첫 게이트에서 각성한 1세대 헌터예요. 늘 웃으며 느긋하게 말하지만 속은 누구보다 냉정해요.', '땋아 올린 와인빛 긴 머리, 붉은 눈, 검은 정장과 학장 망토', ''],
+    ['gunwoo', '석건우', 38, 'SS', '전투 교관 (남)', '말보다 주먹이에요. 생도를 아끼지만 절대 티를 내지 않아요.', '아주 짧은 흑발, 얼굴을 가로지르는 흉터, 큰 체격 · 맨주먹', ''],
+    ['seram', '천세람', 34, 'S', '게이트 토벌 실습 교관', '군인 말투를 써요. 과제 게이트의 랭크를 정하는 사람이에요.', '남색 짧은 머리, 오른쪽 눈 안대, 은색 눈 · 군도', ''],
+    ['eungyeol', '하은결', 31, 'S', '대인전 교관 · 결투 심판', '공정함에 집착해요. 승부에 사정은 봐주지 않아요.', '진홍색 하이 포니테일, 회색 눈 · 쌍검', ''],
+    ['soyeon', '엄소연', 29, 'A', '마력학 이론 교관', '덜렁이 천재예요. 실험하다 자주 폭발을 일으켜요.', '헝클어진 꿀색 금발, 둥근 안경, 흰 가운', ''],
+    ['yeoreum', '탁여름', 31, 'A', '의무실 의사', '나른한 누나 같은 말투예요. 다친 생도에게만 엄해져요.', '낮게 묶은 민트색 트윈테일, 연두색 눈', '']
+  ]},
+  { g: '부산 사람들', list: [
+    ['byeol', '독고별', 30, 'SS', '해운대 길드 마스터', '호탕한 누님이에요. 쓸 만한 생도를 스카우트하러 다녀요.', '짙은 피부, 여러 갈래로 땋은 긴 흑발, 금빛 눈 · 전투 도끼', ''],
+    ['gaeul', '명가을', 27, 'S', '헌터협회 부산지부 감찰관', '원칙주의자예요. 당신의 급성장을 의심해요.', '쪽진 적갈색 올림머리, 외알 안경, 짙은 갈색 눈 · 채찍', ''],
+    ['soyo', '예소요', 24, 'B', '헌터 스트리머', '조회수에 목숨을 걸어요. 당신과 합동 방송을 노려요. 서울에서 내려온 사연이 있어요.', '끝이 민트빛으로 물든 은빛 라일락색 긴 생머리, 분홍 눈 · 완드와 드론', ''],
+    ['taeha', '국태하', 29, 'B', '매점 주인 겸 정보상 (남)', '능글맞은 장사꾼이에요. 돈만 주면 뭐든 알아다 줘요.', '회갈색 반묶음 머리, 실눈', '']
+  ]}
+];
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+var tabs = document.getElementById('tabs'), grid = document.getElementById('castGrid');
+function show(i) {
+  [].forEach.call(tabs.children, function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+  grid.textContent = '';
+  CAST[i].list.forEach(function (c) {
+    var card = el('article', 'person'), photo = el('div', 'photo');
+    if (PHOTO[c[0]]) { var im = el('img'); im.src = PHOTO[c[0]]; im.alt = c[1]; im.loading = 'lazy'; photo.appendChild(im); }
+    else { photo.appendChild(el('span', 'ph', c[3])); photo.appendChild(el('small', '', '사진 준비 중')); }
+    var box = el('div', 'in'), h = el('h3', '', c[1]);
+    h.appendChild(el('span', 'rk', c[3])); h.appendChild(el('span', 'age', c[2] + '세'));
+    box.appendChild(h); box.appendChild(el('div', 'role', c[4])); box.appendChild(el('p', '', c[5])); box.appendChild(el('p', 'look', c[6]));
+    if (c[7]) { var ab = el('p', 'ab'); ab.appendChild(el('b', '', '동료 능력 ')); ab.appendChild(document.createTextNode(c[7])); box.appendChild(ab); }
+    card.appendChild(photo); card.appendChild(box); grid.appendChild(card);
+  });
+}
+CAST.forEach(function (gr, i) {
+  var b = el('button', '', gr.g + ' ' + gr.list.length); b.type = 'button'; b.setAttribute('role', 'tab');
+  b.onclick = function () { show(i); }; tabs.appendChild(b);
+});
+show(0);
+</script>
+</html>
