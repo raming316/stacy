@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="스테이시 세계관: 2030년 서울의 마법소녀와 빌런, 부산의 헌터 아카데미, 대전의 저항. 하나로 이어진 세 작품을 소개해요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="스테이시 세계관">
+<meta property="og:description" content="스테이시 세계관: 2030년 서울의 마법소녀와 빌런, 부산의 헌터 아카데미, 대전의 저항. 하나로 이어진 세 작품을 소개해요.">
+<meta property="og:url" content="https://raming316.github.io/stacy/">
+<title>스테이시 세계관</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column on ivory paper; white sheets for works; lilac marks Seoul (magical girls), mint marks the provinces (hunters) */
+:root {
+  --paper: #faf7f0;
+  --sheet: #ffffff;
+  --ink: #26231f;
+  --ink-soft: #6b655c;
+  --rule: #e8e1d3;
+  --seoul: #7b62a8;
+  --seoul-tint: #f3eff9;
+  --hunter: #2c8077;
+  --hunter-tint: #ecf6f4;
+  --gold: #a8873f;
+  --f-display: "Gowun Batang", "Nanum Myeongjo", "Batang", serif;
+  --f-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--f-display); font-weight: 700; text-wrap: balance; margin: 0; line-height: 1.35; }
+p { margin: 0; }
+.eyebrow {
+  font-size: 12px; letter-spacing: .14em; color: var(--ink-soft); font-weight: 600;
+}
+section { padding-block: 56px; border-top: 1px solid var(--rule); }
+.sec-head { display: grid; gap: 10px; margin-bottom: 32px; max-width: 640px; }
+.sec-head h2 { font-size: clamp(24px, 3.2vw, 30px); }
+.sec-head p { color: var(--ink-soft); }
+
+/* Hero */
+.hero { padding-block: 64px 56px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.hero h1 { font-size: clamp(34px, 6vw, 56px); letter-spacing: -.01em; }
+.hero .date { font-family: var(--f-display); color: var(--seoul); font-size: 18px; margin-bottom: 14px; }
+.hero .lede { margin-top: 20px; font-size: 17px; max-width: 34em; }
+.hero .lede + .lede { margin-top: 12px; color: var(--ink-soft); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 26px; font-size: 14px; color: var(--ink-soft); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.dot.s { background: var(--seoul); } .dot.h { background: var(--hunter); }
+
+.echo { width: 100%; max-width: 400px; justify-self: center; margin: 0; }
+.echo svg { width: 100%; height: auto; display: block; }
+.echo text { font-family: var(--f-body); }
+.map-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin-top: 10px; font-size: 12.5px; color: var(--ink-soft); }
+.map-key span { display: inline-flex; align-items: center; gap: 6px; }
+.dot.o { background: var(--sheet); border: 1.6px solid var(--hunter); width: 9px; height: 9px; }
+@media (prefers-reduced-motion: no-preference) {
+  .ring { animation: breathe 6s ease-in-out infinite; }
+  .ring.r2 { animation-delay: 1s; } .ring.r3 { animation-delay: 2s; } .ring.r4 { animation-delay: 3s; }
+  @keyframes breathe { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+}
+
+/* Two kinds of awakened */
+.kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.kind { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 26px 24px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+.kind h3 { font-size: 22px; }
+.kind .where { font-size: 13px; font-weight: 600; letter-spacing: .06em; }
+.kind.s { border-top: 3px solid var(--seoul); } .kind.s .where { color: var(--seoul); }
+.kind.h { border-top: 3px solid var(--hunter); } .kind.h .where { color: var(--hunter); }
+dl.facts { margin: 0; display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 8px 14px; font-size: 15px; }
+dl.facts dt { color: var(--ink-soft); }
+dl.facts dd { margin: 0; }
+.note { margin-top: 20px; font-size: 15px; color: var(--ink-soft); max-width: 46em; }
+
+/* Institutions */
+.orgs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--ink); }
+.org { padding: 20px 20px 22px 0; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.org + .org { padding-left: 20px; border-left: 1px solid var(--rule); }
+.org h3 { font-size: 19px; }
+.org .tag { font-size: 12px; font-weight: 600; letter-spacing: .06em; }
+.org.s .tag { color: var(--seoul); } .org.h .tag { color: var(--hunter); } .org.n .tag { color: var(--gold); }
+.org p { font-size: 15px; }
+.guilds { margin-top: 28px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 22px 24px; }
+.guilds h3 { font-size: 17px; margin-bottom: 12px; }
+.guild-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
+.guild-list b { font-weight: 600; }
+.guild-list .side { font-size: 12px; margin-left: 6px; color: var(--ink-soft); }
+
+
+/* Works */
+.works { display: grid; gap: 22px; }
+.work { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 28px 26px; display: grid; gap: 14px; min-width: 0; }
+.work-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.badge { font-size: 12px; font-weight: 600; letter-spacing: .04em; border-radius: 999px; padding: 3px 11px; }
+.badge.live { background: var(--seoul); color: #fff; }
+.badge.soon { background: var(--paper); color: var(--ink-soft); border: 1px solid var(--rule); }
+.work .meta { font-size: 14px; color: var(--ink-soft); }
+.work h3 { font-size: clamp(22px, 3vw, 28px); }
+.work.featured { border-color: #d9cfe9; box-shadow: 0 1px 0 var(--rule), 0 12px 30px -22px rgba(80, 60, 120, .35); }
+.work.featured .lede { font-size: 17px; }
+.feature-list { margin: 4px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; font-size: 15px; }
+.feature-list li { padding-left: 16px; position: relative; }
+.feature-list li::before { content: ""; position: absolute; left: 0; top: .78em; width: 7px; height: 1px; background: var(--seoul); }
+.feature-list b { font-weight: 600; }
+.dlc-list { margin: 2px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 28px; font-size: 15px; }
+.dlc-list li { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.dlc-list .badge { flex: none; font-size: 11px; padding: 2px 9px; }
+.dlc-list .no { flex: none; font-size: 13px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.dlc-list li.next b { color: var(--ink-soft); font-weight: 600; }
+.dlc-head { margin: 10px 0 0; font-size: 12px; font-weight: 600; color: var(--ink-soft); letter-spacing: .08em; }
+.work-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 6px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; background: var(--seoul); color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; padding: 11px 20px; border-radius: 999px; transition: background .2s; }
+.btn:hover { background: #664e93; }
+.btn:focus-visible { outline: 2px solid var(--seoul); outline-offset: 3px; }
+.btn.ghost { background: transparent; color: var(--seoul); border: 1px solid var(--seoul); padding: 10px 19px; }
+.btn.ghost:hover { background: var(--paper); }
+.soon-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.work.upcoming { gap: 12px; }
+.work.upcoming.h { border-top: 3px solid var(--hunter); }
+.work.upcoming.w { border-top: 3px solid var(--gold); grid-column: 1 / -1; }
+.work.upcoming p { font-size: 15px; }
+.work.upcoming .bg-label { font-size: 12px; font-weight: 600; color: var(--ink-soft); letter-spacing: .08em; }
+
+/* Timeline: year column, a rail with a dot coloured by place, then the event */
+.era { margin: 34px 0 6px; font-family: var(--f-display); font-size: 18px; font-weight: 700; }
+.era:first-of-type { margin-top: 0; }
+.era small { font-family: var(--f-body); font-size: 13px; font-weight: 500; color: var(--ink-soft); margin-left: 8px; }
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li { display: grid; grid-template-columns: 6.6em 18px minmax(0, 1fr); gap: 0 14px; }
+.timeline .when { padding-block: 13px; text-align: right; font-family: var(--f-display); font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.timeline .rail { position: relative; }
+.timeline .rail::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--rule); }
+.timeline li:first-child .rail::before { top: 24px; }
+.timeline li:last-child .rail::before { bottom: calc(100% - 24px); }
+.timeline .rail::after { content: ""; position: absolute; left: 50%; top: 24px; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--seoul); box-shadow: 0 0 0 3px var(--paper); }
+.timeline li.h .rail::after { background: var(--hunter); }
+.timeline li.w .rail::after { background: var(--gold); }
+.timeline li.big .rail::after { width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; }
+.timeline .what { padding-block: 12px; min-width: 0; }
+.timeline .what b { font-weight: 600; }
+.timeline .what p { font-size: 15.5px; }
+.timeline .what p + p { margin-top: 4px; color: var(--ink-soft); font-size: 14.5px; }
+.timeline .in { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--seoul); background: var(--seoul-tint); border-radius: 999px; padding: 2px 10px; }
+.timeline li.h .in { color: var(--hunter); background: var(--hunter-tint); }
+.timeline li.w .in { color: var(--gold); background: #f7f1e3; }
+@media (max-width: 760px) {
+  .timeline li { grid-template-columns: 18px minmax(0, 1fr); gap: 0 12px; }
+  .timeline .when { grid-column: 2; grid-row: 1; text-align: left; padding-block: 12px 0; font-size: 15px; }
+  .timeline .rail { grid-column: 1; grid-row: 1 / span 2; }
+  .timeline .what { grid-column: 2; grid-row: 2; padding-block: 2px 14px; }
+  .timeline li:last-child .rail::before { bottom: calc(100% - 24px); }
+}
+
+.standalone { margin-top: 30px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: start; background: var(--hunter-tint); border-radius: 6px; padding: 20px 22px; }
+.standalone .mark { font-family: var(--f-display); font-size: 26px; line-height: 1; color: var(--hunter); }
+.standalone p { font-size: 15px; }
+
+footer { border-top: 1px solid var(--rule); padding-block: 28px 44px; font-size: 13px; color: var(--ink-soft); }
+
+@media (max-width: 760px) {
+  .hero { padding-block: 40px 40px; }
+  .hero-grid, .kinds, .soon-grid { grid-template-columns: 1fr; }
+  .echo { max-width: 320px; }
+  .orgs { grid-template-columns: 1fr; }
+  .org, .org + .org { padding: 18px 0; border-left: 0; }
+  .org + .org { border-top: 1px solid var(--rule); }
+  .guild-list, .feature-list, .dlc-list { grid-template-columns: 1fr; }
+  section { padding-block: 44px; }
+  .work { padding: 22px 18px; }
+  dl.facts { grid-template-columns: 4.8em minmax(0, 1fr); }
+}
+a:focus-visible { outline: 2px solid var(--seoul); outline-offset: 3px; }
+</style>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="date">1990년 3월 16일</p>
+      <h1>한강에 별이<br>떨어졌다</h1>
+      <p class="lede">거대마석 「스테이시」가 서울 한복판에 박힌 날, 세상은 마법을 알게 됐어요. 서울에는 마법소녀와 빌런이 태어났고, 떨어지며 흩어진 마력의 잔향은 바람을 타고 전국으로 퍼졌어요.</p>
+      <p class="lede">이곳은 그 한 세계에서 벌어지는 여러 이야기를 모아 둔 곳이에요.</p>
+      <div class="legend" aria-label="색 안내">
+        <span><i class="dot s"></i>서울 · 마법소녀와 빌런</span>
+        <span><i class="dot h"></i>지방 · 헌터</span>
+      </div>
+    </div>
+    <figure class="echo" aria-label="대한민국 지도. 서울의 스테이시에서 잔향이 퍼져 나가고, 인천·대전·대구·광주·울산·부산 여섯 광역시가 표시되어 있음" role="img">
+      <svg viewBox="0 0 290 318" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="land">
+            <polygon points="82.5,60.6 102.5,50 112.5,28.1 132.5,26.3 160,28.1 172.5,9.4 182.5,31.3 200,59.4 210,78.1 222.5,106.3 225,140.6 233.5,167.5 226,181.3 227.5,203.1 217.5,221.9 207.5,231.3 192.5,231.3 182.5,243.8 172.5,243.8 157.5,240.6 142.5,250 127.5,262.5 107.5,262.5 92.5,275 75,271.9 70,250 75,228.1 77.5,200 87.5,175 80,159.4 70,134.4 87.5,112.5 90,93.8 85,81.3"/>
+            <ellipse cx="82.5" cy="302" rx="16.5" ry="7.5"/>
+          </clipPath>
+        </defs>
+        <!-- land -->
+        <polygon points="82.5,60.6 102.5,50 112.5,28.1 132.5,26.3 160,28.1 172.5,9.4 182.5,31.3 200,59.4 210,78.1 222.5,106.3 225,140.6 233.5,167.5 226,181.3 227.5,203.1 217.5,221.9 207.5,231.3 192.5,231.3 182.5,243.8 172.5,243.8 157.5,240.6 142.5,250 127.5,262.5 107.5,262.5 92.5,275 75,271.9 70,250 75,228.1 77.5,200 87.5,175 80,159.4 70,134.4 87.5,112.5 90,93.8 85,81.3" fill="#ffffff" stroke="#cfc5b1" stroke-width="1.2" stroke-linejoin="round"/>
+        <ellipse cx="82.5" cy="302" rx="16.5" ry="7.5" fill="#ffffff" stroke="#cfc5b1" stroke-width="1.2"/>
+        <circle cx="252" cy="84" r="2.6" fill="#ffffff" stroke="#cfc5b1" stroke-width="1.2"/>
+        <circle cx="270" cy="90" r="1.6" fill="#ffffff" stroke="#cfc5b1" stroke-width="1.2"/>
+        <!-- echo rings from Seoul, kept inside the land -->
+        <g clip-path="url(#land)">
+          <circle class="ring" cx="104" cy="73" r="34" fill="#f3eff9" stroke="#7b62a8" stroke-opacity=".5"/>
+          <circle class="ring r2" cx="104" cy="73" r="92" fill="none" stroke="#7b62a8" stroke-opacity=".28"/>
+          <circle class="ring r3" cx="104" cy="73" r="160" fill="none" stroke="#2c8077" stroke-opacity=".28"/>
+          <circle class="ring r4" cx="104" cy="73" r="235" fill="none" stroke="#2c8077" stroke-opacity=".2"/>
+        </g>
+        <!-- Seoul -->
+        <circle cx="104" cy="73" r="11" fill="none" stroke="#7b62a8" stroke-width="1"/>
+        <circle cx="104" cy="73" r="5.5" fill="#7b62a8"/>
+        <text x="118" y="70" font-size="12" font-weight="600" fill="#26231f">서울</text>
+        <text x="118" y="83" font-size="9.5" fill="#6b655c">스테이시</text>
+        <!-- metropolitan cities: filled = a story is set there, ring = opens later -->
+        <circle cx="90" cy="80.6" r="3.6" fill="#ffffff" stroke="#2c8077" stroke-width="1.6"/>
+        <text x="84" y="84.5" font-size="11" font-weight="600" fill="#26231f" text-anchor="end">인천</text>
+        <circle cx="124" cy="150.6" r="4.4" fill="#2c8077"/>
+        <text x="132" y="154.5" font-size="11" font-weight="600" fill="#26231f">대전</text>
+        <circle cx="185" cy="180.6" r="3.6" fill="#ffffff" stroke="#2c8077" stroke-width="1.6"/>
+        <text x="174" y="184.5" font-size="11" font-weight="600" fill="#26231f" text-anchor="end">대구</text>
+        <circle cx="97.5" cy="224" r="3.6" fill="#ffffff" stroke="#2c8077" stroke-width="1.6"/>
+        <text x="105" y="228" font-size="11" font-weight="600" fill="#26231f">광주</text>
+        <circle cx="220.5" cy="200.6" r="3.6" fill="#ffffff" stroke="#2c8077" stroke-width="1.6"/>
+        <text x="232" y="204.5" font-size="11" font-weight="600" fill="#26231f">울산</text>
+        <circle cx="208.5" cy="223.8" r="4.4" fill="#2c8077"/>
+        <text x="220" y="233" font-size="11" font-weight="600" fill="#26231f">부산</text>
+        <!-- islands -->
+        <text x="104" y="305.5" font-size="9.5" fill="#6b655c">제주</text>
+        <text x="252" y="76" font-size="8.5" fill="#6b655c" text-anchor="middle">울릉도</text>
+        <text x="270" y="103" font-size="8.5" fill="#6b655c" text-anchor="middle">독도</text>
+      </svg>
+      <figcaption class="map-key">
+        <span><i class="dot s"></i>서울</span>
+        <span><i class="dot h"></i>이야기가 있는 광역시</span>
+        <span><i class="dot o"></i>위키에서 열릴 광역시</span>
+      </figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+  <section id="awakened">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">두 갈래의 각성자</p>
+        <h2>같은 별에서, 다른 힘을 받은 사람들</h2>
+        <p>스테이시에 직접 감응한 사람과, 그 잔향만 받은 사람. 둘은 비슷해 보이지만 전혀 다른 존재예요.</p>
+      </div>
+      <div class="kinds">
+        <article class="kind s">
+          <p class="where">서울</p>
+          <h3>마법소녀 · 빌런</h3>
+          <dl class="facts">
+            <dt>각성</dt><dd>스테이시의 마력에 직접 감응해요. 마법소녀는 여성, 빌런은 부정적인 마음을 가진 사람이에요.</dd>
+            <dt>힘</dt><dd>변신해야 힘을 써요. 스테이시와의 동조율(0~100%)이 힘을 정해요.</dd>
+            <dt>모습</dt><dd>각성한 순간의 모습으로 늙지 않아요.</dd>
+            <dt>상대</dt><dd>스테이시가 낳는 검은 괴수 「데빌」.</dd>
+            <dt>무대</dt><dd>싸움을 중계하는 방송 플랫폼 「아스트라」.</dd>
+          </dl>
+        </article>
+        <article class="kind h">
+          <p class="where">지방</p>
+          <h3>헌터</h3>
+          <dl class="facts">
+            <dt>각성</dt><dd>지방 곳곳에 고인 잔향이 열어 낸 「게이트」 근처에서 각성해요. 성별과 마음은 상관없어요.</dd>
+            <dt>힘</dt><dd>변신하지 않고, 동조율과도 무관해요. 힘은 F부터 SSS까지의 랭크로 재요.</dd>
+            <dt>모습</dt><dd>보통 사람처럼 나이 들어요.</dd>
+            <dt>상대</dt><dd>게이트 너머에서 나오는, 잔향이 짐승 모양으로 굳은 「마수」.</dd>
+            <dt>무대</dt><dd>의뢰를 주고받는 플랫폼 「헌터넷」.</dd>
+          </dl>
+        </article>
+      </div>
+      <p class="note">각성은 모두 만 20세가 넘어야 일어나요. 그래서 이 세계의 각성자는 전부 성인이에요.</p>
+    </div>
+  </section>
+
+  <section id="institutions">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">세상을 움직이는 곳</p>
+        <h2>두 관리국, 그리고 헌터협회</h2>
+        <p>서울전쟁이 끝난 뒤 세워진 두 관리국이 각성자에 관한 일을 맡는 정부 기관이 됐어요. 지방에 헌터가 생기자 그 일도 둘이 나눠 맡았어요.</p>
+      </div>
+      <div class="orgs">
+        <div class="org s">
+          <p class="tag">마법소녀 관리국 · 용산</p>
+          <h3>기르고 지키는 일</h3>
+          <p>서울의 마법소녀를 관리하고 부서진 도시를 복구해요. 지방에서는 헌터 양성 기관과 게이트 피해 복구를 맡아요.</p>
+        </div>
+        <div class="org s">
+          <p class="tag">빌런 관리국 · 동작</p>
+          <h3>등록하고 감시하는 일</h3>
+          <p>사로잡힌 빌런을 넘겨받아 관리해요. 지방에서는 헌터협회와 길드 인허가를 맡아요.</p>
+        </div>
+        <div class="org h">
+          <p class="tag">헌터협회 · 광역시마다</p>
+          <h3>헌터의 일터</h3>
+          <p>헌터를 등록하고 랭크를 매기고, 헌터넷으로 게이트 토벌 의뢰를 내요. 마수에게서 나온 마석을 사들여 토벌 보수를 줘요.</p>
+        </div>
+      </div>
+      <div class="guilds">
+        <h3>서울의 여섯 길드</h3>
+        <ul class="guild-list">
+          <li><b>블룸 앙상블</b><span class="side">마법소녀 · 도봉</span><br>복구와 치유, 봉사 중심의 힐링 방송.</li>
+          <li><b>트와일라잇 아틀리에</b><span class="side">마법소녀 · 마포</span><br>싸움보다 음악과 미술, 라이브와 전시.</li>
+          <li><b>루나릭스</b><span class="side">마법소녀 · 성동</span><br>사랑과 평화와 정의의 전통파.</li>
+          <li><b>베일드 하트</b><span class="side">빌런 · 강남</span><br>도시 대신 마음을 흔드는 빌런들.</li>
+          <li><b>블랙 홀릭</b><span class="side">빌런 · 영등포</span><br>욕을 먹는 게 즐거운 빌런들.</li>
+          <li><b>마기 피어</b><span class="side">빌런 · 서초</span><br>파괴와 싸움의 고양감을 즐기는, 가장 위험한 길드.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">연표</p>
+        <h2>별이 떨어진 날부터 지금까지</h2>
+        <p>서울의 일은 보라색, 지방의 일은 초록색 점으로 표시했어요. 작품이 다루는 때에는 작품 이름을 붙였어요.</p>
+      </div>
+
+      <h3 class="era">별이 떨어지다 <small>1990 ~ 1991</small></h3>
+      <ol class="timeline">
+        <li class="big"><span class="when">1990. 3. 16</span><span class="rail"></span><div class="what"><p>거대마석 <b>스테이시</b>가 한강에 떨어져요. 용산과 동작 사이예요.</p><p>마석의 힘이 기술을 앞당기고, 떨어지며 흩어진 잔향은 전국으로 퍼져요.</p></div></li>
+        <li><span class="when">1990. 4. 2</span><span class="rail"></span><div class="what"><p><b>최초의 마법소녀 세 사람</b>이 각성해요. 오로라, 루나, 카리타스예요.</p></div></li>
+        <li><span class="when">1990. 7</span><span class="rail"></span><div class="what"><p>스테이시가 낳은 검은 괴수, <b>최초의 데빌</b>이 나타나요. 마법소녀의 존재가 세상에 알려져요.</p></div></li>
+        <li><span class="when">1991. 6</span><span class="rail"></span><div class="what"><p><b>최초의 빌런</b>이 각성해요.</p></div></li>
+      </ol>
+
+      <h3 class="era">전쟁과 합의 <small>1996 ~ 2003</small></h3>
+      <ol class="timeline">
+        <li class="big"><span class="when">1996 ~ 2000</span><span class="rail"></span><div class="what"><p><b>서울전쟁.</b> 마법소녀와 빌런이 벌인 단 한 번의 전쟁이에요. 끝내 승부가 나지 않아요.</p><p>전쟁이 끝난 날, 최초의 마법소녀 카리타스가 자취를 감춰요.</p></div></li>
+        <li><span class="when">2001</span><span class="rail"></span><div class="what"><p><b>공생 합의.</b> 마법소녀와 빌런이 함께 살아가기로 약속해요.</p></div></li>
+        <li><span class="when">2002</span><span class="rail"></span><div class="what"><p><b>마법소녀 관리국</b>과 <b>빌런 관리국</b>이 세워져요.</p></div></li>
+        <li><span class="when">2003</span><span class="rail"></span><div class="what"><p>각성자 민영화 법이 생기고 <b>민간 길드</b>가 출범해요. 싸움이 방송이 되는 시대가 열려요.</p></div></li>
+      </ol>
+
+      <h3 class="era">첫 게이트와 헌터 <small>2006 ~ 2015</small></h3>
+      <ol class="timeline">
+        <li class="h big"><span class="when">2006. 7. 21</span><span class="rail"></span><div class="what"><p>장마가 끝난 밤, 부산 영도 태종대 아래 바다 동굴에 <b>첫 게이트</b>가 열려요.</p><p>잔향의 안개가 섬을 30일 동안 바깥과 끊어요. 그 밤 잔향을 맞은 섬사람 몇이 각성하고, 조선소의 공구를 들고 문 안으로 들어가요. 훗날 「1세대 헌터」라 불리는 사람들이에요.</p></div></li>
+        <li class="h"><span class="when">2006. 8</span><span class="rail"></span><div class="what"><p>30일째, 게이트의 우두머리를 쓰러뜨리고 그 심장에서 사람 키만 한 마석 <b>심장석</b>을 캐내요.</p><p>문은 닫히지 않고 잠잠해질 뿐이에요. 누군가 계속 들어가 안정시켜야 한다는 것을 알게 돼요.</p></div></li>
+        <li class="h"><span class="when">2006 가을</span><span class="rail"></span><div class="what"><p>두 관리국의 국장이 영도로 내려와요. 심장석은 협상 끝에 부산에 남아요.</p><p>각성자를 기르고 지키는 일과 등록하고 감시하는 일을 두 관리국이 나눠 맡기 시작해요.</p></div></li>
+        <li class="h"><span class="when">2007 ~ 2010</span><span class="rail"></span><div class="what"><p>광역시마다 게이트가 이어서 열려요.</p></div></li>
+        <li class="h big"><span class="when">2010</span><span class="rail"></span><div class="what"><p>광역시마다 관리국 지부와 <b>헌터협회</b>가 들어서고, 헌터 등록과 랭크 제도가 시작돼요.</p><p>영도의 기록 블로그 「섬의 사냥꾼들」이 신문에 실리면서 「헌터」라는 이름이 굳어요.</p></div></li>
+        <li class="h"><span class="when">2012</span><span class="rail"></span><div class="what"><p>부산에 첫 헌터 길드가 생겨요.</p></div></li>
+        <li class="h"><span class="when">2015</span><span class="rail"></span><div class="what"><p>심장석의 힘으로 부산 상공에 섬을 띄우고 <b>카르멘 아카데미</b>가 문을 열어요.</p></div></li>
+      </ol>
+
+      <h3 class="era">이야기의 시대 <small>2027 ~ 2035</small></h3>
+      <ol class="timeline">
+        <li class="h big"><span class="when">2027</span><span class="rail"></span><div class="what"><p>꼴찌 F랭크 생도 하나가 카르멘 아카데미에 입교해요.</p><span class="in">카르멘 아카데미</span></div></li>
+        <li class="big"><span class="when">2030 봄</span><span class="rail"></span><div class="what"><p>공생 합의 30년째의 서울. 새 각성자 하나가 방송 무대에 올라요.</p><span class="in">스테이시 온에어!</span></div></li>
+        <li><span class="when">2030</span><span class="rail"></span><div class="what"><p>30년 전 사라진 마법소녀 카리타스의 흔적이 다시 나타나요.</p><span class="in">DLC 1 · 카리타스</span></div></li>
+        <li><span class="when">2030</span><span class="rail"></span><div class="what"><p>한강의 마석 스테이시가 깨어나요.</p><span class="in">DLC 2 · 부활</span></div></li>
+        <li class="big"><span class="when">2030. 10. 3</span><span class="rail"></span><div class="what"><p>개천절 밤, 두 번째 마석 <b>레테</b>가 서울 강서구에 떨어져요.</p><p>그 빛을 본 사람들의 손등에 눈물방울 같은 자국이 생겨요. 마법소녀도 빌런도 헌터도 아닌 세 번째 각성자예요.</p><span class="in">DLC 3 · 두 번째 마석</span></div></li>
+        <li class="h big"><span class="when">2030. 10. 6</span><span class="rail"></span><div class="what"><p>사흘 뒤 <b>대전이 봉쇄</b>되고, 자국이 생긴 사람의 힘과 기억을 지우라는 「예방 처치령」이 내려져요.</p><span class="in">데드라인</span></div></li>
+        <li class="big"><span class="when">2030</span><span class="rail"></span><div class="what"><p><b>2차 서울전쟁.</b> 레테 사태에 재력을 쏟아 기운 길드들의 틈을 타, 빌런 길드 마기 피어가 30년 만에 합의를 깨요.</p><span class="in">DLC 4 · 2차 서울전쟁</span></div></li>
+        <li class="w big"><span class="when">2035</span><span class="rail"></span><div class="what"><p>모든 사건에서 5년 뒤. 서울의 마법소녀와 지방의 헌터가 같은 지도 위에 있는 세계예요.</p><span class="in">공개 예정</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">작품</p>
+        <h2>이 세계의 이야기들</h2>
+        <p>공개된 작품은 소개를, 공개 예정인 작품은 배경만 적어 두었어요.</p>
+      </div>
+
+      <div class="works">
+        <article class="work featured">
+          <div class="work-top">
+            <span class="badge live">공개 중</span>
+            <span class="meta">2030년 · 서울 · 루나톡</span>
+          </div>
+          <h3>스테이시 온에어!</h3>
+          <p class="lede">2030년 서울. 마법소녀와 빌런은 합의 아래 공생하고, 시민들은 그 싸움을 방송으로 즐겨요. 빌런이 도시를 너무 부수기 전에 마법소녀가 막으러 가는 것이 이 도시의 일상이에요.</p>
+          <p>당신은 직접 만든 마법소녀 또는 빌런이 되어 이 무대에 올라요. 어느 편에 서서 누구와 손잡을지, 방송 앞에서 어떤 이름으로 불릴지 모두 당신이 정해요.</p>
+          <ul class="feature-list">
+            <li><b>진영과 소속:</b> 마법소녀나 빌런을 고르고, 두 관리국과 여섯 길드 중 소속을 정해요.</li>
+            <li><b>나만의 각성자:</b> 활동명, 변신 멘트, 기술 둘과 필살기 하나를 직접 지어요.</li>
+            <li><b>방송과 뷰어십:</b> 아스트라 방송의 시청자 수와 후원이 활약을 숫자로 보여 줘요.</li>
+            <li><b>서울 25개 구:</b> 실제 서울 지도 위에서 길드와 관리국을 오가요.</li>
+            <li><b>살아 있는 인물들:</b> 관리국과 길드의 각성자, 일반인까지 이름 있는 인물들과 인연을 맺어요.</li>
+            <li><b>마석 거래:</b> 데빌의 심장에서 나온 마석을 팔고, 충전하고, 아티팩트로 바꿔요.</li>
+          </ul>
+          <p class="dlc-head">추가 이야기 (DLC)</p>
+          <ul class="dlc-list">
+            <li><span class="badge live">출시</span><span class="no">DLC 1</span><b>카리타스</b></li>
+            <li><span class="badge live">출시</span><span class="no">DLC 2</span><b>부활</b></li>
+            <li><span class="badge live">출시</span><span class="no">DLC 3</span><b>두 번째 마석</b></li>
+            <li><span class="badge live">출시</span><span class="no">DLC 4</span><b>2차 서울전쟁</b></li>
+          </ul>
+          <div class="work-actions">
+            <a class="btn" href="https://lunatalk.chat/character/detail/75150" target="_blank" rel="noopener">작품 페이지로 가기 <span aria-hidden="true">↗</span></a>
+            <a class="btn ghost" href="onair/">소개 사이트 보기 <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <div class="soon-grid">
+          <article class="work upcoming h">
+            <div class="work-top">
+              <span class="badge live">공개 중</span>
+              <span class="meta">2027년 · 부산 · 루나톡</span>
+            </div>
+            <h3>카르멘 아카데미</h3>
+            <p class="bg-label">배경</p>
+            <p>부산 한가운데 상공에 섬 하나가 떠 있어요. 만 20세가 넘은 헌터 지망생들이 모여 배우는 국립 헌터 양성 기관, 카르멘 아카데미예요. 섬과 본토는 부산역 옆 승강장으로 이어지고, 바다 건너 영도에서는 이 땅의 첫 게이트가 열렸던 이야기가 아직도 전해져요.</p>
+            <p>당신은 꼴찌 F랭크로 입교한 1년 차 생도예요. 모든 전투는 리듬게임으로 직접 쳐서 이기고, 이긴 만큼 랭크가 올라요. 수업과 게이트 실습, 동아리, 축제를 지나며 스물다섯 명의 인물과 인연을 쌓아요.</p>
+            <div class="work-actions">
+              <a class="btn" href="https://lunatalk.chat/character/detail/75270" target="_blank" rel="noopener">작품 페이지로 가기 <span aria-hidden="true">↗</span></a>
+              <a class="btn ghost" href="carmen/">소개 사이트 보기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="work upcoming h">
+            <div class="work-top">
+              <span class="badge live">공개 중</span>
+              <span class="meta">2030년 · 대전 · 루나톡</span>
+            </div>
+            <h3>데드라인</h3>
+            <p class="bg-label">배경</p>
+            <p>2030년 10월, 서쪽 하늘에 두 번째 별이 떨어지고 사흘 뒤 대전이 봉쇄돼요. 그 빛을 본 사람들의 손등에는 진줏빛 눈물방울 자국이 생겼고, 정부는 그들의 힘과 기억을 지우라는 「예방 처치령」을 내려요.</p>
+            <p>당신도 그 자국을 가진 평범한 시민이에요. 처치하러 온 헌터가 명령을 거부한 밤, 잊힌 옛 기술인 마법진 각인술로 사람을 되돌리는 지하의 싸움이 시작돼요.</p>
+            <div class="work-actions">
+              <a class="btn" href="https://lunatalk.chat/character/detail/75333" target="_blank" rel="noopener">작품 페이지로 가기 <span aria-hidden="true">↗</span></a>
+              <a class="btn ghost" href="deadline/">소개 사이트 보기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="work upcoming w">
+            <div class="work-top">
+              <span class="badge soon">공개 예정</span>
+              <span class="meta">2035년 · 전국</span>
+            </div>
+            <h3>???</h3>
+            <p class="bg-label">배경</p>
+            <p>모든 이야기가 지나가고 5년 뒤. 서울의 마법소녀도, 부산과 대전의 헌터도 같은 지도 위에 있어요. 정해진 줄거리 없이, 이 세계 어디든 갈 수 있어요.</p>          </article>
+        </div>
+      </div>
+
+      <div class="standalone">
+        <span class="mark">i</span>
+        <p>모든 작품은 각자 따로 즐길 수 있어요. 다른 작품을 몰라도 이야기를 따라가는 데 문제가 없고, 여러 작품을 즐겼다면 반가운 얼굴과 소문을 더 많이 알아볼 수 있어요.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">스테이시 세계관 · 등장하는 각성자는 모두 20세 이상 성인이며, 실존 인물·단체와 관계없어요.</div>
+</footer>
+</html>
