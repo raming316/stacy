@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="데드라인: 2030년 대전, 봉쇄선 안에서 마법진을 그리는 저항의 이야기.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="데드라인">
+<meta property="og:description" content="데드라인: 2030년 대전, 봉쇄선 안에서 마법진을 그리는 저항의 이야기.">
+<meta property="og:url" content="https://raming316.github.io/stacy/deadline/">
+<title>데드라인</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* 레이아웃: 봉쇄 공지문 + 밤의 대전. 어두운 바탕이 기본이고, 밝은 설정에서는 낮의 공지문처럼 바뀐다. */
+:root {
+  --bg: #081211; --surface: #0e1c1a; --surface-2: #132624; --line: #1f3a36;
+  --ink: #e2f0ed; --muted: #8ba9a4; --teal: #3fd6c4; --teal-ink: #04201c;
+  --alarm: #ff5d6c; --amber: #f0b545; --pearl: #d9c8ff; --gold: #e7c26a;
+  --stage: #050d0c; --stage-ink: #e2f0ed; --stage-muted: #8ba9a4;
+  --display: 'Black Han Sans', 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --body: 'IBM Plex Sans KR', -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #eef4f2; --surface: #ffffff; --surface-2: #e4eeeb; --line: #cbdcd8;
+    --ink: #0b2320; --muted: #4a6862; --teal: #0b7d71; --teal-ink: #ffffff;
+    --alarm: #c42d44; --amber: #8a5a00; --pearl: #6d4fb0; --gold: #8a6512;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #eef4f2; --surface: #ffffff; --surface-2: #e4eeeb; --line: #cbdcd8;
+  --ink: #0b2320; --muted: #4a6862; --teal: #0b7d71; --teal-ink: #ffffff;
+  --alarm: #c42d44; --amber: #8a5a00; --pearl: #6d4fb0; --gold: #8a6512;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.75 var(--body); word-break: keep-all; overflow-wrap: anywhere; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.3; }
+a { color: var(--teal); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.wrap { max-width: 1060px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.kicker { font: 700 12px/1.4 var(--mono); letter-spacing: 2.4px; color: var(--teal); text-transform: uppercase; }
+.muted { color: var(--muted); }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* 첫 화면 (항상 밤) */
+.hero { background: var(--stage); color: var(--stage-ink); }
+.hero .wrap { display: grid; gap: 32px; padding-block: 56px 48px; grid-template-columns: minmax(0, 1fr); align-items: center; }
+@media (min-width: 860px) { .hero .wrap { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); } }
+.hero .kicker { color: #3fd6c4; }
+.hero h1 { font: 400 clamp(64px, 13vw, 124px)/1 var(--display); letter-spacing: -2px; margin: 14px 0 18px; color: #fff; text-shadow: 0 0 28px rgba(63, 214, 196, .45); }
+.hero .lead { max-width: 33em; font-size: 17px; color: #b9cfca; }
+.alert { margin-top: 24px; max-width: 30em; border: 1px solid #5b2a31; background: #1a0b0e; padding: 14px 16px 15px; }
+.alert .top { display: flex; align-items: center; gap: 8px; font: 700 12px/1.4 var(--mono); letter-spacing: 1.5px; color: #ff5d6c; }
+.alert .top i { width: 9px; height: 9px; border-radius: 50%; background: #ff5d6c; animation: blink 1.2s steps(2, start) infinite; }
+@keyframes blink { to { visibility: hidden; } }
+.alert p { margin-top: 6px; font-size: 14.5px; color: #f3d7da; }
+.alert small { display: block; margin-top: 6px; font: 500 12px/1.4 var(--mono); color: #b7868d; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.chip { padding: 5px 11px; border: 1px solid #1f3a36; font-size: 13px; color: #cfe3df; }
+.chip b { font-family: var(--mono); color: #3fd6c4; margin-right: 6px; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; background: #3fd6c4; color: #04201c; font-weight: 700; font-size: 15px; text-decoration: none; }
+.btn.ghost { background: transparent; color: #e2f0ed; border: 1.5px solid #3fd6c4; }
+.reel { position: relative; width: 100%; max-width: 480px; margin: 0 auto; aspect-ratio: 1; background: #0e1c1a; overflow: hidden; box-shadow: 0 0 0 1px #1f3a36, 0 24px 60px rgba(0, 0, 0, .5); }
+.reel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; animation: reel 24s infinite; }
+.reel img:nth-child(1) { animation-delay: 0s; } .reel img:nth-child(2) { animation-delay: 4s; } .reel img:nth-child(3) { animation-delay: 8s; }
+.reel img:nth-child(4) { animation-delay: 12s; } .reel img:nth-child(5) { animation-delay: 16s; } .reel img:nth-child(6) { animation-delay: 20s; }
+@keyframes reel { 0% { opacity: 0; } 3% { opacity: 1; } 17% { opacity: 1; } 20% { opacity: 0; } 100% { opacity: 0; } }
+.reel img:first-child { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .reel img { animation: none; } .alert .top i { animation: none; } }
+.tape { height: 10px; background: repeating-linear-gradient(-45deg, #f0b545 0 14px, #050d0c 14px 28px); }
+nav.toc { background: var(--surface); border-bottom: 1px solid var(--line); }
+nav.toc .wrap { display: flex; gap: 2px; overflow-x: auto; padding-block: 6px; }
+nav.toc a { flex: none; padding: 8px 12px; font-size: 13.5px; font-weight: 500; color: var(--muted); text-decoration: none; }
+nav.toc a:hover { color: var(--teal); }
+
+section { padding-block: 72px 8px; scroll-margin-top: 8px; }
+.head { margin-bottom: 28px; max-width: 46em; }
+.head h2 { font: 400 clamp(28px, 5vw, 40px)/1.25 var(--display); margin: 8px 0 12px; letter-spacing: -.5px; }
+.head p { color: var(--muted); }
+.grid { display: grid; gap: 14px; }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.card { min-width: 0; background: var(--surface); border: 1px solid var(--line); padding: 18px 18px 20px; }
+.card h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+.card p, .card li { font-size: 14.5px; color: var(--muted); }
+.card ul { margin: 6px 0 0; padding-left: 18px; }
+.card strong { color: var(--ink); }
+.sub { font-size: 19px; font-weight: 700; margin: 40px 0 14px; }
+.note { margin-top: 16px; padding: 12px 14px; border-left: 3px solid var(--teal); background: var(--surface-2); font-size: 14.5px; }
+.note.warn { border-left-color: var(--amber); }
+
+/* 날짜 순서 */
+.days { display: grid; border: 1px solid var(--line); background: var(--surface); }
+.days div { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 14px; padding: 13px 16px; border-bottom: 1px solid var(--line); }
+.days div:last-child { border-bottom: 0; }
+.days b { font: 700 13px/1.9 var(--mono); color: var(--teal); }
+.days span { font-size: 15px; }
+.days span small { display: block; font-size: 13.5px; color: var(--muted); }
+@media (max-width: 480px) { .days div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
+/* 표 */
+.scroll { overflow-x: auto; border: 1px solid var(--line); background: var(--surface); }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font-size: 12.5px; font-weight: 700; color: var(--muted); white-space: nowrap; background: var(--surface-2); }
+td.n { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--teal); font-weight: 700; }
+.meter { display: block; width: 88px; height: 6px; margin-top: 7px; background: var(--surface-2); }
+.meter i { display: block; height: 100%; background: linear-gradient(90deg, var(--pearl), var(--alarm)); }
+
+/* 사진과 화면 */
+.split { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 820px) { .split { grid-template-columns: minmax(0, 1fr) 280px; } .split.wide { grid-template-columns: minmax(0, 1fr) 340px; } }
+.phone { margin: 0; max-width: 280px; justify-self: center; }
+.phone img { display: block; width: 100%; height: auto; }
+.phone figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); text-align: center; }
+.screens { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.scr { margin: 0; min-width: 0; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; }
+.scr .ph { background: var(--stage); padding: 14px 14px 6px; }
+.scr img { display: block; width: 100%; max-width: 230px; height: auto; margin: 0 auto; }
+.scr figcaption { padding: 12px 14px 15px; font-size: 13.5px; color: var(--muted); }
+.scr figcaption strong { display: block; font-size: 15.5px; color: var(--ink); }
+.scenes { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 18px; }
+.scenes figure { margin: 0; min-width: 0; background: var(--stage); }
+.scenes img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.scenes figcaption { padding: 9px 12px 12px; font-size: 13px; color: #b9cfca; }
+
+/* 마법진 */
+.circles { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); }
+.circ { min-width: 0; background: var(--surface); border: 1px solid var(--line); padding: 14px 14px 16px; display: flex; flex-direction: column; }
+.circ svg { display: block; width: 100%; max-width: 168px; height: auto; margin: 0 auto 10px; }
+.circ .rim { fill: none; stroke: var(--line); stroke-width: .8; }
+.circ .ln { fill: none; stroke: var(--teal); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.circ .dot { fill: var(--surface); stroke: var(--muted); stroke-width: 1.2; }
+.circ .dot.on { fill: var(--teal); stroke: var(--teal); }
+.circ h3 { font-size: 17px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.circ h3 span { font: 700 12.5px/1 var(--mono); color: var(--alarm); }
+.circ p { font-size: 14px; color: var(--muted); margin-top: 4px; }
+.circ .when { margin-top: auto; padding-top: 10px; font: 500 12px/1.5 var(--mono); color: var(--teal); letter-spacing: .5px; }
+.circ.key { border-color: var(--teal); }
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border: 1px solid var(--line); background: var(--surface); }
+.grade div { padding: 14px 16px; border-left: 1px solid var(--line); min-width: 0; }
+.grade div:first-child { border-left: 0; }
+.grade b { display: block; font: 700 13px/1.4 var(--mono); color: var(--teal); }
+.grade strong { display: block; font-size: 17px; margin: 2px 0 4px; }
+.grade span { font-size: 13.5px; color: var(--muted); }
+
+/* 인물 */
+.faction { display: flex; align-items: baseline; gap: 10px; margin: 36px 0 14px; }
+.faction h3 { font-size: 18px; }
+.faction span { font-size: 13.5px; color: var(--muted); }
+.cast { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); }
+.person { min-width: 0; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; }
+.person img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 0; background: #fff; }
+.person .in { padding: 14px 16px 16px; }
+.person h3 { font-size: 18px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.person h3 small { font: 500 13px/1 var(--mono); color: var(--muted); }
+.person .role { font-size: 13px; font-weight: 700; color: var(--teal); margin: 4px 0 8px; }
+.person q { display: block; font-size: 14px; color: var(--ink); quotes: none; border-left: 2px solid var(--line); padding-left: 9px; margin-bottom: 8px; }
+.person p { font-size: 14px; color: var(--muted); }
+
+/* 지도 */
+.mapbox { background: var(--surface); border: 1px solid var(--line); padding: 14px; }
+.mapbox svg { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
+.mapbox .gu { fill: var(--surface-2); stroke: var(--teal); stroke-width: .5; }
+.mapbox .gu.home { fill: color-mix(in srgb, var(--teal) 22%, var(--surface-2)); }
+.mapbox text { font: 700 4px var(--body); fill: var(--ink); text-anchor: middle; }
+.mapbox text.mk { font-size: 2.9px; }
+
+/* 패치노트 */
+.patch { list-style: none; margin: 0; padding: 0; display: grid; max-width: 46em; }
+.patch li { display: grid; gap: 6px 24px; grid-template-columns: 9.5em minmax(0, 1fr); padding: 18px 0; border-top: 1px solid var(--line); }
+.patch li:last-child { border-bottom: 1px solid var(--line); }
+.patch time { font: 700 13px/1.9 var(--mono); color: var(--teal); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.patch h3 { font-size: 16px; font-weight: 700; margin: 0 0 4px; }
+.patch p { font-size: 14.5px; color: var(--muted); }
+.patch p + p { margin-top: 4px; }
+@media (max-width: 560px) { .patch li { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
+footer { margin-top: 80px; background: var(--stage); color: #8ba9a4; }
+footer .wrap { padding-block: 44px 52px; }
+footer h2 { font: 400 28px/1.3 var(--display); color: #e2f0ed; margin-bottom: 8px; }
+footer p { font-size: 14.5px; max-width: 42em; }
+.worlds { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-top: 22px; }
+.worlds a { display: block; padding: 14px 16px; border: 1px solid #1f3a36; color: #e2f0ed; text-decoration: none; }
+.worlds a b { display: block; font-size: 15.5px; }
+.worlds a span { font-size: 13px; color: #8ba9a4; }
+.worlds a:hover { border-color: #3fd6c4; }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kicker">2030 · Daejeon · Lockdown</div>
+      <h1>데드라인</h1>
+      <p class="lead">2030년 10월 3일 밤, 서쪽 하늘에 두 번째 별이 떨어졌어요. 그 빛을 본 당신의 손등에 진줏빛 눈물방울 자국이 생겼어요. 자국은 며칠에 걸쳐 온몸으로 번지고, 다 덮이면 데빌이 돼요. 당신은 이제 처치령 대상이에요.</p>
+      <div class="alert" role="note">
+        <div class="top"><i></i>긴급 · 대전광역시</div>
+        <p>오늘 18시부터 대전 전역을 봉쇄합니다. 손등에 진줏빛 자국이 있는 시민은 가까운 헌터협회 검문소로 오십시오. 예방 처치령에 따라 처치합니다.</p>
+        <small>2030-10-06 18:00 · 봉쇄 D+0</small>
+      </div>
+      <div class="chips">
+        <span class="chip"><b>19+</b>성인 전용 · 인물 모두 20세 이상</span>
+        <span class="chip"><b>7+3</b>정해진 마법진 7개 · 내 문양 3개</span>
+        <span class="chip"><b>14</b>명의 인물</span>
+        <span class="chip"><b>3</b>막 · 결말 2가지</span>
+      </div>
+      <div class="btns">
+        <a class="btn" href="https://lunatalk.chat/character/detail/75333" target="_blank" rel="noopener noreferrer">루나톡에서 플레이하기 ↗</a>
+        <a class="btn ghost" href="../">세계관 전체 알아보기 ↗</a>
+      </div>
+    </div>
+    <div class="reel" aria-label="표지 그림: 민새봄, 노을희, 안다빈, 양지안, 전채령, 공다솜">
+      <img src="cover/1.jpg" alt="눈물자국이 번진 팔을 감싼 민새봄">
+      <img src="cover/2.jpg" alt="금빛 마법진을 그리는 노을희" loading="lazy">
+      <img src="cover/3.jpg" alt="밤거리의 안다빈" loading="lazy">
+      <img src="cover/4.jpg" alt="바닥에 마법진을 그리는 양지안" loading="lazy">
+      <img src="cover/5.jpg" alt="손전등을 든 수색대장 전채령" loading="lazy">
+      <img src="cover/6.jpg" alt="밤하늘을 나는 마법소녀 공다솜" loading="lazy">
+    </div>
+  </div>
+  <div class="tape" aria-hidden="true"></div>
+</header>
+<nav class="toc" aria-label="목차"><div class="wrap">
+  <a href="#world">세계관</a><a href="#start">시작하기</a><a href="#mark">눈물자국</a><a href="#circle">마법진 각인술</a><a href="#phone">폰 HUD</a><a href="#story">이야기와 관계</a><a href="#cast">등장인물</a><a href="#map">대전 지도</a><a href="#patch">패치노트</a>
+</div></nav>
+
+<main>
+<section id="world"><div class="wrap">
+  <div class="head">
+    <div class="kicker">세계관</div>
+    <h2>두 번째 별이 떨어진 뒤, 대전이 닫혔어요</h2>
+    <p>이 작품만으로 처음부터 끝까지 즐길 수 있어요. 알아 둘 것은 아래가 전부예요.</p>
+  </div>
+  <div class="days">
+    <div><b>40년 전</b><span>한강에 첫 번째 마석이 떨어졌어요.<small>그 마력에 동조한 사람은 마법소녀나 빌런으로, 잔향만 받은 사람은 헌터로 각성했어요. 마력에 삼켜진 사람은 데빌이 돼요.</small></span></div>
+    <div><b>10월 3일 밤</b><span>서울 서쪽에 두 번째 마석 「레테」가 떨어졌어요.<small>방송이 붙인 이름으로 '망각의 강'이라는 뜻이에요. 그 빛을 본 사람 일부가 레테 각성자가 됐어요.</small></span></div>
+    <div><b>10월 6일</b><span>대전만 각성자가 유난히 많아요. 정부가 대전을 봉쇄하고 「예방 처치령」을 내려요.<small>검문소가 서고 철도와 고속도로가 끊겼어요. 밤 10시부터 통행금지예요.</small></span></div>
+    <div><b>그날 밤</b><span>당신을 처치하러 온 헌터 반석훈이 명령을 거부해요.<small>이야기는 여기서 시작돼요.</small></span></div>
+  </div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><h3>레테 각성자</h3><p>변신하지 않고 활동명도 없어요. 손등의 눈물자국이 며칠에 걸쳐 온몸으로 번지고, 다 덮이면 데빌이 돼요. 대신 기억이나 망각과 닿은 능력이 하나씩 생겨요.</p></div>
+    <div class="card"><h3>예방 처치령</h3><p>아직 데빌이 되지 않은 각성자도 찾는 대로 <strong>처치</strong>해요. 처치는 능력과 10월 3일 이후의 기억을 지우는 일이에요. 죽지는 않지만 그동안 만난 사람과 일을 잊어요.</p></div>
+    <div class="card"><h3>정화와 스틱스</h3><p>번지는 자국을 걷어 내는 일이에요. 능력은 사라지고 기억과 손등 자국 하나가 남아요. 정화된 사람을 스틱스라고 불러요. 정식 정화는 봉쇄된 대전에서 할 수 없어서 처치령이 나왔어요.</p></div>
+    <div class="card"><h3>마법진 각인술</h3><p>장비가 없던 시절 1세대 헌터들이 쓰던 잊힌 기술이에요. 점을 한 번에 이어 문양을 그려요. 정화진은 마석 없이도 사람을 되돌릴 수 있어요.</p></div>
+    <div class="card"><h3>곁에 있을 수 있는 사람</h3><p>헌터는 레테에 감응하지 않아 데빌이 되지 않아요. 그래서 자국이 번진 사람 곁에 오래 머물 수 있는 건 헌터뿐이에요.</p></div>
+    <div class="card"><h3>아무도 죽지 않아요</h3><p>가장 나쁜 결과는 처치, 곧 기억을 잃는 일이에요. 데빌이 돼도 동료가 되돌려 줘요. 게임 오버는 없어요.</p></div>
+  </div>
+</div></section>
+
+<section id="start"><div class="wrap">
+  <div class="head">
+    <div class="kicker">시작하기</div>
+    <h2>첫 화면에서 세 가지를 정해요</h2>
+    <p>대화방을 만들고 기본 시작을 고르면, 첫 답변 아래 폰에 시작 설정이 떠요. 고르고 「이 설정으로 시작」을 누른 뒤, 홈에 뜨는 「시작 메시지 보내기」를 누르면 이야기가 시작돼요.</p>
+  </div>
+  <div class="split">
+    <div class="grid" style="gap:14px">
+      <div class="card"><h3>하던 일</h3><p>대학생 · 직장인 · 자영업 · 알바나 프리랜서 중 하나. 봉쇄 전의 일상이 장면에 묻어나요.</p></div>
+      <div class="card"><h3>사는 곳</h3><p>유성구 · 대덕구 · 서구 · 중구 · 동구 중 하나. 그 구에서 10월 6일 저녁을 맞아요.</p></div>
+      <div class="card"><h3>레테 능력 · 주사위</h3><p>주사위를 굴려 여섯 가지 중 하나를 받아요. 한 번 정하면 그 방에서는 바뀌지 않아요.</p>
+        <div class="scroll" style="margin-top:10px"><table>
+          <thead><tr><th>눈</th><th>능력</th><th>하는 일</th></tr></thead>
+          <tbody>
+            <tr><td class="n">1</td><td><b>흐림</b></td><td>위험할 때 주변 사람이 나를 잠깐 잊고 지나쳐요</td></tr>
+            <tr><td class="n">2</td><td><b>잔상</b></td><td>물건에 남은 마지막 기억을 몇 초 동안 봐요</td></tr>
+            <tr><td class="n">3</td><td><b>공백</b></td><td>내 주변 몇 걸음의 소리를 지워요</td></tr>
+            <tr><td class="n">4</td><td><b>되감기</b></td><td>손에 든 물건을 몇 초 전 상태로 되돌려요</td></tr>
+            <tr><td class="n">5</td><td><b>지우개</b></td><td>눈을 마주친 사람의 직전 몇 초 기억을 지워요</td></tr>
+            <tr><td class="n">6</td><td><b>잔물결</b></td><td>가까운 사람의 격한 감정을 가라앉혀요</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <p class="note">대화를 시작하기 전에 인물 그림을 보고 싶다면, 대화방을 만들 때 「이미지 미리보기」 시작 상황을 고르세요. 그 방은 둘러보기 전용이에요. 메시지를 보내면 턴이 소모돼요.</p>
+    </div>
+    <figure class="phone"><img src="hud/start.jpg" alt="폰의 시작 설정 화면: 하던 일, 사는 곳, 레테 능력 주사위" width="520" height="790" loading="lazy"><figcaption>시작 설정 화면</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="mark"><div class="wrap">
+  <div class="head">
+    <div class="kicker">눈물자국</div>
+    <h2>힘을 쓸수록, 당신의 자국도 번져요</h2>
+    <p>홈 화면의 눈물방울이 내 자국이에요. 숫자는 폰이 계산하고, 이야기는 그 숫자를 따라가요.</p>
+  </div>
+  <div class="split">
+    <div>
+      <div class="scroll"><table>
+        <thead><tr><th>자국</th><th>번진 곳</th><th>일어나는 일</th></tr></thead>
+        <tbody>
+          <tr><td class="n">0%~<span class="meter"><i style="width:4%"></i></span></td><td>손등에 눈물방울 하나</td><td class="muted">반창고로 가릴 수 있어요</td></tr>
+          <tr><td class="n">20%~<span class="meter"><i style="width:20%"></i></span></td><td>손등 전체</td><td class="muted">장갑이 필요해요</td></tr>
+          <tr><td class="n">35%~<span class="meter"><i style="width:35%"></i></span></td><td>손목을 넘어 팔뚝까지</td><td class="muted">소매로 겨우 가려요</td></tr>
+          <tr><td class="n">55%~<span class="meter"><i style="width:55%"></i></span></td><td>어깨와 쇄골까지</td><td>능력이 세지고, 스치는 사람들이 당신을 잠깐씩 잊어요</td></tr>
+          <tr><td class="n">75%~<span class="meter"><i style="width:75%"></i></span></td><td>목과 뺨 아래까지</td><td>가까운 사람도 당신을 잠깐씩 잊기 시작해요</td></tr>
+          <tr><td class="n">90%~<span class="meter"><i style="width:90%"></i></span></td><td>얼굴까지</td><td>숨이 차고 시야가 흐려져요</td></tr>
+          <tr><td class="n">100%<span class="meter"><i style="width:100%"></i></span></td><td>온몸</td><td><b>데빌화.</b> 의식이 흐리고 힘이 날뛰어요. 곁의 헌터가 정화진으로 되돌려 주면 85%로 돌아와요</td></tr>
+        </tbody>
+      </table></div>
+      <div class="grid g2" style="margin-top:14px">
+        <div class="card"><h3>번지는 때</h3><ul><li>턴마다 <strong>+1%</strong></li><li>마법진을 실전에서 그릴 때마다, 마법진마다 정해진 만큼</li></ul></div>
+        <div class="card"><h3>줄어드는 때</h3><ul><li>레지스탕스 헌터가 정화진을 그려 줄 때 <strong>−12%</strong></li><li>하루에 한 번까지예요. 그리는 헌터도 지치거든요</li><li>당신 스스로는 걷어 낼 수 없어요</li></ul></div>
+      </div>
+    </div>
+    <figure class="phone"><img src="hud/home.jpg" alt="폰 홈 화면: 눈물자국 38%, 잔액, 아는 마법진" width="520" height="790" loading="lazy"><figcaption>홈 화면 · 눈물자국 38%</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="circle"><div class="wrap">
+  <div class="head">
+    <div class="kicker">마법진 각인술</div>
+    <h2>손가락으로 점을 이어, 직접 그려요</h2>
+    <p>폰의 「각인」 앱에서 그려요. 판은 가운데 점 하나와 그 둘레 여덟 점이에요. 한 번에 이어야 하고, 같은 선을 두 번 지날 수 없어요. 어느 점에서 시작하든, 어느 방향으로 그리든 모양만 맞으면 돼요.</p>
+  </div>
+  <div class="split wide">
+    <div>
+      <div class="grade">
+        <div><b>85점 이상</b><strong>완벽</strong><span>깔끔하고 강해요. 번지는 양 −1%</span></div>
+        <div><b>65점 이상</b><strong>양호</strong><span>통하지만 빈틈이 있어요</span></div>
+        <div><b>65점 미만</b><strong>불안정</strong><span>겨우 통하거나 부작용이 생겨요. 번지는 양 +1%</span></div>
+        <div><b>모양이 다름</b><strong>실패</strong><span>힘이 흩어져요. 번지는 양은 절반</span></div>
+      </div>
+      <div class="grid g2" style="margin-top:14px">
+        <div class="card"><h3>연습</h3><p>몇 번이든 턴을 쓰지 않고 그려 볼 수 있어요. 본보기를 켜고 끌 수 있어요.</p></div>
+        <div class="card"><h3>실전 · 한 턴에 하나</h3><p>본보기는 1.5초만 보여요. 그린 결과(정확도와 판정)는 꼭 보내야 하고, 이야기는 그 결과를 바꾸지 않아요. 같은 마법진을 성공할수록 판정이 조금씩 넉넉해져요.</p></div>
+      </div>
+    </div>
+    <figure class="phone"><img src="hud/pad.jpg" alt="정화진 그리기 판: 둘레 여덟 점을 잇는 여덟 꼭짓점 별 본보기" width="520" height="792" loading="lazy"><figcaption>정화진 연습 · 본보기를 켠 모습</figcaption></figure>
+  </div>
+
+  <h3 class="sub">정해진 마법진 7개</h3>
+  <p class="muted" style="margin:-6px 0 16px;font-size:14.5px">숫자는 실전에서 한 번 그릴 때 번지는 양이에요. 배울 수 있는 때가 되면 주로 노을희가 가르쳐 줘요. 때가 되기 전에는 아직 이르다며 미뤄요.</p>
+  <div class="circles" id="circles"></div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>내 문양 · 3개까지</h3><p>점을 4개 이상 이어 나만의 문양을 만들고, 이름(8자)과 노리는 효과(40자)를 적어요. 처음부터 만들 수 있어요. 판정이 좋을수록 노린 효과에 가깝게, 장면에서 말이 되는 만큼만 통해요. 정해진 마법진보다 약하고 정화는 할 수 없어요. 번지는 양은 (점 수 − 1) ÷ 2를 올림한 만큼이에요.</p></div>
+    <div class="card"><h3>대정화진 · 셋이 함께</h3><p>마지막 막에서 배우는 가장 큰 문양이에요. 함께 선 두 사람이 앞뒤 선을 금빛으로 긋고, 당신은 가운데 다섯 점을 이어요. 본보기는 3초 보여요.</p></div>
+  </div>
+  <div class="scenes">
+    <figure><img src="scene/eulhee.jpg" alt="금빛 선으로 마법진을 그리는 노을희" loading="lazy"><figcaption>노을희 · 헌터의 선은 옅은 금빛이에요</figcaption></figure>
+    <figure><img src="scene/jian.jpg" alt="지하상가 바닥에 마법진을 그리는 양지안" loading="lazy"><figcaption>양지안 · 중앙로 지하상가</figcaption></figure>
+    <figure><img src="scene/saebom.jpg" alt="진줏빛 눈물자국이 팔과 목으로 번진 민새봄" loading="lazy"><figcaption>민새봄 · 레테 각성자의 자국은 진줏빛이에요</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="phone"><div class="wrap">
+  <div class="head">
+    <div class="kicker">폰 HUD</div>
+    <h2>답변마다 붙는 폰, 앱 여덟 개</h2>
+    <p>모든 답변 맨 아래에 당신의 폰이 붙어요. 시간과 장소, 자국, 잔액이 답변마다 바뀌고, 앱에서 보낸 것은 다음 답변에 이어져요.</p>
+  </div>
+  <div class="screens">
+    <figure class="scr"><div class="ph"><img src="hud/talk.jpg" alt="톡 앱: 인물별 대화 목록" width="520" height="792" loading="lazy"></div><figcaption><strong>톡</strong>아는 사람에게 직접 메시지를 보내요. 답장은 다음 답변에 와요.</figcaption></figure>
+    <figure class="scr"><div class="ph"><img src="hud/sns.jpg" alt="SNS 앱: 대전시청 공식 글과 댓글" width="520" height="792" loading="lazy"></div><figcaption><strong>SNS</strong>봉쇄된 도시의 글이 올라와요. 글을 쓰고, 댓글을 달고, 좋아요를 눌러요.</figcaption></figure>
+    <figure class="scr"><div class="ph"><img src="hud/board.jpg" alt="익명 게시판 앱: 처치령과 한빛탑에 관한 글 제목" width="520" height="792" loading="lazy"></div><figcaption><strong>익명 게시판</strong>시민들의 소문과 불안이 모여요. 단서가 섞여 있어요.</figcaption></figure>
+    <figure class="scr"><div class="ph"><img src="hud/bond.jpg" alt="인연 앱: 인물별 호감도" width="520" height="792" loading="lazy"></div><figcaption><strong>인연</strong>만난 사람과 호감도, 사이를 봐요.</figcaption></figure>
+    <figure class="scr"><div class="ph"><img src="hud/rune.jpg" alt="각인 앱: 배운 마법진과 아직 못 배운 마법진 목록" width="520" height="792" loading="lazy"></div><figcaption><strong>각인</strong>마법진을 연습하고 실전에서 그려요. 내 문양도 여기서 만들어요.</figcaption></figure>
+    <figure class="scr"><div class="ph"><img src="hud/map.jpg" alt="지도 앱: 대전 5개 구" width="520" height="792" loading="lazy"></div><figcaption><strong>지도</strong>다섯 구 중 하나를 눌러 옮겨 가요. 검문과 수색을 지나야 할 수 있어요.</figcaption></figure>
+    <figure class="scr"><div class="ph"><img src="hud/stat.jpg" alt="봉쇄 현황 앱: 봉쇄 D+3, 수색 경계도 42" width="520" height="792" loading="lazy"></div><figcaption><strong>봉쇄 현황</strong>봉쇄 며칠째인지, 수색 경계도, 정화진으로 되돌린 사람 수를 봐요.</figcaption></figure>
+    <figure class="scr"><div class="ph"><img src="hud/me.jpg" alt="내 정보 앱: 하던 일, 레테 능력, 실전 성공 기록" width="520" height="792" loading="lazy"></div><figcaption><strong>내 정보</strong>하던 일과 레테 능력, 자국, 마법진 실전 기록을 봐요.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="story"><div class="wrap">
+  <div class="head">
+    <div class="kicker">이야기와 관계</div>
+    <h2>지하에서 시작해, 대전 전체가 한 문양 앞에 서기까지</h2>
+    <p>이야기는 세 막으로 흘러가요. 막을 넘기는 조건은 이야기 속 사건이에요.</p>
+  </div>
+  <div class="grid g3">
+    <div class="card"><h3>1막 · 봉쇄</h3><p>처치령 첫날 밤. 지하로 숨어든 헌터들, 레지스탕스와 만나요. 정화진을 배우고 처음으로 누군가를 되돌려요.</p></div>
+    <div class="card"><h3>2막 · 지하</h3><p>중앙로 지하상가와 폐 차량기지를 오가는 구출 작전. 봉쇄선의 마법소녀들과 부딪히고, 처치령 뒤에 서 있는 누군가의 얼굴이 드러나요.</p></div>
+    <div class="card"><h3>3막 · 선</h3><p>협회, 마법소녀, 레지스탕스가 한자리에 서는 날. 마지막에 당신의 자국을 어떻게 할지 직접 고르게 돼요. 어느 쪽이든 밝은 결말이고, 결말 뒤에도 이야기는 이어져요.</p></div>
+  </div>
+  <h3 class="sub">수색 경계도</h3>
+  <div class="grid g2">
+    <div class="card"><p>협회 수색대가 당신을 얼마나 가까이 쫓는지예요(0~100). 사람들 앞에서 힘을 쓰거나 수색대와 마주치면 오르고, 숨어 지내거나 은폐진이 통하면 내려가요. <strong>70을 넘으면</strong> 수색대가 거점 근처까지 와요.</p></div>
+    <div class="card"><p>처치령 대상을 숨겨 주는 건 그 사람에게도 위험한 일이에요. 호감도가 낮은 사람은 당신을 위해 큰 위험을 지지 않아요.</p></div>
+  </div>
+  <h3 class="sub">호감도</h3>
+  <div class="grade">
+    <div><b>0~19</b><strong>낯섦</strong><span>예의는 지키지만 거리를 둬요</span></div>
+    <div><b>20~39</b><strong>아는 사이</strong><span>편하게 말하고 가벼운 부탁을 들어줘요</span></div>
+    <div><b>40~59</b><strong>친구</strong><span>먼저 연락하고 챙겨요</span></div>
+    <div><b>60~79</b><strong>신뢰</strong><span>사적인 이야기와 위험을 나눠요</span></div>
+    <div><b>80~100</b><strong>특별</strong><span>마음을 숨기지 않아요</span></div>
+  </div>
+  <p class="note">같은 장면에 있거나 톡을 주고받은 사람만 호감도가 바뀌어요. 한 턴에 +2까지(60부터는 +1), 한 번에 오르는 사람은 세 명까지예요. 서로 원하는 성인이라면 누구와도 가까워질 수 있어요. 당신의 성별은 페르소나를 따라요.</p>
+</div></section>
+
+<section id="cast"><div class="wrap">
+  <div class="head">
+    <div class="kicker">등장인물</div>
+    <h2>등장인물 14명</h2>
+    <p>모두 20세 이상 성인이에요. 이 14명 말고 이름 있는 인물은 새로 나오지 않아요.</p>
+  </div>
+  <div id="castbox"></div>
+</div></section>
+
+<section id="map"><div class="wrap">
+  <div class="head">
+    <div class="kicker">대전 지도</div>
+    <h2>다섯 구, 갈 곳마다 다른 위험</h2>
+    <p>밤에는 통행금지로 거리가 텅 비고, 검문소 탐조등과 수색대 차량 불빛만 움직여요.</p>
+  </div>
+  <div class="split wide">
+    <div class="grid" id="gulist"></div>
+    <div class="mapbox"><svg id="mapsvg" viewBox="0 0 100 100" role="img" aria-label="대전 5개 구 지도"></svg></div>
+  </div>
+</div></section>
+
+<section id="patch"><div class="wrap">
+  <div class="head">
+    <div class="kicker">패치노트</div>
+    <h2>지금까지 바뀐 것들</h2>
+  </div>
+  <ol class="patch" reversed>
+    <li>
+      <time datetime="2026-11-26T14:51">2026.11.26 14:51</time>
+      <div>
+        <h3>답변 머리줄 추가 (날짜 · 때 · 날씨 · 장소)</h3>
+        <p>모든 답변 첫 줄에 [2030년 10월 6일 (일), 밤, 흐림, 중구 중앙시장 뒷골목]처럼 지금 날짜와 때, 날씨, 장소가 표시돼요. 날짜와 장소는 폰 상태창과 같은 값이고, 날씨는 계절에 맞게 정해지며 바뀔 일이 없으면 그대로 이어져요.</p>
+        <p>대화가 길어져도 이야기 속 날짜가 흔들리지 않도록 돕는 장치예요.</p>
+      </div>
+    </li>
+    <li>
+      <time datetime="2026-11-26">2026.11.26</time>
+      <div>
+        <h3>데드라인 공개</h3>
+        <p>루나톡에서 플레이할 수 있게 됐어요.</p>
+      </div>
+    </li>
+  </ol>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <h2>데드라인</h2>
+  <p>「스테이시 온에어!」, 「카르멘 아카데미」와 같은 세계의 이야기예요. 다른 작품을 몰라도 이 작품만으로 즐길 수 있어요. 19세 이상 성인 전용이고, 등장인물은 모두 20세 이상이에요.</p>
+  <div class="btns"><a class="btn" href="https://lunatalk.chat/character/detail/75333" target="_blank" rel="noopener noreferrer">루나톡에서 플레이하기 ↗</a></div>
+  <div class="worlds">
+    <a href="../onair/"><b>스테이시 온에어!</b><span>2030 서울 · 마법소녀와 빌런의 방송</span></a>
+    <a href="../carmen/"><b>카르멘 아카데미</b><span>2027 부산 · 박자로 싸우는 헌터 아카데미</span></a>
+    <a href="../"><b>세계관 전체</b><span>다섯 이야기가 이어지는 한 세계</span></a>
+  </div>
+</div></footer>
+
+<script>
+(function () {
+  // 마법진 판: 0 가운데, 1 맨 위부터 시계 방향으로 8 (폰과 같은 좌표)
+  var PT = [[50, 50]];
+  for (var i = 0; i < 8; i++) { var a = -Math.PI / 2 + i * Math.PI / 4; PT.push([50 + 36 * Math.cos(a), 50 + 36 * Math.sin(a)]); }
+  var CIRCLES = [
+    ['전언진', [7, 0, 3, 2], 1, '벽 너머 동료에게 짧은 말을 전해요', '1막'],
+    ['은폐진', [8, 2, 0, 6, 4], 2, '잔향 탐지기와 수색대의 눈을 피해요', '1막'],
+    ['정화진', [1, 4, 7, 2, 5, 8, 3, 6, 1], 6, '번지는 눈물자국을 걷어 내요. 가장 어렵고, 이 이야기의 핵심이에요', '1막 끝'],
+    ['치유진', [1, 0, 7, 5, 3, 0], 3, '동료의 상처를 아물게 해요', '2막'],
+    ['결계진', [1, 3, 5, 7, 1], 4, '거점을 데빌과 수색으로부터 지켜요', '2막'],
+    ['봉인진', [8, 2, 4, 6, 8, 0, 4], 4, '데빌을 다치게 하지 않고 묶어 둬요', '2막'],
+    ['대정화진', [0, 1, 2, 3, 4, 5, 6, 7, 8, 1], 15, '여럿이 이어 그리는 큰 문양. 파편을 정화해요', '3막']
+  ];
+  var NS = 'http://www.w3.org/2000/svg';
+  function s(tag, at) { var n = document.createElementNS(NS, tag); for (var k in at) n.setAttribute(k, at[k]); return n; }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  var box = document.getElementById('circles');
+  CIRCLES.forEach(function (c) {
+    var card = el('div', 'circ' + (c[0] === '정화진' ? ' key' : ''));
+    var g = s('svg', { viewBox: '0 0 100 100', role: 'img', 'aria-label': c[0] + ' 모양' });
+    g.appendChild(s('circle', { cx: 50, cy: 50, r: 44, 'class': 'rim' }));
+    g.appendChild(s('polyline', { points: c[1].map(function (p) { return PT[p].join(','); }).join(' '), 'class': 'ln' }));
+    PT.forEach(function (p, i) { g.appendChild(s('circle', { cx: p[0], cy: p[1], r: 4.2, 'class': 'dot' + (c[1].indexOf(i) >= 0 ? ' on' : '') })); });
+    card.appendChild(g);
+    var h = el('h3', '', c[0]); h.appendChild(el('span', '', '+' + c[2] + '%')); card.appendChild(h);
+    card.appendChild(el('p', '', c[3]));
+    card.appendChild(el('div', 'when', '점 ' + c[1].length + '개 · ' + c[4] + '에 배워요'));
+    box.appendChild(card);
+  });
+
+  // 등장인물 [사진, 이름, 나이, 역할, 대사, 소개]
+  var CAST = [
+    ['레지스탕스', '처치령을 거부하고 중앙로 지하상가로 숨어든 헌터들. 당신에게 정화진을 그려 줄 수 있는 사람은 이 다섯뿐이에요.', [
+      ['seokhun', '반석훈', '42', '리더 · B랭크 헌터', '됐어. 가자.', '처치령 첫날 밤 당신을 처치하러 왔다가 명령을 거부한 사람. 말수가 적고 결론만 말해요. 거점의 라면 끓이기를 도맡아요.'],
+      ['eulhee', '노을희', '52', '1세대 헌터 · 각인술 스승', '오늘은 그만 그려.', '대전에서 각인술을 제대로 기억하는 유일한 사람. 잔소리가 많고, 잘 그리면 말없이 사탕을 하나 건네요. 「할매」라고 부르면 화내요.'],
+      ['dabin', '안다빈', '24', '3년 차 헌터 · 카르멘 아카데미 출신', '교범 3장에 따르면……!', '규정을 누구보다 믿었기에 처치령에 가장 크게 흔들렸어요. 레지스탕스에서 나이가 가장 가깝고, 처음 친구가 되는 사람.'],
+      ['dohun', '길도훈', '34', '협회 전산실 직원 · 정보통', '저 같은 사람이 제일 안 들켜요.', '겉으로는 처치령 편인 성실한 직원이라 지부에 남아 수색 동선과 명단을 빼 와요. 농담으로 긴장을 풀어요.'],
+      ['jian', '양지안', '27', '치유 담당 헌터 · 응급구조사 출신', '괜찮아요, 숨 천천히.', '거점의 살림과 치료를 맡아요. 다정하고 손이 빠르지만, 다친 사람 앞에서는 단호해요. 치유진을 가르쳐 줘요.']
+    ]],
+    ['레테 각성자', '당신과 같은 처치령 대상이에요.', [
+      ['saebom', '민새봄', '21', '중앙시장 떡집 딸', '다들 저녁 안 먹었죠?', '대학 휴학 중. 손등의 자국을 반창고로 가렸어요. 수다스럽고 잘 웃지만 겁이 많아요. 겁이 나면 기척이 그늘 속으로 꺼져서, 잔향 탐지기에도 잡히지 않아요.']
+    ]],
+    ['헌터협회', '처치령을 집행하는 대전지부와, 본부에서 내려온 감찰관.', [
+      ['muhyeon', '제갈무현', '51', '헌터협회 대전지부장', '아무도 다치지 않는 길을 고른 겁니다.', '처치령을 진심으로 옳다고 믿어요. 정화는 도박이고 처치는 확실하다고 여겨요. 반석훈, 노을희와 오래 알던 사이라 그들을 적으로 대하는 일이 괴로워요.'],
+      ['chaeryeong', '전채령', '33', '대전지부 수색대장', '또 늦었네.', '명령은 정확히 따르지만 늘 한 발 늦게 도착해요. 일부러인지는 본인도 몰라요. 봉쇄선의 강도윤과 자주 부딪혀요.'],
+      ['gaeul', '명가을', '30', '헌터협회 감찰관', '기록은 남습니다.', '본부에서 대전 지부의 처치령 집행을 기록하러 내려왔어요. 누구 편도 들지 않고 수첩에 적기만 해요.']
+    ]],
+    ['관리국', '서울에서 내려온 사람들. 빌런 관리국은 처치령을 감독하고, 마법소녀 관리국 파견대는 봉쇄선을 지켜요.', [
+      ['chain', '백도현', '29', '빌런 관리국 집행관 「체인」 · 처치령 감독관', '규정에 따라, 집행을 시작하겠습니다.', '규정을 지키는 데서 쾌감을 느끼는 빌런. 처치 자체에는 관심이 없고, 규정 위반에는 누구에게든 똑같이 엄격해요.'],
+      ['blaze', '강도윤', '34', '마법소녀 관리국 「블레이즈」 · 봉쇄선 지휘관', '점화.', '불꽃을 다루는 현역 에이스. 무뚝뚝하고 말이 짧아요. 처치령이 마음에 걸리지만 봉쇄 임무는 지켜요.'],
+      ['dasom', '공다솜', '20', '파견 마법소녀 「코멧」', '헌터는 진짜 변신 안 해요? 그럼 옷은요?', '신입이라 처음 보는 것투성이고 질문이 끝이 없어요. 봉쇄선에서 가장 먼저 말을 거는 사람. 마법진에 반했어요.']
+    ]],
+    ['잔향공학연구원', '유성구 대덕연구단지. 협회의 잔향 탐지기와 처치 설비를 만든 곳이에요.', [
+      ['woojin', '선우진', '52', '원장', '감정은 오차예요.', '침착하고 숫자로만 말해요. 늘 피곤한 눈을 하고, 10월 3일 밤 이야기가 나오면 화제를 돌려요.'],
+      ['garam', '여가람', '28', '원장 비서실장', '용건만 말씀해 주시겠어요.', '원장의 일정과 출입 카드, 결재 서류가 모두 그녀 손을 거쳐요. 퇴근길 으능정이 거리 카페의 따뜻한 라테가 유일한 휴식이에요.']
+    ]]
+  ];
+  var cb = document.getElementById('castbox');
+  CAST.forEach(function (f) {
+    var head = el('div', 'faction'); head.appendChild(el('h3', '', f[0])); head.appendChild(el('span', '', f[1])); cb.appendChild(head);
+    var grid = el('div', 'cast');
+    f[2].forEach(function (p) {
+      var card = el('article', 'person');
+      var img = el('img'); img.src = 'cast/' + p[0] + '.jpg'; img.alt = p[1]; img.loading = 'lazy'; img.width = 440; img.height = 440;
+      card.appendChild(img);
+      var inn = el('div', 'in'), h = el('h3', '', p[1]); h.appendChild(el('small', '', p[2] + '세'));
+      inn.appendChild(h); inn.appendChild(el('div', 'role', p[3])); inn.appendChild(el('q', '', '「' + p[4] + '」')); inn.appendChild(el('p', '', p[5]));
+      card.appendChild(inn); grid.appendChild(card);
+    });
+    cb.appendChild(grid);
+  });
+
+  // 대전 지도 (폰과 같은 도식)
+  var GU = [
+    ['유성구', 'M4,14 30,6 46,8 52,26 47,44 38,52 22,58 8,50 4,32Z', 24, 30, '연구단지와 엑스포공원', '대덕연구단지(잔향공학연구원) · 엑스포과학공원 한빛탑(봉쇄 뒤 꼭대기 출입 금지) · 유성온천'],
+    ['대덕구', 'M46,8 70,6 90,14 94,30 82,40 64,40 47,44 52,26Z', 72, 24, '외곽과 폐 철도', '폐 철도 차량기지(레지스탕스의 두 번째 거점) · 대청호 쪽 외곽'],
+    ['서구', 'M22,58 38,52 47,44 54,54 50,74 42,94 26,88 18,72Z', 35, 70, '관공서와 협회', '둔산동 관공서 거리 · 헌터협회 대전지부 · 갑천'],
+    ['중구', 'M47,44 64,40 66,56 62,80 52,94 42,94 50,74 54,54Z', 57, 66, '원도심과 지하상가', '중앙로 지하상가(레지스탕스 본거지) · 으능정이 거리 · 중앙시장 · 보문산'],
+    ['동구', 'M64,40 82,40 94,30 97,56 90,86 62,80 66,56Z', 81, 60, '대전역과 검문소', '대전역과 봉쇄 검문소 · 서울로 가는 철도가 끊긴 곳 · 파견대 지휘소']
+  ];
+  var MK = [[56, 50, '◆ 거점'], [32, 62, '■ 협회'], [26, 21, '✦ 한빛탑'], [86, 49, '▲ 검문소'], [74, 31, '◆ 차량기지']];
+  var svg = document.getElementById('mapsvg'), list = document.getElementById('gulist');
+  GU.forEach(function (g) {
+    svg.appendChild(s('path', { d: g[1], 'class': 'gu' + (g[0] === '중구' ? ' home' : '') }));
+    var t = s('text', { x: g[2], y: g[3] + 4 }); t.textContent = g[0]; svg.appendChild(t);
+    var c = el('div', 'card'); c.appendChild(el('h3', '', g[0] + ' · ' + g[4])); c.appendChild(el('p', '', g[5])); list.appendChild(c);
+  });
+  MK.forEach(function (m) { var t = s('text', { x: m[0], y: m[1], 'class': 'mk' }); t.textContent = m[2]; svg.appendChild(t); });
+})();
+</script>
+</html>
