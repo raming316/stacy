@@ -1,0 +1,1186 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="스테이시 온에어!: 2030년 서울, 마법소녀와 빌런이 방송으로 겨루는 도시의 시뮬레이션.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="스테이시 온에어!">
+<meta property="og:description" content="스테이시 온에어!: 2030년 서울, 마법소녀와 빌런이 방송으로 겨루는 도시의 시뮬레이션.">
+<meta property="og:url" content="https://raming316.github.io/stacy/onair/">
+<title>스테이시 온에어!</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* 레이아웃: 방송 채널을 돌리듯 진영 스위치 하나로 페이지 전체의 색·서체·내용이 바뀐다. 공통 세계관은 가운데에 고정. */
+:root {
+  /* 마법소녀 진영 · 밝은 테마 */
+  --bg: #f1f6fc; --surface: #ffffff; --ink: #13213b; --muted: #55647f;
+  --line: #d3deec; --accent: #1565d8; --accent-ink: #ffffff; --spark: #e9a100; --tint: #e2edfb;
+  --sweep-m: #1565d8; --sweep-v: #c2184e;
+  --shot: #0d1017; /* HUD 사진의 바탕. 사진 자체가 어두운 화면이라 두 테마에서 같은 색을 쓴다. */
+  --display: "Bagel Fat One", "IBM Plex Sans KR", "Malgun Gothic", sans-serif;
+  --body: "IBM Plex Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --step--1: 0.8125rem; --step-0: 1rem; --step-1: 1.25rem; --step-2: 1.625rem; --step-3: 2.25rem;
+  --step-4: clamp(2.5rem, 7vw, 4.75rem);
+}
+:root[data-side="villain"] {
+  /* 빌런 진영 · 밝은 테마 */
+  --bg: #f8f1f3; --surface: #ffffff; --ink: #230f18; --muted: #75545f;
+  --line: #e8d3da; --accent: #c2184e; --accent-ink: #ffffff; --spark: #6b35d6; --tint: #fbe3ea;
+  --display: "Black Han Sans", "IBM Plex Sans KR", "Malgun Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a1322; --surface: #131f36; --ink: #eaf1fb; --muted: #9db0cc;
+    --line: #25344f; --accent: #63adff; --accent-ink: #071224; --spark: #ffcb47; --tint: #16284a;
+    --sweep-m: #63adff; --sweep-v: #ff4d85; color-scheme: dark;
+  }
+  :root:not([data-theme="light"])[data-side="villain"] {
+    --bg: #130910; --surface: #20111a; --ink: #f6e9ef; --muted: #b99aa8;
+    --line: #3a1f2c; --accent: #ff4d85; --accent-ink: #1c0510; --spark: #b892ff; --tint: #34101f;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a1322; --surface: #131f36; --ink: #eaf1fb; --muted: #9db0cc;
+  --line: #25344f; --accent: #63adff; --accent-ink: #071224; --spark: #ffcb47; --tint: #16284a;
+  --sweep-m: #63adff; --sweep-v: #ff4d85; color-scheme: dark;
+}
+:root[data-theme="dark"][data-side="villain"] {
+  --bg: #130910; --surface: #20111a; --ink: #f6e9ef; --muted: #b99aa8;
+  --line: #3a1f2c; --accent: #ff4d85; --accent-ink: #1c0510; --spark: #b892ff; --tint: #34101f;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: var(--step-0); line-height: 1.7;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--bg);
+}
+.wrap {
+  max-width: 1120px; margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.2; }
+.display { font-family: var(--display); font-weight: 400; letter-spacing: -0.01em; }
+.eyebrow { font-size: var(--step--1); font-weight: 700; letter-spacing: 0.08em; color: var(--accent); }
+.muted { color: var(--muted); }
+:focus-visible { outline: 3px solid var(--spark); outline-offset: 3px; }
+
+/* 상단 바 */
+.bar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 10px; flex-wrap: wrap; }
+.brand { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.brand b { font-family: var(--display); font-weight: 400; font-size: var(--step-1); }
+.adult { font-size: var(--step--1); font-weight: 700; border: 1.5px solid var(--ink); border-radius: 4px; padding: 0 6px; line-height: 1.5; white-space: nowrap; }
+
+/* 진영 스위치 */
+.switch {
+  position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+  border: 0; padding: 4px; border-radius: 999px; cursor: pointer;
+  background: var(--tint); color: var(--ink); font: inherit; font-weight: 700; font-size: var(--step--1);
+}
+.switch span { position: relative; z-index: 1; padding: 6px 14px; text-align: center; white-space: nowrap; transition: color .25s; }
+.switch::before {
+  content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px);
+  border-radius: 999px; background: var(--accent); transition: transform .3s cubic-bezier(.6,0,.2,1);
+}
+:root[data-side="villain"] .switch::before { transform: translateX(100%); }
+:root:not([data-side="villain"]) .switch .s-m,
+:root[data-side="villain"] .switch .s-v { color: var(--accent-ink); }
+
+/* 섹션 바로가기: 상단 바 아래에 붙어 있고, 좁은 화면에서는 옆으로 밀어서 본다. */
+.bar .jump-row { position: relative; justify-content: flex-start; flex-wrap: nowrap; gap: 6px; padding-block: 0 10px; overflow-x: auto; scrollbar-width: none; }
+.bar .jump-row::-webkit-scrollbar { display: none; }
+.jump button {
+  flex: none; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+  font: inherit; font-size: var(--step--1); font-weight: 700; padding: 5px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+}
+.jump button:hover { border-color: var(--accent); }
+.jump button[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+/* 히어로 */
+.hero { border-bottom: 1px solid var(--line); overflow: hidden; }
+.hero .wrap { display: grid; gap: 20px; padding-block: clamp(36px, 7vw, 76px); position: relative; }
+.hero h1 { font-size: var(--step-1); font-weight: 700; }
+.you { font-size: var(--step-4); line-height: 1.08; }
+.you em { font-style: normal; color: var(--accent); }
+.hero .lede { max-width: 34em; font-size: var(--step-1); line-height: 1.6; }
+.cta {
+  justify-self: start; border: 0; cursor: pointer; font: inherit; font-weight: 700;
+  background: var(--ink); color: var(--bg); padding: 12px 20px; border-radius: 999px;
+}
+.cta:hover { background: var(--accent); color: var(--accent-ink); }
+.channel { display: inline-flex; align-items: center; gap: 8px; }
+.channel i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); animation: blink 1.6s steps(2, start) infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+
+section { padding-block: clamp(40px, 6vw, 72px); }
+.head { display: grid; gap: 8px; margin-bottom: 28px; max-width: 40em; }
+.head h2 { font-size: var(--step-3); }
+
+/* 세계관 */
+.world { display: grid; gap: 40px; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+.terms { display: grid; gap: 18px; }
+.terms dt { font-weight: 700; font-size: var(--step-1); }
+.terms dd { color: var(--muted); max-width: 36em; }
+.timeline { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.timeline li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 12px; padding-block: 10px; border-bottom: 1px solid var(--line); }
+.timeline time { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent); }
+
+/* 공생 합의 */
+.pact { background: var(--surface); border-block: 1px solid var(--line); }
+.pact ol { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pact li { font-family: var(--display); font-size: var(--step-2); line-height: 1.3; padding: 20px 0 0; border-top: 4px solid var(--line); color: var(--muted); }
+.pact li small { display: block; font-family: var(--body); font-size: var(--step--1); font-weight: 700; letter-spacing: .08em; margin-bottom: 8px; }
+:root:not([data-side="villain"]) .pact .p-m,
+:root[data-side="villain"] .pact .p-v { color: var(--ink); border-top-color: var(--accent); }
+
+/* 진영 */
+.rules { display: grid; gap: 12px 28px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 44px; }
+.rules li { padding-left: 22px; position: relative; }
+.rules li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 10px; background: var(--spark); transform: rotate(45deg); }
+.org { display: grid; gap: 20px; padding-block: 32px; border-top: 1px solid var(--line); }
+.org-head { display: grid; gap: 6px; max-width: 44em; }
+.org-head h3 { font-family: var(--display); font-weight: 400; font-size: var(--step-2); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.org-head h3 small { font-family: var(--body); font-size: var(--step--1); font-weight: 700; color: var(--accent); letter-spacing: .04em; }
+.cast { display: grid; gap: 28px 20px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.card { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.portrait {
+  aspect-ratio: 3 / 4; max-width: 100%; border-radius: 6px; overflow: hidden; position: relative;
+  background: repeating-linear-gradient(135deg, var(--tint) 0 14px, var(--surface) 14px 28px);
+  border: 1px solid var(--line); display: grid; place-items: center;
+}
+.portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.portrait .ph { font-family: var(--display); font-size: 4.5rem; line-height: 1; color: var(--accent); }
+.portrait .soon { position: absolute; left: 8px; bottom: 8px; font-size: var(--step--1); background: var(--surface); color: var(--muted); padding: 1px 8px; border-radius: 4px; }
+.card h4 { margin: 0; font-size: var(--step-1); line-height: 1.3; }
+.card h4 span { color: var(--accent); }
+.meta { font-size: var(--step--1); color: var(--muted); font-variant-numeric: tabular-nums; }
+.card p { font-size: .9375rem; line-height: 1.6; }
+.line { font-weight: 500; }
+.sync { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; font-size: var(--step--1); font-variant-numeric: tabular-nums; }
+.grade { font-weight: 700; min-width: 1.6em; text-align: center; border-radius: 4px; background: var(--ink); color: var(--bg); line-height: 1.5; }
+.meter { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--accent); }
+.plain { font-size: var(--step--1); font-weight: 700; color: var(--muted); }
+
+/* 힘의 규칙 */
+.power { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: var(--step--1); color: var(--muted); letter-spacing: .04em; }
+td:first-child { font-family: var(--display); font-size: var(--step-1); color: var(--accent); }
+td:nth-child(2) { white-space: nowrap; }
+.formula { display: grid; gap: 14px; }
+.formula li { display: grid; gap: 2px; }
+.formula b { font-size: var(--step-1); }
+
+/* 플레이 안내: 방법 · 시작 상황 · 모드 · HUD */
+.band { background: var(--surface); border-block: 1px solid var(--line); }
+.picks { display: grid; gap: 20px 28px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.picks dt { font-weight: 700; }
+.picks dd { color: var(--muted); font-size: .9375rem; }
+.play { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); align-items: start; }
+.play-text { display: grid; gap: 40px; min-width: 0; }
+.steps { display: grid; gap: 22px; counter-reset: step; }
+.steps li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 12px; counter-increment: step; }
+.steps li::before { content: counter(step); grid-row: 1 / span 2; font-family: var(--display); font-size: var(--step-3); line-height: 1; color: var(--accent); }
+.steps b { font-size: var(--step-1); line-height: 1.3; }
+.steps span { grid-column: 2; color: var(--muted); max-width: 36em; }
+.sub { font-size: var(--step--1); font-weight: 700; letter-spacing: .08em; color: var(--accent); margin-bottom: 14px; }
+.tpl { display: grid; gap: 12px; max-width: 40em; }
+.tpl .sub { margin-bottom: 0; }
+.tpl pre {
+  margin: 0; padding: 16px 18px; background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--spark); border-radius: 6px;
+  font: inherit; font-size: .9375rem; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.copy {
+  justify-self: start; border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
+  font: inherit; font-weight: 700; font-size: var(--step--1); padding: 6px 16px; border-radius: 999px; cursor: pointer;
+}
+.copy:hover { background: var(--ink); color: var(--bg); }
+.fig { display: grid; gap: 10px; justify-items: start; min-width: 0; }
+.shot { width: 100%; max-width: 320px; background: var(--shot); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.shot img { display: block; width: 100%; height: auto; }
+.shot.wide { max-width: 420px; }
+figcaption { font-size: var(--step--1); color: var(--muted); max-width: 30em; }
+.me { display: grid; gap: 28px 24px; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr); align-items: start; }
+.me figure { margin: 0; display: grid; gap: 8px; min-width: 0; }
+.me img { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid var(--line); }
+.me figcaption { font-size: var(--step--1); color: var(--muted); }
+.me-text { min-width: 0; }
+@media (max-width: 860px) {
+  .me { grid-template-columns: minmax(0, 3fr) minmax(0, 4fr); }
+  .me-text { grid-column: 1 / -1; }
+}
+.opts { display: grid; gap: 36px 28px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.opts li { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.opts h3 { font-size: var(--step-2); margin-top: 6px; }
+.opts p { color: var(--muted); max-width: 30em; }
+.new {
+  display: inline-block; margin-left: .5em; padding: .15em .6em; border-radius: 999px; vertical-align: middle;
+  font-family: var(--body); font-size: .6875rem; font-weight: 800; letter-spacing: .08em; line-height: 1.4;
+  background: var(--spark); color: var(--bg);
+}
+.jump button .new { margin-left: .4em; padding: .05em .45em; font-size: .625rem; }
+.dlc { display: grid; gap: 32px 40px; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); align-items: center; }
+.dlc-shot { position: relative; margin: 0; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: #000; }
+.dlc-shot img { display: block; width: 100%; height: auto; }
+.dlc-shot figcaption {
+  position: absolute; left: 12px; bottom: 12px; white-space: nowrap;
+  padding: .35em .9em; border-radius: 999px; background: #ffd54a; color: #2b2100;
+  font-weight: 800; font-size: var(--step--1); letter-spacing: .02em;
+}
+.card h4 .tag { margin-left: .4em; padding: .05em .5em; border-radius: 6px; background: #ffd54a; color: #2b2100; font-size: .6875rem; font-weight: 800; vertical-align: middle; }
+/* DLC 공통 안내: 모든 DLC에 똑같이 해당하는 것만 */
+.dlc-notes { list-style: none; margin: 0 0 56px; padding: 0; display: grid; gap: 18px 28px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.dlc-notes li { border-top: 2px solid var(--line); padding-top: 12px; color: var(--muted); font-size: .9375rem; line-height: 1.6; min-width: 0; }
+.dlc-notes b { display: block; color: var(--ink); margin-bottom: 2px; }
+/* DLC 하나가 한 덩어리. 새 DLC는 이 덩어리를 하나 더 붙여요 */
+.dlc-item + .dlc-item { margin-top: 72px; padding-top: 72px; border-top: 1px solid var(--line); }
+.dlc-text { display: grid; gap: 14px; min-width: 0; max-width: 34em; }
+.dlc-text h3 { font-size: var(--step-2); }
+.dlc-text p { color: var(--muted); }
+.dlc-no { font-size: var(--step--1); font-weight: 700; letter-spacing: .08em; color: var(--accent) !important; }
+.dlc-ends { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; font-size: var(--step--1); }
+.dlc-ends .lab { font-weight: 800; color: var(--ink); margin-right: 4px; }
+.dlc-ends .pill { padding: .1em .75em; border-radius: 999px; font-weight: 800; white-space: nowrap; }
+.dlc-ends .e-save { background: #ffd54a; color: #2b2100; }
+.dlc-ends .e-fall { background: #b3124a; color: #fff; }
+.dlc-ends .e-watch { background: #6b7689; color: #fff; }
+.dlc-ends .e-fuse { background: #4da3ff; color: #04142b; }
+.dlc-ends .e-co { background: #7be0c3; color: #06281f; }
+.dlc-ends .e-pure { background: #f4f1ea; color: #2a2633; }
+.dlc-ends .e-cull { background: #2f3a5c; color: #fff; }
+.dlc-ends .e-deal { background: #9be7a1; color: #0b2a12; }
+.dlc-ends .e-win { background: #ff8a3d; color: #2b0f00; }
+.dlc-who { font-size: var(--step--1); }
+.dlc-who button { font: inherit; font-weight: 700; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.dlc-steps { list-style: none; counter-reset: dlcstep; margin: 36px 0 0; padding: 0; display: grid; gap: 18px 24px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.dlc-steps li { counter-increment: dlcstep; border-top: 2px solid var(--accent); padding-top: 12px; color: var(--muted); font-size: .9375rem; line-height: 1.6; min-width: 0; }
+.dlc-steps li::before { content: counter(dlcstep); display: block; font-family: var(--display); font-size: var(--step-1); color: var(--accent); line-height: 1.2; }
+.dlc-steps b { display: block; color: var(--ink); }
+@media (max-width: 720px) { .dlc { grid-template-columns: minmax(0, 1fr); } .dlc-shot { max-width: 360px; } }
+.patch { list-style: none; margin: 0; padding: 0; display: grid; max-width: 46em; }
+.patch li { display: grid; gap: 6px 24px; grid-template-columns: 9.5em minmax(0, 1fr); padding: 18px 0; border-top: 1px solid var(--line); }
+.patch li:last-child { border-bottom: 1px solid var(--line); }
+.patch time { font-size: var(--step--1); font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.patch h3 { font-family: var(--body); font-size: 1rem; font-weight: 800; margin: 0 0 4px; }
+.patch p { color: var(--muted); margin: 0; }
+.patch p + p { margin-top: 4px; }
+@media (max-width: 560px) { .patch li { grid-template-columns: minmax(0, 1fr); } }
+.modes { display: grid; gap: 40px; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: start; }
+.hud-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.hud-tabs button {
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+  font: inherit; font-weight: 700; padding: 8px 18px; border-radius: 999px; cursor: pointer;
+}
+.hud-tabs button:hover { border-color: var(--accent); }
+.hud-tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.hud-panel { display: grid; gap: 40px; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); align-items: start; }
+.hud-text { display: grid; gap: 20px; min-width: 0; }
+.hud-text h3 { font-size: var(--step-2); }
+.hud-note { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); max-width: 44em; }
+
+footer { border-top: 1px solid var(--line); font-size: var(--step--1); color: var(--muted); }
+footer .wrap { padding-block: 24px; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
+footer .others { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+footer .others b { color: var(--ink); }
+footer .others a { color: var(--accent); font-weight: 700; text-underline-offset: 3px; }
+
+/* 진영 전환 막 */
+.sweep { position: fixed; inset: 0; z-index: 20; pointer-events: none; transform: translateX(-101%); }
+.sweep.to-m { background: var(--sweep-m); }
+.sweep.to-v { background: var(--sweep-v); }
+.sweep.run { animation: sweep .62s cubic-bezier(.7,0,.3,1); }
+@keyframes sweep { 0% { transform: translateX(-101%); } 45%, 55% { transform: translateX(0); } 100% { transform: translateX(101%); } }
+
+@media (max-width: 760px) {
+  .world, .power, .pact ol, .rules, .play, .opts, .modes, .hud-panel { grid-template-columns: minmax(0, 1fr); }
+  .cast { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  .portrait .ph { font-size: 3.25rem; }
+  .timeline li { grid-template-columns: 6.5em minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .channel i, .sweep.run { animation: none; }
+  .switch::before, .switch span { transition: none; }
+}
+</style>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="brand"><b>스테이시 온에어!</b><span class="adult">성인 전용</span></div>
+    <button class="switch" id="side-switch" type="button" role="switch" aria-checked="false" aria-label="빌런 진영으로 보기">
+      <span class="s-m">마법소녀</span><span class="s-v">빌런</span>
+    </button>
+  </div>
+  <nav class="jump" aria-label="섹션 바로가기">
+    <div class="wrap jump-row">
+      <button type="button" data-go="s-world">세계관</button>
+      <button type="button" data-go="s-pact">공생 합의</button>
+      <button type="button" data-go="s-cast">등장인물</button>
+      <button type="button" data-go="s-power">힘의 규칙</button>
+      <button type="button" data-go="s-play">플레이 방법</button>
+      <button type="button" data-go="s-me">내 캐릭터</button>
+      <button type="button" data-go="s-start">시작 상황</button>
+      <button type="button" data-go="s-mode">플레이 모드</button>
+      <button type="button" data-go="s-hud">HUD 사용법</button>
+      <button type="button" data-go="s-dlc">DLC</button>
+      <button type="button" data-go="s-patch">패치노트</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow channel"><i></i><span data-m="ASTRA · 마법소녀 채널" data-v="ASTRA · 빌런 채널"></span></p>
+      <h1>2030년 서울에서 살아가는 성인 전용 롤플레잉 시뮬레이터</h1>
+      <p class="you display">당신은 <em data-m="마법소녀" data-v="빌런"></em><span data-m="예요." data-v="이에요."></span></p>
+      <p class="lede" data-m="빌런이 도시를 지나치게 부수기 전에 달려가 막아요. 사로잡되 죽이지 않고, 그 싸움은 방송으로 온 도시에 나가요." data-v="감정과 본능에 솔직해졌어요. 도시는 부숴도 사람은 해치지 않고, 마법소녀가 막으러 오기를 기다려요."></p>
+      <button class="cta" id="side-cta" type="button" data-m="빌런 진영으로 넘어가기" data-v="마법소녀 진영으로 넘어가기"></button>
+    </div>
+  </div>
+
+  <section id="s-world">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">세계관</p>
+        <h2 class="display">한강에 떨어진 거대마석, 스테이시</h2>
+        <p class="muted">1990년 서울 한강에 박힌 거대마석이 마법소녀와 빌런, 데빌을 만들어 냈어요. 40년이 지난 서울은 두 진영이 합의 아래 공생하고, 시민들은 그 싸움을 방송으로 즐겨요.</p>
+      </div>
+      <div class="world">
+        <dl class="terms">
+          <div><dt>스테이시</dt><dd>1990년 3월 16일 한강에 박힌 최초의 거대마석이에요. 여기서 뿜어져 나온 마력이 인류의 기술을 진보시켰어요.</dd></div>
+          <div><dt>데빌</dt><dd>스테이시의 마력이 이따금 만들어 내는 검은 괴수예요. 클수록 강하고, 합의 바깥의 존재라 사람도 해쳐요. 그래서 마법소녀도 빌런도 함께 퇴치해요.</dd></div>
+          <div><dt>마석</dt><dd>데빌의 심장에 박힌 스테이시의 결정이에요. 온라인 마켓 치어샵에서 작은 것도 50만 원부터 거래돼요.</dd></div>
+          <div><dt>아스트라</dt><dd>마법소녀도 빌런도 방송을 켤 수 있는 플랫폼이에요. 시청자 수와 후원을 통틀어 뷰어십이라고 불러요.</dd></div>
+          <div><dt>길드</dt><dd>2003년 각성자 민영화 법안으로 생긴 민간 회사예요. 진영마다 세 곳이 있고, 지금의 긴장은 여섯 길드의 권력 다툼이에요.</dd></div>
+        </dl>
+        <ol class="timeline">
+          <li><time>1990년 3월</time><span>스테이시가 서울 한강에 추락했어요.</span></li>
+          <li><time>1990년 4월</time><span>최초의 마법소녀 3인이 각성했어요.</span></li>
+          <li><time>1990년 7월</time><span>최초의 데빌이 나타나고, 마법소녀가 세상에 알려졌어요.</span></li>
+          <li><time>1991년 6월</time><span>최초의 빌런이 각성했어요.</span></li>
+          <li><time>1996~2000년</time><span>서울전쟁. 양쪽 모두 전력을 소진했고 우열을 가리지 못했어요.</span></li>
+          <li><time>2001년</time><span>마법소녀와 빌런이 공생 합의를 맺었어요.</span></li>
+          <li><time>2002년</time><span>마법소녀 관리국과 빌런 관리국이 창립됐어요.</span></li>
+          <li><time>2003년</time><span>민영화 법안이 통과되고 민간 길드가 출범했어요.</span></li>
+          <li><time>2030년</time><span>현재. 길드들의 권력 다툼이 이어지고 있어요.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-pact" class="pact">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">2001년 공생 합의</p>
+        <h2 class="display">이 도시를 굴리는 두 문장</h2>
+      </div>
+      <ol>
+        <li class="p-m"><small>마법소녀의 약속</small>빌런을 사로잡지만 죽이지 않아요.</li>
+        <li class="p-v"><small>빌런의 약속</small>도시를 부수지만 사람을 해치지 않아요.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="s-cast">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow" data-m="마법소녀 진영" data-v="빌런 진영"></p>
+        <h2 class="display" data-m="마력에 감응해 각성한 사람들" data-v="감정에 솔직해진 사람들"></h2>
+        <p class="muted">각성은 신체 성장을 마친 20세 이상 성인만 할 수 있어요. 변신해야 힘을 쓸 수 있고, 일반 기술 두 개와 필살기 하나를 가져요.</p>
+      </div>
+      <ul class="rules" id="rules"></ul>
+      <div id="orgs"></div>
+    </div>
+  </section>
+
+  <section id="s-power">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">힘의 규칙</p>
+        <h2 class="display">동조율이 전부를 정해요</h2>
+        <p class="muted">스테이시와 마력이 얼마나 잘 맞는지를 0~100%로 나타내요. 타고난 값이 기본이고, 실전과 훈련으로 조금씩 올라요.</p>
+      </div>
+      <div class="power">
+        <div class="scroll">
+          <table>
+            <thead><tr><th>등급</th><th>동조율</th><th>어느 정도인가</th></tr></thead>
+            <tbody>
+              <tr><td>S</td><td>85% 이상</td><td>도시 하나를 뒤흔드는 수준. 현역은 세 명뿐이에요.</td></tr>
+              <tr><td>A</td><td>70~84%</td><td>길드의 간판. 대형 데빌을 혼자 잡아요.</td></tr>
+              <tr><td>B</td><td>55~69%</td><td>중견. 중형 데빌까지 혼자 감당해요.</td></tr>
+              <tr><td>C</td><td>40~54%</td><td>신입이나 보조형. 소형 데빌이 적당해요.</td></tr>
+              <tr><td>D</td><td>40% 미만</td><td>실전에 나서기 어려워요.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="formula">
+          <li><b>최대 마력 = 동조율 × 2</b><span class="muted">동조율 55%인 각성자의 마력은 110이에요.</span></li>
+          <li><b>변신 소모 = 30 − (동조율 ÷ 5의 몫)</b><span class="muted">동조율이 높을수록 적게 들어요. 55%는 19, 90%는 12예요.</span></li>
+          <li><b>일반 기술 20, 필살기 70</b><span class="muted">필살기는 횟수 제한이 없지만 마력이 많이 들어요. 동조율이 80%쯤 돼야 한 번 변신해서 두 번 쓸 수 있어요.</span></li>
+          <li><b>갓 각성한 당신은 50~60%</b><span class="muted">쉬면 마력이 회복되고, 마석 하나를 깨면 마력이 50 차요.</span></li>
+          <li><b>돈은 100만 원에서 시작</b><span class="muted">방송 후원과 마석 판매로 벌고, 무언가를 사면 줄어요. 물가는 지금의 한국과 같아요.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-play" class="band">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">플레이 방법</p>
+        <h2 class="display">직접 쓰거나, 버튼을 누르거나</h2>
+        <p class="muted">이야기는 채팅으로 이어 가요. 답변마다 아래에 상태창(HUD)이 붙어서 지금 상황을 보여 줘요. 하고 싶은 행동은 채팅창에 직접 써도 되고, HUD의 버튼을 눌러도 돼요.</p>
+      </div>
+      <div class="play">
+        <div class="play-text">
+          <ol class="steps">
+            <li><b>페르소나를 준비해요</b><span>루나톡 페르소나에 캐릭터의 기본 정보와 기술 효과를 적어요. 아래 양식을 복사해 쓰면 돼요.</span></li>
+            <li><b>대화를 시작해요</b><span>한강의 스테이시가 당신을 부르는 장면과 함께 캐릭터 만들기 화면이 떠요.</span></li>
+            <li><b>캐릭터를 정해요</b><span>아래 여섯 가지를 정하고 「이대로 시작하기」를 누르면 첫 장면이 시작돼요.</span></li>
+            <li><b>행동을 보내요</b><span>채팅창에 직접 쓰거나 HUD의 버튼을 눌러요. 버튼은 그 행동을 대신 보내 주고, 누를 때마다 한 턴이 진행돼요.</span></li>
+            <li><b>HUD로 상황을 확인해요</b><span>답변이 올 때마다 날짜와 시각, 위치, 보유 금액, 마력, 체력, 방송 상태가 새로 표시돼요.</span></li>
+          </ol>
+          <div class="tpl">
+            <h3 class="sub">페르소나에 꼭 적어 주세요</h3>
+            <p>HUD에는 기술의 이름만 저장돼요. 일반 기술 두 개와 필살기가 <b>어떤 효과인지</b>는 페르소나에 적어 두면 그대로 쓰여요. 적지 않으면 AI가 기술 이름을 보고 어울리는 효과를 정하고, 그렇게 정해진 효과가 이야기 내내 유지돼요. 원하는 효과가 있다면 꼭 적어 주세요.</p>
+            <pre id="persona-tpl">이름:
+나이: (20세 이상)
+성별: (마법소녀 진영은 여성)
+외모:
+성격:
+
+[기술] 이름은 HUD에 적은 것과 똑같이
+일반 기술 1 「이름」: 효과
+일반 기술 2 「이름」: 효과
+필살기 「이름」: 효과</pre>
+            <button class="copy" type="button" id="persona-copy">양식 복사</button>
+            <p class="muted">작성 예: 일반 기술 1 「스트링 애로우」: 빛의 현을 화살처럼 쏘아 한 명을 맞힌다.</p>
+          </div>
+          <div>
+            <h3 class="sub">캐릭터 만들기에서 정하는 것</h3>
+            <dl class="picks">
+              <div><dt>진영</dt><dd>마법소녀 또는 빌런. 마법소녀는 스테이시의 마력에 감응한 여성만 될 수 있어서 여성 캐릭터로 플레이해요. 빌런은 성별 제한이 없어요.</dd></div>
+              <div><dt>소속</dt><dd>자기 진영의 관리국이나 길드 세 곳 중에서 골라요. 어디에도 들지 않고 무소속으로 활동할 수도 있어요.</dd></div>
+              <div><dt>활동명</dt><dd>각성하면 정하는 이름이에요.</dd></div>
+              <div><dt>정체 공개</dt><dd>공개할지 숨길지는 본인의 선택이에요.</dd></div>
+              <div><dt>변신 멘트</dt><dd>변신할 때마다 외치는 말이에요. 나중에 HUD에서 바꿀 수 있어요.</dd></div>
+              <div><dt>일반 기술 2개와 필살기 1개</dt><dd>이름을 직접 지어요. 필살기는 마력이 많이 들어요.</dd></div>
+            </dl>
+          </div>
+        </div>
+        <figure class="fig">
+          <div class="shot"><img src="img/hud-setup.webp" width="613" height="1393" alt="캐릭터 만들기 화면. 시작 방식, 진영, 소속, 활동명과 정체, 변신 멘트, 기술을 차례로 정하고. 소속 맨 아래에 무소속이 새로 생겼어요. 맨 아래 이대로 시작하기 버튼을 눌러요." loading="lazy"></div>
+          <figcaption>대화를 시작하면 처음 보는 캐릭터 만들기 화면이에요.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-me">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">당신의 캐릭터</p>
+        <h2 class="display">마법소녀를 고르면, 이 모습으로 싸워요</h2>
+        <p class="muted">마법소녀는 스테이시의 마력에 감응한 여성만 될 수 있어요. 그래서 마법소녀 진영을 고르면 여성 캐릭터로 플레이하게 돼요.</p>
+      </div>
+      <div class="me">
+        <figure class="me-face"><img src="img/face-heroine.webp" width="360" height="480" alt="유저 캐릭터의 얼굴. 앞머리를 내린 긴 검은 생머리에 검은 눈, 붉은 리본을 달았어요." loading="lazy"><figcaption>평소의 얼굴</figcaption></figure>
+        <figure class="me-battle"><img src="img/heroine-battle.webp" width="720" height="720" alt="변신한 유저 캐릭터. 붉은 드레스에 흰 케이프와 긴 장갑 차림으로 밤의 도시 위를 날며 빛을 휘두르고 있어요." loading="lazy"><figcaption>변신해서 싸울 때</figcaption></figure>
+        <dl class="terms me-text">
+          <div><dt>여성 캐릭터로 플레이</dt><dd>마법소녀 진영은 여성만 고를 수 있어요. 빌런 진영은 성별 제한이 없어요.</dd></div>
+          <div><dt>장면마다 내 모습이 나와요</dt><dd>페르소나의 성별이 여성이면, 답변마다 당신의 표정이나 상황에 맞는 그림이 한 장씩 함께 나와요. 표정과 상황, 전투까지 59가지가 준비돼 있어요.</dd></div>
+          <div><dt>그림 속 외형</dt><dd>긴 검은 생머리에 검은 눈, 20대 초중반의 모습이에요. 페르소나에 외모를 다르게 적어도 그림은 이 모습으로 나와요.</dd></div>
+          <div><dt>남성 캐릭터라면</dt><dd>빌런 진영에서 남성으로 플레이하면 내 캐릭터의 그림은 나오지 않고, 등장인물의 그림만 나와요.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-start">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">시작 상황</p>
+        <h2 class="display">어디서부터 시작할지 정해요</h2>
+        <p class="muted">캐릭터 만들기 화면 맨 위의 「시작 방식」에서 골라요.</p>
+      </div>
+      <ul class="opts">
+        <li>
+          <div class="shot"><img src="img/hud-basic.webp" width="613" height="668" alt="시작 방식에서 기본 시작을 고른 화면. 진영은 마법소녀와 빌런 두 가지예요." loading="lazy"></div>
+          <h3 class="display">기본 시작</h3>
+          <p>2030년 4월 1일, 각성한 직후부터 시작해요. 고른 소속의 인물이 당신을 맞이해요. 처음이라면 이쪽을 권해요.</p>
+        </li>
+        <li>
+          <div class="shot"><img src="img/hud-custom.webp" width="613" height="668" alt="시작 방식에서 커스텀 시작을 고른 화면. 시작 상황을 자유롭게 적는 칸이 생기고, 진영에 미각성이 추가돼요." loading="lazy"></div>
+          <h3 class="display">커스텀 시작</h3>
+          <p>시작 상황을 600자까지 자유롭게 적으면 그 시점과 상황 그대로 이야기가 시작돼요. 이미 몇 년 차인 각성자, 다른 길드로 옮긴 첫날, 사건 한가운데처럼 원하는 장면에서 출발할 수 있어요. 날짜를 적어 두면 그 날짜부터 시작해요.</p>
+        </li>
+        <li>
+          <div class="shot"><img src="img/hud-asleep.webp" width="613" height="823" alt="각성 전 상태의 HUD. 아직 각성 전이에요라는 안내와 각성했어요, 캐릭터 정하기 버튼이 보여요." loading="lazy"></div>
+          <h3 class="display">각성 전부터 시작</h3>
+          <p>커스텀 시작에서 진영을 「미각성」으로 고르면 아직 각성하지 않은 일반인으로 시작해요. 소속을 고르면 그곳의 비각성 직원이 돼요. 변신과 기술은 쓸 수 없고, 이야기 속에서 각성하면 HUD의 「각성했어요 · 캐릭터 정하기」로 캐릭터를 정해요.</p>
+        </li>
+        <li>
+          <div class="shot"><img src="img/hud-free.webp" width="613" height="712" alt="캐릭터 만들기 화면의 소속 칸. 관리국과 길드 세 곳 아래에 무소속 버튼이 있고 NEW 표시가 붙어 있어요." loading="lazy"></div>
+          <h3 class="display">무소속으로 활동</h3>
+          <p>소속 칸에서 「무소속」을 고르면 어느 길드에도 들지 않은 마법소녀나 빌런이 돼요. 길드의 지원이 없어서 마석 판매와 아스트라 방송으로 벌어야 하고, 경보를 보고 스스로 출동해요. 기본 시작이라면 맞이하는 사람 없이 혼자 각성해요. 길드들의 영입 제안을 받다가 이야기 도중에 들어갈 수도 있어요.</p>
+        </li>
+        <li>
+          <div class="shot"><img src="img/hud-civil.webp" width="613" height="748" alt="커스텀 시작에서 진영을 미각성으로 고른 화면. 소속 칸 맨 위에 평범한 시민이 선택돼 있고 NEW 표시가 붙어 있어요." loading="lazy"></div>
+          <h3 class="display">평범한 시민으로 살기</h3>
+          <p>커스텀 시작에서 진영을 「미각성」으로 두고 소속을 「평범한 시민」으로 두면, 각성자와 상관없는 서울 사람으로 지내요. 직업과 일상은 시작 상황에 적은 대로예요. 각성자들은 뉴스와 아스트라, 거리에서 마주치는 사람들이고, 당신이 원한다고 밝히기 전에는 각성하지 않아요.</p>
+        </li>
+        <li>
+          <div class="shot"><img src="img/hud-aff.webp" width="613" height="837" alt="HUD 변신 탭. 맨 위 소속 이름을 누르면 관리국, 길드 세 곳, 무소속 버튼이 펼쳐져요." loading="lazy"></div>
+          <h3 class="display">소속 바꾸기</h3>
+          <p>이야기 도중에 길드에 들어가거나 나왔다면, HUD 변신 탭 맨 위의 소속 이름을 눌러 바꿔요. 자기 진영의 관리국과 길드 세 곳, 무소속 중에서 고를 수 있고 턴을 쓰지 않아요. 다음 답변부터 새 소속으로 이야기가 이어져요.</p>
+          <p><strong>진영 전환</strong> 같은 칸 아래의 「진영 전환」을 누르면 마법소녀는 빌런으로, 빌런은 마법소녀로 돌아설 수 있어요. 이야기에서 그럴 만한 계기가 쌓였을 때 눌러 주세요. 턴을 하나 써서 전향 장면이 이어지고, 소속은 무소속이 돼요. 활동명·변신 멘트·기술은 그대로예요.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="s-mode" class="band">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">플레이 모드</p>
+        <h2 class="display">같은 서울, 세 가지 진행 방식</h2>
+        <p class="muted">HUD 변신 탭 맨 아래에서 언제든 바꿀 수 있고, 다음 답변부터 적용돼요.</p>
+      </div>
+      <div class="modes">
+        <dl class="terms">
+          <div><dt>기본</dt><dd>작품이 원래 의도한 진행 방식이에요. 추가 규칙이 없어요.</dd></div>
+          <div><dt>하렘</dt><dd>한 사람이 여러 연인을 두는 것이 자연스러운 이야기가 돼요. 인물들이 당신에게 쉽게 호감을 품고 먼저 다가오며, 새 인연을 질투로 막지 않아요. 호감도도 크게 올라요.</dd></div>
+          <div><dt>평범</dt><dd>당신은 수많은 각성자 중 한 명이에요. 주변이 먼저 주목하거나 특별 대우하지 않고, 직접 나서서 얻어 낸 만큼만 관심과 성과가 따라와요. 호감도는 느리게 올라요.</dd></div>
+        </dl>
+        <figure class="fig">
+          <div class="shot wide"><img src="img/hud-modes.webp" width="613" height="228" alt="HUD 변신 탭 맨 아래의 플레이 모드 칸. 기본, 하렘, 평범 버튼 세 개가 있어요." loading="lazy"></div>
+          <figcaption>변신 탭 맨 아래에 있는 플레이 모드 버튼이에요.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-hud">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">HUD 사용법</p>
+        <h2 class="display">답변 아래 붙는 상태창, 탭 여섯 개</h2>
+        <p class="muted">맨 위에는 날짜와 시각, 위치, 보유 금액이 나오고, 그 아래에 DLC 칸 한 줄, 이어서 함께 있는 인물과 호감도가 나와요. 그 아래 탭을 눌러 화면을 바꿔요. 사진은 루나릭스 소속 마법소녀 ‘리라’로 플레이하는 예시예요.</p>
+      </div>
+      <div class="hud-tabs" role="tablist" aria-label="HUD 탭 설명">
+        <button type="button" role="tab" id="hud-t-transform" aria-controls="hud-p-transform" aria-selected="true" data-tab="transform">변신</button>
+        <button type="button" role="tab" id="hud-t-battle" aria-controls="hud-p-battle" aria-selected="false" data-tab="battle" tabindex="-1">전투</button>
+        <button type="button" role="tab" id="hud-t-astra" aria-controls="hud-p-astra" aria-selected="false" data-tab="astra" tabindex="-1">아스트라</button>
+        <button type="button" role="tab" id="hud-t-board" aria-controls="hud-p-board" aria-selected="false" data-tab="board" tabindex="-1">커뮤</button>
+        <button type="button" role="tab" id="hud-t-map" aria-controls="hud-p-map" aria-selected="false" data-tab="map" tabindex="-1">지도</button>
+        <button type="button" role="tab" id="hud-t-talk" aria-controls="hud-p-talk" aria-selected="false" data-tab="talk" tabindex="-1">톡</button>
+      </div>
+
+      <div class="hud-panel" role="tabpanel" id="hud-p-transform" aria-labelledby="hud-t-transform">
+        <div class="shot"><img src="img/hud-transform.webp" width="613" height="1368" alt="HUD 변신 탭. 맨 위에 날짜와 시각, 위치, 보유 금액이 있고 그 아래로 함께 있는 인물과 호감도, 변신 스위치, 마력과 동조율, 마석, 기술 세 개, 플레이 모드가 놓여 있어요." loading="lazy"></div>
+        <div class="hud-text">
+          <h3 class="display">변신 탭</h3>
+          <p class="muted">평소에 가장 많이 보는 화면이에요.</p>
+          <dl class="terms">
+            <div><dt>변신 스위치</dt><dd>누르면 변신 멘트를 외치며 변신해요. 변신하는 순간 변신 소모만큼 마력이 줄고, 다시 누르면 변신이 풀려요.</dd></div>
+            <div><dt>변신 멘트 바꾸기</dt><dd>처음 정한 멘트를 고쳐 쓸 수 있어요.</dd></div>
+            <div><dt>마력과 동조율</dt><dd>지금 남은 마력과 스테이시 동조율이에요. 마력이 바닥나면 기술을 쓸 수 없어요.</dd></div>
+            <div><dt>마석</dt><dd>「깨기」는 마력을 50 채우고, 「팔기」는 치어샵에 팔아 보유 금액을 늘려요.</dd></div>
+            <div><dt>기술</dt><dd>변신해야 누를 수 있어요. 일반 기술은 마력 20, 필살기는 70이에요. 마력이 모자라면 버튼이 잠겨요.</dd></div>
+            <div><dt>호감도</dt><dd>지금 함께 있는 인물의 사진 아래에 하트와 수치로 나와요. 인물마다 0에서 100까지 쌓이고, 대화와 행동에 따라 조금씩 오르내려요. 수치에 따라 그 인물의 태도가 달라져서 20부터 호의, 50부터 친밀, 80부터 연정이에요.</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="hud-panel" role="tabpanel" id="hud-p-battle" aria-labelledby="hud-t-battle" hidden>
+        <div class="shot"><img src="img/hud-battle.webp" width="613" height="1066" alt="HUD 전투 탭. 상대 래비지의 체력, 내 체력과 마력, 기술 버튼 세 개, 행동 선택지 세 개가 있어요." loading="lazy"></div>
+        <div class="hud-text">
+          <h3 class="display">전투 탭</h3>
+          <p class="muted">싸움이 벌어졌을 때만 채워져요.</p>
+          <dl class="terms">
+            <div><dt>상대</dt><dd>지금 맞붙은 상대의 이름과 남은 체력이에요.</dd></div>
+            <div><dt>내 상태</dt><dd>내 체력과 마력이에요.</dd></div>
+            <div><dt>기술 버튼</dt><dd>일반 기술 두 개와 필살기예요. 누르면 그 기술을 써요.</dd></div>
+            <div><dt>행동 선택지</dt><dd>기술 말고 그 장면에서 할 수 있는 행동이 두세 개 제안돼요. 마음에 드는 게 없으면 채팅창에 직접 쓰면 돼요.</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="hud-panel" role="tabpanel" id="hud-p-astra" aria-labelledby="hud-t-astra" hidden>
+        <div class="shot"><img src="img/hud-astra.webp" width="613" height="828" alt="HUD 아스트라 탭. 방송 중 표시와 시청자 수, 후원액, 실시간 반응 세 줄, 글 올리기 칸이 있어요." loading="lazy"></div>
+        <div class="hud-text">
+          <h3 class="display">아스트라 탭</h3>
+          <p class="muted">방송 플랫폼 아스트라를 다루는 화면이에요.</p>
+          <dl class="terms">
+            <div><dt>방송 켜기와 끄기</dt><dd>방송을 켜면 지금 장면이 온 도시에 나가요.</dd></div>
+            <div><dt>시청자와 후원</dt><dd>지금 보는 사람 수와 이번 방송에서 받은 후원액이에요. 받은 후원은 방송을 끌 때 보유 금액에 더해져요.</dd></div>
+            <div><dt>실시간 반응</dt><dd>시청자 채팅이 세 줄까지 올라와요.</dd></div>
+            <div><dt>글 올리기</dt><dd>아스트라에 글을 쓰면 시청자들이 반응해요.</dd></div>
+          </dl>
+        </div>
+        <div class="shot"><img src="img/hud-watch.webp" width="613" height="814" alt="HUD 아스트라 탭에서 스텔라의 방송을 보는 화면. 후원 버튼 세 개와 시청 끄기 버튼, 방송 채팅, 글 올리기 칸이 있어요." loading="lazy"></div>
+        <div class="hud-text">
+          <h3 class="display">다른 방송 보기</h3>
+          <p class="muted">내가 방송하지 않아도, 각성자 24명의 방송을 골라 볼 수 있어요. 평범한 시민으로 지낼 때 특히 쓸모가 있어요.</p>
+          <dl class="terms">
+            <div><dt>방송 고르기</dt><dd>목록에서 인물을 고르고 「보기」를 누르면 그 인물의 방송이 나와요. 지금 방송 중이 아니면 가장 최근 방송을 다시보기로 보여 줘요.</dd></div>
+            <div><dt>후원하기</dt><dd>1만 원, 5만 원, 10만 원을 보낼 수 있어요. 보유 금액에서 빠지고, 방송 채팅과 그 인물의 반응에 드러나며 호감도가 올라요.</dd></div>
+            <div><dt>방송 채팅</dt><dd>보는 동안에는 그 방송의 채팅이 올라와요. 글을 올리면 채팅에 섞여 보이고, 방송하는 인물이 읽어 주기도 해요.</dd></div>
+            <div><dt>시청 끄기</dt><dd>턴을 쓰지 않고 바로 꺼져요. 다음 답변부터 원래 이야기로 돌아가요. 보기, 후원, 글 올리기는 한 턴씩 들어요.</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="hud-panel" role="tabpanel" id="hud-p-board" aria-labelledby="hud-t-board" hidden>
+        <div class="shot"><img src="img/hud-board.webp" width="613" height="754" alt="HUD 커뮤 탭. 서울 각성자 갤러리라는 익명 게시판에 정보, 념글, 후기 말머리의 새 글 세 개가 올라와 있어요." loading="lazy"></div>
+        <div class="hud-text">
+          <h3 class="display">커뮤 탭</h3>
+          <p class="muted">익명 커뮤니티 ‘서울 각성자 갤러리’예요.</p>
+          <dl class="terms">
+            <div><dt>실시간 새 글</dt><dd>방금 턴에 벌어진 일을 본 사람들의 글이 매 턴 두세 개씩 올라와요. 당신이 한 일이 세상에 어떻게 비치는지 볼 수 있어요.</dd></div>
+            <div><dt>글 읽기</dt><dd>글을 누르면 본문과 댓글을 읽어요. 이때도 한 턴이 진행돼요.</dd></div>
+            <div><dt>올라오지 않는 것</dt><dd>아무도 보지 못한 일이나 숨기고 있는 정체는 글로 올라오지 않아요.</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="hud-panel" role="tabpanel" id="hud-p-map" aria-labelledby="hud-t-map" hidden>
+        <div class="shot"><img src="img/hud-map.webp" width="613" height="1369" alt="HUD 지도 탭. 한강이 가로지르는 서울 25개 구 지도에 사건이 난 구가 색으로 표시되고, 그 아래에 데빌 출현 보고 세 건과 고른 구의 상황이 나와요." loading="lazy"></div>
+        <div class="hud-text">
+          <h3 class="display">지도 탭</h3>
+          <p class="muted">실제 서울 25개 자치구 그대로예요.</p>
+          <dl class="terms">
+            <div><dt>사건 표시</dt><dd>사건이 난 구는 주의, 경계, 위험 단계에 따라 색이 달라져요.</dd></div>
+            <div><dt>데빌 출현 보고</dt><dd>서울 어딘가에 데빌이 나타나면 여기에 쌓여요. 어느 구에 어떤 크기(소형, 중형, 대형)로 나왔는지, 누가 토벌하고 있는지, 지원이 필요한지가 나와요. 새 소식이 뜬 턴에는 탭 이름 옆에 점이 찍혀요.</dd></div>
+            <div><dt>가지 않아도 돼요</dt><dd>출현 보고는 지도에만 뜨는 배경 소식이라 지금 하던 이야기를 끊지 않아요. 내버려 두면 다른 각성자가 몇 턴 안에 정리해요. 직접 가서 쓰러뜨리면 마석을 얻어요.</dd></div>
+            <div><dt>기호</dt><dd>◆는 스테이시, ▲는 마법소녀 쪽 본부, ▼는 빌런 쪽 본부예요.</dd></div>
+            <div><dt>이동</dt><dd>구를 누르면 그곳의 상황이 아래에 나오고, 그 구로 이동할 수 있어요.</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="hud-panel" role="tabpanel" id="hud-p-talk" aria-labelledby="hud-t-talk" hidden>
+        <div class="shot"><img src="img/hud-talk.webp" width="613" height="1125" alt="HUD 톡 탭. 위에 연락한 인물들의 얼굴이 있고, 고른 인물과 주고받은 톡이 말풍선으로 나오며, 맨 아래에 받을 사람을 고르고 내용을 적어 보내는 칸이 있어요." loading="lazy"></div>
+        <div class="hud-text">
+          <h3 class="display">톡 탭</h3>
+          <p class="muted">등장인물과 주고받는 메신저예요.</p>
+          <dl class="terms">
+            <div><dt>받은 톡 읽기</dt><dd>인물이 보낸 톡은 여기에 쌓여요. 읽는 데는 턴이 들지 않아요. 새 톡이 오면 탭 이름 옆에 점이 찍히고, 보낸 사람 얼굴에 빨간 표시가 붙어요.</dd></div>
+            <div><dt>톡 보내기</dt><dd>받을 사람을 고르고 내용을 적어 보내요. 보낼 때만 한 턴이 진행되고, 그 인물이 읽고 답장을 보내요.</dd></div>
+            <div><dt>누구에게나</dt><dd>호감도와 상관없이 본편 등장인물 28명 모두에게 보낼 수 있어요. 아직 만나지 않은 인물도 돼요. DLC 인물은 만난 뒤부터 보낼 수 있어요.</dd></div>
+            <div><dt>대화 기록</dt><dd>인물별로 주고받은 톡이 날짜, 시각과 함께 남아요. 최근 3턴 안에 주고받은 톡만 남고, 그보다 오래된 톡은 지워져요.</dd></div>
+          </dl>
+        </div>
+      </div>
+      <p class="hud-note">맨 윗줄의 보유 금액은 방송 후원과 마석 판매로 늘고, 무언가를 사거나 돈을 쓰면 줄어요. 변신하면 HUD의 색이 바뀌어서 지금 변신 중인지 한눈에 알 수 있어요. 함께 있는 인물 칸에는 그 인물의 얼굴과 호감도가 나와요.</p>
+    </div>
+  </section>
+
+  <section id="s-dlc" class="band">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">DLC</p>
+        <h2 class="display">본편에 이어지는 이야기들</h2>
+        <p class="muted">DLC는 본편에 더하는 추가 이야기예요. DLC 1과 2는 차례로 이어지고, DLC 3과 4는 따로 열 수 있어요. 켜고 싶은 대화방에서만 켤 수 있고, 켜지 않으면 본편은 그대로예요.</p>
+      </div>
+      <ul class="dlc-notes">
+        <li><b>여는 법</b>HUD 맨 위에 DLC 칸이 한 줄로 있어요. 칸을 누르고 「DLC 열기」를 누르면 시작돼요. 턴을 하나 써요.</li>
+        <li><b>언제든 열 수 있어요</b>이미 진행 중인 대화방에서도, 각성 전(평범한 시민)이어도 열 수 있어요.</li>
+        <li><b>한 번 열면 끌 수 없어요</b>그 대화방에서는 되돌릴 수 없어요. 본편만 즐기고 싶은 방에서는 누르지 않으면 돼요.</li>
+        <li><b>칸의 색</b>진행 중에는 진영 색으로 켜지고, 결말을 맺으면 그 결말의 색으로 바뀌어요. 준비 중인 칸은 점선이에요.</li>
+      </ul>
+      <article class="dlc-item" id="dlc-1">
+        <div class="dlc">
+          <figure class="dlc-shot">
+            <img src="img/dlc1-caritas.jpg" width="720" height="720" alt="긴 분홍 머리의 마법소녀가 도시 위 하늘에서 지팡이를 든 채 손을 뻗고 있어요.">
+            <figcaption><span aria-hidden="true">✅</span> 지금 플레이할 수 있어요</figcaption>
+          </figure>
+          <div class="dlc-text">
+            <p class="dlc-no">DLC 1</p>
+            <h3 class="display">카리타스</h3>
+            <p>1990년, 스테이시가 떨어진 뒤 가장 먼저 각성한 세 사람을 최초의 마법소녀라고 불러요. 지금 서울에 남아 있는 건 그중 오로라와 루나, 두 사람뿐이에요.</p>
+            <p>가장 강했던 세 번째, 카리타스는 전쟁이 끝난 날 사라졌어요. 삼십 년 동안 아무도 그녀를 찾지 못했어요.</p>
+            <p>어느 날, 당신의 폰으로 모르는 번호의 톡이 와요. 그 톡에 답할지, 찾아갈지, 그 뒤로 그녀와 어떻게 지낼지는 전부 당신이 정해요.</p>
+            <p class="dlc-ends"><span class="lab">결말</span><span class="pill e-save">구원</span><span class="pill e-fall">타락</span><span class="pill e-watch">방관</span></p>
+            <p class="dlc-who">새 인물 · <button type="button" data-cast="magical">김지연 '카리타스'</button> (등장인물의 무소속 칸)</p>
+          </div>
+        </div>
+        <ol class="dlc-steps">
+          <li><b>톡 확인하기</b>DLC를 열면 모르는 번호(???)로 톡이 와요. 톡 탭에서 읽고 답할 수 있어요.</li>
+          <li><b>만나러 가기</b>톡에 응해 찾아가면 그녀를 만나요. 그 뒤로는 다른 인물처럼 함께 다니고 톡을 주고받으며 호감도를 쌓아요.</li>
+          <li><b>진행 카드 보기</b>HUD의 「DLC 1 · 카리타스」 카드가 턴과 호감도, 이야기가 기우는 쪽을 보여 줘요. DLC 1 칸을 누르면 접었다 펼 수 있어요.</li>
+          <li><b>결말 맺기</b>이야기가 충분히 쌓이면 카드에 「결말 맺기」 버튼이 떠요. 누르기 전까지는 계속할 수 있고, 결말 뒤에도 이야기는 이어져요.</li>
+        </ol>
+      </article>
+      <article class="dlc-item" id="dlc-2">
+        <div class="dlc">
+          <figure class="dlc-shot">
+            <img src="img/dlc2-pair.jpg" width="720" height="720" alt="왼쪽에는 연두색 단발의 마법소녀가 전격을 두르고 옥상에서 손을 뻗고, 오른쪽에는 회색 롱코트를 입은 잿빛 머리의 빌런이 밤거리에 서 있어요.">
+            <figcaption><span aria-hidden="true">✅</span> 지금 플레이할 수 있어요</figcaption>
+          </figure>
+          <div class="dlc-text">
+            <p class="dlc-no">DLC 2</p>
+            <h3 class="display">부활</h3>
+            <p>카리타스의 일이 지나간 뒤, 한강 근처에서 두 사람이 한날한시에 각성해요. 오랜 친구였던 둘은 한 명은 마법소녀로, 한 명은 빌런으로 깨어났어요. 왜 하필 자기들인지, 왜 지금인지는 둘 다 몰라요.</p>
+            <p>두 사람은 답을 찾아 당신에게 와요. 그 답을 따라가다 보면, 사십 년 동안 한강에 박혀 있던 것이 더는 거기에 없다는 걸 알게 돼요.</p>
+            <p class="dlc-ends"><span class="lab">결말</span><span class="pill e-fuse">융합</span><span class="pill e-co">공존</span><span class="pill e-watch">거부</span></p>
+            <p class="dlc-who">새 인물 · <button type="button" data-cast="magical">채도아 '시그널'</button> · <button type="button" data-cast="villain">신하람 '노이즈'</button> · ??? (등장인물의 무소속 칸)</p>
+          </div>
+        </div>
+        <ol class="dlc-steps">
+          <li><b>먼저 DLC 1부터</b>DLC 2는 DLC 1의 결말을 본 대화방에서만 열 수 있어요. 결말이 무엇이었든 괜찮아요.</li>
+          <li><b>두 사람 만나기</b>DLC를 열면 시그널과 노이즈가 당신 앞에 나타나요. 어떻게 만나게 되는지는 그동안 걸어온 길에 따라 달라요.</li>
+          <li><b>단서 따라가기</b>HUD의 「DLC 2 · 부활」 카드에 지금 무엇을 하면 좋을지가 한 줄로 나와요. DLC 2 칸을 누르면 접었다 펼 수 있어요.</li>
+          <li><b>대답하기</b>이야기의 한 지점에서 카드에 선택 버튼 두 개가 떠요. 이 선택은 그때 한 번만 할 수 있어요.</li>
+          <li><b>결말 맺기</b>이야기가 충분히 쌓이면 카드에 「결말 맺기」 버튼이 떠요. 누르기 전까지는 계속할 수 있고, 결말 뒤에도 이야기는 이어져요.</li>
+        </ol>
+      </article>
+      <article class="dlc-item" id="dlc-3">
+        <div class="dlc">
+          <figure class="dlc-shot">
+            <img src="img/dlc3-danbi.jpg" width="720" height="720" alt="밤의 공항 앞에서 남색 유니폼을 입은 살구빛 긴 머리의 여성이 흰 장갑을 낀 손을 내려다보고 있어요.">
+            <figcaption><span aria-hidden="true">✅</span> 지금 플레이할 수 있어요</figcaption>
+          </figure>
+          <div class="dlc-text">
+            <p class="dlc-no">DLC 3</p>
+            <h3 class="display">두 번째 마석</h3>
+            <p>어느 날 밤, 서울 서쪽 하늘에서 두 번째 별이 떨어져요. 강서구에 박힌 탁한 마석을 방송은 레테, ‘망각의 강’이라고 불러요.</p>
+            <p>그 빛을 본 사람들은 마법소녀도 빌런도 아닌 채로 깨어나요. 손등에 눈물방울 같은 자국이 생기고, 그 자국이 온몸을 덮으면 데빌이 돼요. 공항에서 일하는 설단비도 그중 한 사람이에요.</p>
+            <p>마법소녀와 빌런은 처음으로 한 편에 서지만, 각성자들을 어떻게 할지를 두고 길드는 둘로 갈라져요. 시간과 돈이 들어도 사람을 되돌리는 정화, 빠르지만 그동안의 기억을 지우는 처치. 당신은 어느 쪽에 서나요?</p>
+            <p class="dlc-ends"><span class="lab">결말</span><span class="pill e-pure">정화</span><span class="pill e-cull">처치</span><span class="pill e-watch">방관</span></p>
+            <p class="dlc-who">새 인물 · <button type="button" data-cast="magical">설단비</button> (등장인물의 무소속 칸)</p>
+          </div>
+        </div>
+        <ol class="dlc-steps">
+          <li><b>따로 열 수 있어요</b>DLC 1 · 2를 하지 않은 대화방에서도 열 수 있어요. 앞 이야기가 필요한 부분은 시작할 때 짧게 알려 줘요.</li>
+          <li><b>설단비 만나기</b>DLC를 열면 그날 밤 강서구에 별이 떨어져요. 거리로 나가면 손등을 가린 그녀를 만나요.</li>
+          <li><b>진행 카드 보기</b>HUD의 「DLC 3 · 두 번째 마석」 카드가 지금 단계와 턴, 정화 · 처치 쪽으로 쌓인 일, 설단비의 자국이 얼마나 번졌는지를 보여 줘요. 자국은 턴마다 조금씩 번져요.</li>
+          <li><b>결말 맺기</b>이야기가 충분히 쌓이면 카드에 「결말 맺기」 버튼이 떠요. 누르기 전까지는 계속할 수 있고, 결말 뒤에도 이야기는 이어져요.</li>
+        </ol>
+      </article>
+      <article class="dlc-item" id="dlc-4">
+        <div class="dlc">
+          <figure class="dlc-shot">
+            <img src="img/dlc4-comet.jpg" width="720" height="720" alt="별 머리 장식을 한 하늘색 양갈래 머리의 마법소녀가 별 지팡이를 들고 밤의 서울 위를 날고 있어요.">
+            <figcaption><span aria-hidden="true">✅</span> 지금 플레이할 수 있어요</figcaption>
+          </figure>
+          <div class="dlc-text">
+            <p class="dlc-no">DLC 4</p>
+            <h3 class="display">2차 서울전쟁</h3>
+            <p>두 번째 마석 사태에 재력을 쏟아부은 길드들이 기울어요. 여섯 길드의 균형이 깨지자, 더 큰 싸움을 바라 온 마기 피어가 생방송으로 선언해요. “합의는 끝났다.”</p>
+            <p>삼십 년 만의 전쟁이지만 이번에는 아무도 죽지 않아요. 승패를 가르는 건 누가 먼저 돈이 바닥나느냐예요. 진 길드는 파산하고 이긴 길드에 인수돼요.</p>
+            <p>후원 순위에 이름을 올리는 증권사 직원, 부서진 동네를 고치는 복구 반장, 막 돌아온 신입 마법소녀가 당신 곁에 서요. 이 전쟁을 협의로 끝낼지 승패를 가릴지는 당신의 돈과 방송, 그리고 사람에 달렸어요.</p>
+            <p class="dlc-ends"><span class="lab">결말</span><span class="pill e-deal">협의</span><span class="pill e-win">승패</span><span class="pill e-watch">방관</span></p>
+            <p class="dlc-who">새 인물 · <button type="button" data-cast="magical">봉미르</button> · <button type="button" data-cast="magical">육찬영</button> (등장인물의 무소속 칸) · <button type="button" data-cast="magical">공다솜 '코멧'</button> (마법소녀 관리국 칸)</p>
+          </div>
+        </div>
+        <ol class="dlc-steps">
+          <li><b>따로 열 수 있어요</b>DLC 1~3을 하지 않은 대화방에서도 열 수 있어요. DLC 3의 결말을 본 방이라면 그 결말에 따라 길드들의 사정이 달라져요.</li>
+          <li><b>사람 만나기</b>DLC를 열면 길드들의 자금난 소식과 함께 전쟁이 시작돼요. 거리에서 봉미르와 육찬영을, 전쟁이 길어지면 공다솜을 만나요.</li>
+          <li><b>진행 카드 보기</b>HUD의 「DLC 4 · 2차 서울전쟁」 카드가 지금 단계와 턴, 협의 · 승패 쪽으로 쌓인 일, 여섯 길드의 남은 자금을 보여 줘요. 자금은 턴마다 줄어요.</li>
+          <li><b>결말 맺기</b>이야기가 충분히 쌓이면 카드에 「결말 맺기」 버튼이 떠요. 누르기 전까지는 계속할 수 있고, 결말 뒤에도 이야기는 이어져요.</li>
+        </ol>
+      </article>
+    </div>
+  </section>
+
+  <section id="s-patch">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">패치노트</p>
+        <h2 class="display">지금까지 바뀐 것들</h2>
+        <p class="muted">새 기능은 기존 대화방에서도 다음 턴부터 바로 보여요.</p>
+      </div>
+      <ol class="patch" reversed>
+        <li>
+          <time datetime="2026-12-01T17:00">2026.12.01</time>
+          <div>
+            <h3>DLC 4 「2차 서울전쟁」 출시 · 인물 그림 전면 교체</h3>
+            <p>「DLC 4 2차 서울전쟁」을 열 수 있어요. DLC 1~3을 하지 않은 방에서도 열 수 있어요. 새 인물 봉미르 · 육찬영 · 공다솜(코멧)이 등장하고, 결말은 협의 · 승패 · 방관 세 갈래예요.</p>
+            <p>모든 인물의 그림을 새 그림체로 다시 그렸어요(37명, 2,227장). 「식사」 장면이 새로 생겼어요. 이미지 미리보기에서 바로 볼 수 있고, 기존 대화방에서도 다음 턴부터 새 그림이 나와요.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-11-26T14:51">2026.11.26 14:51</time>
+          <div>
+            <h3>답변 머리줄 추가 (날짜 · 때 · 날씨 · 장소)</h3>
+            <p>모든 답변 첫 줄에 [2030년 4월 15일 (월), 오후, 맑음, 중구 명동 거리]처럼 지금 날짜와 때, 날씨, 장소가 표시돼요. 날짜와 장소는 HUD와 같은 값이고, 날씨는 계절에 맞게 정해지며 바뀔 일이 없으면 그대로 이어져요.</p>
+            <p>대화가 길어져도 이야기 속 날짜가 흔들리지 않도록 돕는 장치예요.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-11-25T08:56">2026.11.25 08:56</time>
+          <div>
+            <h3>DLC 3 「두 번째 마석」 출시</h3>
+            <p>「DLC 3 두 번째 마석」을 열 수 있어요. DLC 1 · 2를 하지 않은 방에서도 열 수 있어요. 새 인물 설단비가 등장하고, 결말은 정화 · 처치 · 방관 세 갈래예요.</p>
+            <p>이미지 미리보기의 「DLC · 무소속」 탭에서 설단비를 볼 수 있어요.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-11-24T14:50">2026.11.24 14:50</time>
+          <div>
+            <h3>문체 다듬기 · 그림 규칙 정리</h3>
+            <p>이야기를 쓰는 방식을 다듬었어요. 일상 장면에는 장소의 빛과 소리, 냄새와 온도가 한두 줄씩 들어가고, 인물마다 버릇과 말투가 더 또렷해져요. 호감도에 따라 말투와 거리감도 달라져요.</p>
+            <p>성인 장면은 분위기부터 여운까지 단계를 건너뛰지 않고 천천히 이어지며, 인물의 성격과 말투가 끝까지 유지돼요. 유저의 행동과 대사는 직접 쓴 것만 이야기에 들어가요.</p>
+            <p>인물 그림을 고르는 규칙을 한곳에 모아 정리했어요. 그림이 장면에 더 맞게 나와요.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-11-22T21:09">2026.11.22 21:09</time>
+          <div>
+            <h3>DLC 2 「부활」 출시</h3>
+            <p>DLC 1의 결말을 본 방에서 「DLC 2 부활」을 열 수 있어요. 새 인물 시그널과 노이즈, 그리고 또 한 사람이 등장해요. 결말은 융합 · 공존 · 거부 세 갈래예요.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-11-22T20:22">2026.11.22 20:22</time>
+          <div>
+            <h3>성인 장면 그림 추가 · 교체</h3>
+            <p>새 성인 장면 8종에 절정 그림이 생겼어요(여성 인물 20명, 160장). 측위 · 프론본 · 대면좌위 키스 · 골목길 장면은 두 사람이 함께 보이는 구도로 다시 그렸어요.</p>
+            <p>이미지 미리보기의 성인 탭에서 새 번호(126~133)를 볼 수 있어요.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-11-22T15:50">2026.11.22 15:50</time>
+          <div>
+            <h3>DLC 1 「카리타스」 출시</h3>
+            <p>HUD 맨 위에 DLC 칸이 생겼어요. 「DLC 1 카리타스」를 눌러 열면 모르는 번호의 톡으로 이야기가 시작돼요. 결말은 구원 · 타락 · 방관 세 갈래예요.</p>
+            <p>인물 그림도 새 장면 9종을 더하고 여러 인물을 다시 그렸어요. 이미지 미리보기의 「DLC · 무소속」 탭에서 새 인물을 볼 수 있어요.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-11-22T08:05">2026.11.22 08:05</time>
+          <div>
+            <h3>진영 전환</h3>
+            <p>이야기에서 계기가 쌓였다면 마법소녀는 빌런으로, 빌런은 마법소녀로 돌아설 수 있어요. HUD 변신 탭 맨 위의 소속 이름을 누르면 「진영 전환」 버튼이 보여요.</p>
+            <p>턴을 하나 써서 전향 장면이 이어지고, 소속은 무소속이 돼요. 활동명·변신 멘트·기술은 그대로예요.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-11-21T21:32">2026.11.21 21:32</time>
+          <div>
+            <h3>데빌 출현 보고</h3>
+            <p>지도 탭에 데빌이 무작위로 나타나요. 턴마다 20% 확률로 출몰하고, 가끔 토벌 중인 마법소녀나 빌런이 지원을 요청해요.</p>
+            <p>토벌하러 가면 지원을 요청한 각성자와 만나게 돼요.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-11-21T19:31">2026.11.21 19:31</time>
+          <div>
+            <h3>다른 방송 보기</h3>
+            <p>다른 각성자의 아스트라 방송을 볼 수 있어요. 각성자와 시민 모두 가능하고, 후원(1만·5만·10만 원)을 보내거나 채팅을 올려 방송에 직접 참여할 수도 있어요.</p>
+            <p>후원과 채팅은 턴을 하나 써요. 방송 끄기는 턴을 쓰지 않아서, 끄고 바로 다른 방송을 봐도 돼요.</p>
+          </div>
+        </li>
+        <li>
+          <time datetime="2026-11-21T17:03">2026.11.21 17:03</time>
+          <div>
+            <h3>무소속 · 평범한 시민</h3>
+            <p>커스텀 시작 상황에서 무소속과 평범한 시민으로 시작할 수 있어요.</p>
+            <p>이야기 도중 길드에 들어가도 HUD의 소속은 저절로 바뀌지 않아요. 변신 탭 맨 위의 소속 이름을 눌러 직접 바꿔 주세요. 턴을 쓰지 않아요.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>스테이시 온에어! · 성인 전용 작품이에요. 등장인물은 모두 20세 이상 성인이에요.</span>
+    <span class="others"><b>같은 세계의 다른 이야기</b><a href="../carmen/">카르멘 아카데미 ↗</a><a href="../deadline/">데드라인 ↗</a><a href="../">세계관 전체 ↗</a></span>
+  </div>
+</footer>
+<div class="sweep" id="sweep" aria-hidden="true"></div>
+
+<script>
+// 인물 그림은 img 칸에 파일 경로를 넣으면 자리 표시 대신 그림이 나온다. 예: img: "img/aurora.webp"
+const SIDES = {
+  magical: {
+    rules: [
+      "스테이시의 마력에 감응한 여성이 각성해요.",
+      "각성하면 외형이 아름답게 변하고, 그 모습 그대로 나이를 먹지 않아요.",
+      "빌런을 사로잡지만 죽이지 않아요. 사로잡은 빌런은 빌런 관리국에 인계해요.",
+      "정체를 공개할지 숨길지는 본인의 자유예요."
+    ],
+    orgs: [
+      { name: "마법소녀 관리국", place: "용산구 · 공공 기관",
+        desc: "규정과 절차를 중시하는 공무원 조직이에요. 길드들의 방송 경쟁을 한 발 떨어져 지켜보며, 합의가 지켜지는지를 가장 중요하게 여겨요.",
+        cast: [
+          { n: "윤해솔", a: "오로라", age: "61세 · 외형 21세", role: "국장", sync: 66, g: "B", img: "img/face-aurora.jpg",
+            d: "최초의 마법소녀 중 한 명이자 공생 합의의 설계자예요. 온화하지만 원칙에는 타협이 없어요.", q: "긴 밤의 끝에, 여명을." },
+          { n: "강도윤", a: "블레이즈", age: "34세", role: "현장대응과장", sync: 84, g: "A", img: "img/face-blaze.webp",
+            d: "길드가 못 막는 사건에 투입되는 현역 에이스예요. 무뚝뚝하고 방송을 싫어해 카메라를 피해 다녀요.", q: "점화." },
+          { n: "서하린", a: "프리즘", age: "26세", role: "홍보팀", sync: 61, g: "B", img: "img/face-prism.webp",
+            d: "관리국 공식 채널을 진행해요. 밝고 사교적이지만 카메라 앞과 뒤의 표정이 다르다는 소문이 있어요.", q: "일곱 빛깔로, 온 에어!" },
+          { n: "공다솜", a: "코멧", tag: "DLC4", age: "20세", role: "신입", sync: 51, g: "C", img: "img/face-dasom.webp",
+            d: "지방 파견을 막 마치고 돌아온 신입 마법소녀예요. 궁금한 게 생기면 질문이 끝이 없고, 싸우기 전에 꼭 싸워야 하는지부터 물어요. DLC 4를 열어야 만날 수 있어요.", q: "꼬리 길게, 소원 하나! 코멧, 런치!" },
+          { n: "차민혁", age: "31세", role: "관측실 분석관", img: "img/face-minhyuk.webp",
+            d: "데빌 출현과 빌런 활동을 감지해 현장을 지원해요. 성실하고 걱정이 많고, 현장에 못 가는 걸 답답해해요." },
+          { n: "권태오", age: "47세", role: "합의감시관", img: "img/face-taeo.webp",
+            d: "빌런 관리국과의 협상 창구예요. 냉소적이고 서류로 말해요. 서울전쟁 때 가족을 잃었지만 어느 쪽도 미워하지 않아요." }
+        ] },
+      { name: "블룸 앙상블", place: "도봉구 · 힐링 방송 길드",
+        desc: "따뜻하고 상냥한 길드예요. 싸움은 피하고 복구와 치유에 나서지만, 길드 경영은 여섯 곳 중 가장 영리해요.",
+        cast: [
+          { n: "문채원", a: "세라핀", age: "33세", role: "대표", sync: 76, g: "A", img: "img/face-seraphine.webp",
+            d: "아스트라 힐링 방송 1위를 지키는 얼굴이에요. 방송에서는 성녀 같지만 지분 싸움에서는 수완가예요.", q: "상처 입은 모든 곳에, 꽃이 피기를." },
+          { n: "이나래", a: "클로버", age: "24세", role: "치유 담당", sync: 52, g: "C", img: "img/face-clover.webp",
+            d: "데빌 피해자를 돌보는 현장 치유사예요. 겁이 많지만 다친 사람 앞에서는 물러서지 않아요.", q: "조금만… 용기를 주세요, 클로버!" },
+          { n: "정다은", a: "마리골드", age: "29세", role: "복구팀장", sync: 66, g: "B", img: "img/face-marigold.webp",
+            d: "마력으로 건물을 되살리는 건축형 마법소녀예요. 시원시원한 장인 기질이에요.", q: "무너진 건 다시 세우면 돼. 작업 개시!" }
+        ] },
+      { name: "트와일라잇 아틀리에", place: "마포구 · 예술 길드",
+        desc: "예술가들의 공방 같은 길드예요. 싸움도 하나의 공연으로 여기고, 아름답지 않은 승리는 승리로 치지 않아요.",
+        cast: [
+          { n: "류시아", a: "녹턴", age: "31세", role: "대표", sync: 80, g: "A", img: "img/face-nocturne.webp",
+            d: "피아노 선율로 마력을 다루는 연주가예요. 우아하고 나른해 보이지만 예술에는 광적이에요.", q: "오늘 밤의 첫 음은, 피아니시모로." },
+          { n: "장예슬", a: "카민", age: "27세", role: "화가", sync: 69, g: "B", img: "img/face-carmine.webp",
+            d: "물감으로 그린 것을 현실로 끌어내요. 자유분방하고, 마음에 드는 사람은 무작정 모델로 세워요.", q: "오늘의 캔버스는 여기! 붉게 칠해 줄게!" },
+          { n: "김소리", a: "에코", age: "22세", role: "보컬", sync: 72, g: "A", img: "img/face-echo.webp",
+            d: "각성 1년 차에 A급에 오른 신인이에요. 야망이 크고, 싸움 위주인 길드를 촌스럽다고 여겨요.", q: "마이크 체크, 원 투! 에코, 스테이지 온!" }
+        ] },
+      { name: "루나릭스", place: "성동구 · 정통파 길드",
+        desc: "정통 마법소녀의 자부심이 강한 열혈 길드예요. 빌런이 나타나면 가장 먼저 달려가고, 그 속도가 곧 시청률이에요.",
+        cast: [
+          { n: "성유진", a: "루나", age: "60세 · 외형 20세", role: "창립자 · 명예대표", sync: 68, g: "B", img: "img/face-luna.webp",
+            d: "최초의 마법소녀 중 한 명이에요. 은퇴했는데도 사건 현장에 몰래 나타나요. 고풍스러운 말투와 스무 살 외모가 어긋나요.", q: "달이 차오르는구나." },
+          { n: "한지우", a: "스텔라", age: "28세", role: "리더", sync: 88, g: "S", img: "img/face-stella.webp",
+            d: "마법소녀 쪽 최강이에요. 뜨거운 정의감과 패기의 소유자로, 단순하지만 신입을 잘 챙겨요.", q: "별보다 빠르게! 스텔라, 출동!" },
+          { n: "배수아", a: "아이리스", age: "25세", role: "저격수", sync: 70, g: "A", img: "img/face-iris.webp",
+            d: "먼 거리에서 빌런의 도주로를 막아요. 완벽주의자로, 한지우의 막무가내 작전을 수습해요.", q: "조준 완료. 아이리스, 전개합니다." }
+        ] }
+    ]
+  },
+  villain: {
+    rules: [
+      "부정적인 마음을 가진 사람이 각성해요. 성별은 상관없어요.",
+      "각성하면 자신의 감정에 솔직해져요. 본능을 완전히 억누를 수는 없어요.",
+      "외형은 각성한 모습 그대로 멈춰요. 마법소녀와 마찬가지로 나이를 먹지 않아요.",
+      "도시는 부수지만 사람은 해치지 않아요. 부수기 전에 건물을 비우는 것도 자기들 일이에요.",
+      "사로잡히면 일정 기간 활동이 정지된 뒤 풀려나요."
+    ],
+    orgs: [
+      { name: "빌런 관리국", place: "동작구 · 공공 기관",
+        desc: "빌런을 다스리는 곳이 아니라 달래고 관리하는 곳이에요. 느슨해 보이지만 선을 넘으면 가장 무서운 곳이에요.",
+        cast: [
+          { n: "남궁석", a: "오버로드", age: "65세 · 외형 31세", role: "국장", sync: 41, g: "C", img: "img/face-overlord.webp",
+            d: "서울전쟁 때 빌런 측 지휘관이었고 공생 합의에 서명했어요. 지금의 욕망은 이 평화를 지키는 것이에요.", q: "자, 왕의 시간이다." },
+          { n: "백도현", a: "체인", age: "29세", role: "집행관", sync: 78, g: "A", img: "img/face-chain.webp",
+            d: "사로잡힌 빌런의 활동 정지 기간을 관리해요. 규칙을 지키는 것에 본능적인 쾌감을 느끼는 특이한 빌런이에요.", q: "규정에 따라, 집행을 시작하겠습니다." },
+          { n: "한소율", a: "레인", age: "27세", role: "상담관", sync: 57, g: "B", img: "img/face-rain.webp",
+            d: "갓 각성한 빌런이 감정에 적응하도록 도와요. 나른하고 다정하고, 자주 울지만 그래서 공감을 잘해요.", q: "오늘도… 비가 오려나 봐요." },
+          { n: "마태건", age: "42세", role: "복구기술팀장", img: "img/face-taegeon.webp",
+            d: "마력 기술로 부서진 도시를 복구하는 현장 책임자예요. 투덜대지만 정이 많아요." },
+          { n: "오세나", age: "38세", role: "행정실장", img: "img/face-osena.webp",
+            d: "빌런 등록과 복구 분담금 정산, 길드 감사를 맡아요. 힘은 없지만 빌런들이 제일 무서워하는 사람이에요." }
+        ] },
+      { name: "베일드 하트", place: "강남구 · 정서적 타락 길드",
+        desc: "세련되고 우아한 살롱 같은 길드예요. 도시는 거의 부수지 않고, 마법소녀의 마음이 흔들리는 순간을 방송으로 팔아요.",
+        cast: [
+          { n: "유리아", a: "마리오네트", age: "30세", role: "대표", sync: 82, g: "A", img: "img/face-marionette.webp",
+            d: "마력 실로 상대를 묶고 숨긴 속마음을 말하게 만들어요. 고양이 같고, 상대가 당황하는 얼굴을 가장 좋아해요.", q: "자아, 인형극을 시작해 볼까아?" },
+          { n: "진세희", a: "베일", age: "34세", role: "부대표", sync: 74, g: "A", img: "img/face-veil.webp",
+            d: "길드의 돈과 지분을 쥐고 있어요. 사교적이고 우아해 보이지만 속을 알 수 없어요.", q: "진심은, 베일 너머에 두시죠." },
+          { n: "서이안", a: "미러", age: "27세", role: "환영술사", sync: 67, g: "B", img: "img/face-mirror.webp",
+            d: "거울에 상대가 가장 보고 싶어 하는 모습을 비춰요. 다정하고 상냥한 미남인 척해요.", q: "보고 싶은 얼굴을, 비춰 드릴게요." }
+        ] },
+      { name: "블랙 홀릭", place: "영등포구 · 악플 수집 길드",
+        desc: "악플과 매도를 연료로 삼는 길드예요. 일부러 욕먹을 짓을 하고 채팅창이 뜨거워질수록 기뻐해요. 여섯 길드 중 가장 시끄럽고 웃긴 곳이에요.",
+        cast: [
+          { n: "도재혁", a: "크로우", age: "32세", role: "대표", sync: 63, g: "B", img: "img/face-crow.webp",
+            d: "방송에 쌓인 악플 수만큼 마력이 차오르는 체질이에요. 평소에는 의외로 점잖고 말수가 적어요.", q: "떠들어라. 전부 받아 주지." },
+          { n: "곽민수", a: "피에로", age: "24세", role: "광대", sync: 48, g: "C", img: "img/face-pierrot.webp",
+            d: "일부러 허접하게 굴며 욕을 모아요. 막상 진지하게 싸우면 꽤 강하다는 소문이 있어요.", q: "짜잔! 오늘의 웃음거리 등장이요!" },
+          { n: "염하나", a: "스네어", age: "29세", role: "도발 담당", sync: 58, g: "B", img: "img/face-snare.webp",
+            d: "상대 마법소녀의 팬덤을 자극해 악플을 유도해요. 차갑고 입이 험해요.", q: "귀 막아. 어차피 소용없지만." }
+        ] },
+      { name: "마기 피어", place: "서초구 · 순수 파괴 길드",
+        desc: "파괴와 싸움 자체를 즐기는 거친 길드예요. 가장 위험하지만, 사람을 다치게 하지 않는다는 합의는 여섯 곳 중 가장 철저하게 지켜요.",
+        cast: [
+          { n: "강무진", a: "타이탄", age: "36세", role: "대표", sync: 91, g: "S", img: "img/face-titan.webp",
+            d: "맨주먹으로 빌딩을 무너뜨리는 현역 최강이에요. 강한 상대를 만나면 마법소녀든 빌런이든 기뻐해요.", q: "좋아, 한판 붙어 보자!" },
+          { n: "윤재경", a: "블래스트", age: "28세", role: "폭파 담당", sync: 73, g: "A", img: "img/face-blast.webp",
+            d: "마력 폭발로 구조물을 정확히 무너뜨려요. 호들갑스럽지만 건물 대피 확인은 제일 꼼꼼히 해요.", q: "대피 확인 끝! 셋, 둘, 하나!" },
+          { n: "표서린", a: "래비지", age: "25세", role: "전위", sync: 86, g: "S", img: "img/face-ravage.webp",
+            d: "가장 먼저 뛰어드는 광전사예요. 루나릭스의 한지우를 지긋지긋한 라이벌로 여겨요.", q: "시끄럽고, 덤벼." }
+        ] }
+    ]
+  }
+};
+
+// 무소속: 길드에 들지 않은 인물. on 에 적힌 진영의 등장인물 화면 맨 아래에 나와요(둘 다 적으면 양쪽에 나옴).
+// tag 는 이름 옆에 붙는 표시예요(DLC 인물은 "DLC1" 처럼).
+const FREE = {
+  name: "무소속", place: "길드 없이 활동",
+  desc: "어느 길드에도 들지 않은 각성자들이에요. 이름 옆에 DLC 표시가 붙은 인물은 그 DLC를 열어야 만날 수 있어요.",
+  cast: [
+    { on: ["magical"], n: "김지연", a: "카리타스", tag: "DLC1", age: "62세 · 외형 22세", role: "최초의 마법소녀", sync: 93, g: "S", img: "img/face-caritas.jpg",
+      d: "최초의 마법소녀 셋 중 가장 강했던 사람이에요. 전쟁이 끝난 날 모습을 감추고 삼십 년째 세상과 연락을 끊고 지내요. 사람이 서툴고 겁이 많지만, 친해지면 어리광과 장난이 늘어요. 변신 멘트를 외치지 않고도 변신할 수 있는 유일한 마법소녀예요." },
+    { on: ["magical"], n: "채도아", a: "시그널", tag: "DLC2", age: "20세", role: "마법소녀", sync: 54, g: "C", img: "img/face-signal.jpg",
+      d: "성실하고 잘 들뜨는 모범생이자 뭐든 받아 적는 메모광이에요. 겁은 많지만 한번 정하면 직진해요. 전파와 전격을 다뤄요. 빌런으로 각성한 신하람과는 각성 전부터 친구예요.", q: "수신 양호!" },
+    { on: ["villain"], n: "신하람", a: "노이즈", tag: "DLC2", age: "23세", role: "빌런", sync: 58, g: "B", img: "img/face-noise.jpg",
+      d: "느긋하고 계산이 빨라요. 귀찮은 척하지만 손익은 바로 따져요. 잡음과 간섭을 다뤄요. 마법소녀로 각성한 채도아와는 각성 전부터 친구이고, 진영이 갈린 뒤에도 여전히 붙어 다녀요.", q: "채널 끊는다. …노이즈." },
+    { on: ["magical", "villain"], n: "???", a: "", tag: "DLC2", age: "DLC 2에서 등장", role: "정체불명", secret: true,
+      d: "누구인지는 직접 만나서 확인해 보세요." },
+    { on: ["magical", "villain"], n: "설단비", a: "", tag: "DLC3", age: "24세", role: "레테 각성자", plain: "레테 각성자 · 변신하지 않음", img: "img/face-danbi.jpg",
+      d: "강서구에 사는 김포공항 지상직 직원이에요. 두 번째 마석이 떨어진 밤, 그 빛을 정면으로 보고 마법소녀도 빌런도 아닌 각성자가 됐어요. 무서울 때도 먼저 웃는 씩씩한 사람이지만, 잊히는 것을 가장 무서워해요. 손등의 눈물방울 같은 자국을 늘 소매로 가려요." },
+    { on: ["magical", "villain"], n: "봉미르", a: "", tag: "DLC4", age: "27세", role: "증권사 애널리스트", plain: "비각성 · 평범한 시민", img: "img/face-mir.webp",
+      d: "여의도 증권사에서 길드 지분과 마석 시세를 매일 들여다보는 주니어 애널리스트예요. 아스트라 후원 순위에 「MIR」라는 이름으로 오르는 큰손 시청자이기도 해요. 빠르고 정확한 말투인데, 숫자 이야기를 할 때만 신이 나요." },
+    { on: ["magical", "villain"], n: "육찬영", a: "", tag: "DLC4", age: "33세", role: "복구 현장 반장", plain: "비각성 · 평범한 시민", img: "img/face-chanyoung.webp",
+      d: "길드가 싸우고 지나간 동네를 고치는 복구 현장 반장이에요. 1997년, 1차 서울전쟁 한가운데서 태어나 피난지에서 자랐어요. 느릿하고 담담하게 말해요.", q: "다 부서지면 또 고치면 되죠. 근데 사람은요?" }
+  ]
+};
+
+const root = document.documentElement;
+const sw = document.getElementById("side-switch");
+const sweep = document.getElementById("sweep");
+let side = "magical";
+
+function card(c) {
+  const pic = c.img
+    ? `<img src="${c.img}" alt="${c.n}${c.a ? " · " + c.a : ""}" loading="lazy">`
+    : c.secret ? `<span class="ph" aria-hidden="true">?</span>`
+    : `<span class="ph" aria-hidden="true">${(c.a || c.n).charAt(0)}</span><span class="soon">그림 준비 중</span>`;
+  const power = c.secret ? `<div class="plain">동조율 ???</div>` : c.sync
+    ? `<div class="sync" aria-label="동조율 ${c.sync}%, ${c.g}급"><span class="grade">${c.g}</span><span class="meter"><i style="width:${c.sync}%"></i></span><span>동조율 ${c.sync}%</span></div>`
+    : `<div class="plain">${c.plain || "비각성 · 일반인 직원"}</div>`;
+  return `<li class="card">
+    <figure class="portrait">${pic}</figure>
+    <h4>${c.n}${c.a ? ` <span>'${c.a}'</span>` : ""}${c.tag ? `<span class="tag">${c.tag}</span>` : ""}</h4>
+    <div class="meta">${c.role} · ${c.age}</div>
+    ${power}
+    <p>${c.d}</p>
+    ${c.q ? `<p class="line">「${c.q}」</p>` : ""}
+  </li>`;
+}
+
+function render() {
+  const s = SIDES[side];
+  document.querySelectorAll("[data-m]").forEach(el => { el.textContent = side === "villain" ? el.dataset.v : el.dataset.m; });
+  document.getElementById("rules").innerHTML = s.rules.map(r => `<li>${r}</li>`).join("");
+  const free = FREE.cast.filter(c => c.on.indexOf(side) >= 0);
+  const orgs = free.length ? s.orgs.concat([{ id: "org-free", name: FREE.name, place: FREE.place, desc: FREE.desc, cast: free }]) : s.orgs;
+  document.getElementById("orgs").innerHTML = orgs.map(o => `<div class="org"${o.id ? ` id="${o.id}"` : ""}>
+      <div class="org-head"><h3>${o.name}<small>${o.place}</small></h3><p class="muted">${o.desc}</p></div>
+      <ul class="cast">${o.cast.map(card).join("")}</ul>
+    </div>`).join("");
+  sw.setAttribute("aria-checked", side === "villain");
+  sw.setAttribute("aria-label", side === "villain" ? "마법소녀 진영으로 보기" : "빌런 진영으로 보기");
+}
+
+function apply(next) {
+  side = next === "villain" ? "villain" : "magical";
+  if (side === "villain") root.setAttribute("data-side", "villain"); else root.removeAttribute("data-side");
+  render();
+}
+
+function flip() {
+  const next = side === "villain" ? "magical" : "villain";
+  const quiet = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const done = () => { apply(next); try { location.hash = next; } catch (e) {} };
+  if (quiet) { done(); return; }
+  sweep.className = "sweep " + (next === "villain" ? "to-v" : "to-m");
+  void sweep.offsetWidth;
+  sweep.classList.add("run");
+  setTimeout(done, 300);
+}
+
+sw.addEventListener("click", flip);
+document.getElementById("side-cta").addEventListener("click", flip);
+window.addEventListener("hashchange", () => {
+  const h = location.hash.slice(1);
+  if ((h === "villain" || h === "magical") && h !== side) apply(h);
+});
+apply(location.hash.slice(1));
+
+// HUD 사용법: 탭을 누르면 그 탭의 사진과 설명으로 바뀐다.
+const hudTabs = Array.from(document.querySelectorAll(".hud-tabs [role=tab]"));
+function showHud(id, focus) {
+  hudTabs.forEach(b => {
+    const on = b.dataset.tab === id;
+    b.setAttribute("aria-selected", on);
+    b.tabIndex = on ? 0 : -1;
+    document.getElementById("hud-p-" + b.dataset.tab).hidden = !on;
+    if (on && focus) b.focus();
+  });
+}
+hudTabs.forEach((b, i) => {
+  b.addEventListener("click", () => showHud(b.dataset.tab));
+  b.addEventListener("keydown", e => {
+    const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    showHud(hudTabs[(i + step + hudTabs.length) % hudTabs.length].dataset.tab, true);
+  });
+});
+
+// 페르소나 양식 복사. 복사가 막힌 환경에서는 글자를 선택해 준다.
+const copyBtn = document.getElementById("persona-copy");
+const tplBox = document.getElementById("persona-tpl");
+copyBtn.addEventListener("click", () => {
+  const say = msg => { copyBtn.textContent = msg; setTimeout(() => { copyBtn.textContent = "양식 복사"; }, 2200); };
+  const pick = () => {
+    const r = document.createRange(); r.selectNodeContents(tplBox);
+    const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    say("선택했어요. 복사해 주세요");
+  };
+  try { navigator.clipboard.writeText(tplBox.textContent).then(() => say("복사했어요"), pick); }
+  catch (e) { pick(); }
+});
+// DLC 섹션의 인물 이름: 그 진영의 등장인물 화면으로 바꾼 뒤 무소속 칸으로 내려간다.
+document.querySelectorAll("[data-cast]").forEach(b => b.addEventListener("click", () => {
+  apply(b.dataset.cast);
+  const t = document.getElementById("org-free") || document.getElementById("s-cast");
+  const quiet = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const y = t.getBoundingClientRect().top + window.scrollY - document.querySelector(".bar").getBoundingClientRect().bottom - 40;
+  window.scrollTo({ top: y, behavior: quiet ? "auto" : "smooth" });
+}));
+// 섹션 바로가기: 누르면 그 섹션으로 내려가고, 지금 보고 있는 섹션의 버튼에 색이 들어온다.
+const jumpBtns = Array.from(document.querySelectorAll(".jump button"));
+const jumpRow = document.querySelector(".jump-row");
+const jumpTargets = jumpBtns.map(b => document.getElementById(b.dataset.go));
+const barHeight = () => document.querySelector(".bar").getBoundingClientRect().bottom;
+jumpBtns.forEach((b, i) => b.addEventListener("click", () => {
+  const quiet = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const y = jumpTargets[i].getBoundingClientRect().top + window.scrollY - barHeight() + 1;
+  window.scrollTo({ top: y, behavior: quiet ? "auto" : "smooth" });
+}));
+let jumpNow = -1, jumpTick = false;
+function markJump() {
+  jumpTick = false;
+  const line = barHeight() + 24;
+  let now = -1;
+  jumpTargets.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) now = i; });
+  // 맨 아래까지 내려왔으면 마지막 섹션으로 본다(마지막 섹션이 짧아 기준선에 닿지 못할 때).
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) now = jumpTargets.length - 1;
+  if (now === jumpNow) return;
+  jumpNow = now;
+  jumpBtns.forEach((b, i) => { if (i === now) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+  if (now >= 0) {
+    // 버튼 줄만 옆으로 민다. 페이지 스크롤은 건드리지 않는다.
+    const b = jumpBtns[now];
+    const left = b.offsetLeft - (jumpRow.clientWidth - b.offsetWidth) / 2;
+    jumpRow.scrollTo({ left: Math.max(0, left), behavior: "auto" });
+  }
+}
+window.addEventListener("scroll", () => { if (!jumpTick) { jumpTick = true; requestAnimationFrame(markJump); } }, { passive: true });
+window.addEventListener("resize", markJump);
+markJump();
+</script>
+</html>
