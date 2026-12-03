@@ -289,6 +289,7 @@ figcaption { font-size: var(--step--1); color: var(--muted); max-width: 30em; }
 .hud-tabs button:hover { border-color: var(--accent); }
 .hud-tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .hud-panel { display: grid; gap: 40px; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); align-items: start; }
+.hud-panel[hidden] { display: none; }
 .hud-text { display: grid; gap: 20px; min-width: 0; }
 .hud-text h3 { font-size: var(--step-2); }
 .hud-note { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); max-width: 44em; }
